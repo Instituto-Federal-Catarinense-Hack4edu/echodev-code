@@ -1,12 +1,18 @@
 import rawPack from "@/content/packs/programacao-geral.json";
+import rawDistributed from "@/content/packs/sistemas-distribuidos.json";
 import { createMatcher, type Matcher } from "./matcher";
 import { PackSchema, type Depth, type Lang, type Pack, type Term } from "./schemas";
 
 export const DEFAULT_PACK_ID = "programacao-geral";
+export const DISTRIBUTED_PACK_ID = "sistemas-distribuidos";
 
 const packs: Record<string, Pack> = {
   [DEFAULT_PACK_ID]: PackSchema.parse(rawPack),
+  [DISTRIBUTED_PACK_ID]: PackSchema.parse(rawDistributed),
 };
+
+/** Every versioned pack: what new lessons use, and the default when no pack is given. */
+export const ALL_PACK_IDS = Object.keys(packs);
 
 export function getPack(id: string = DEFAULT_PACK_ID): Pack {
   const p = packs[id];
@@ -37,9 +43,9 @@ export function dictionaryVersion(): number {
 }
 
 /** Terms of the given packs plus the registered ones; unknown pack ids are ignored. */
-export function termsFor(packIds: string[] = [DEFAULT_PACK_ID]): Term[] {
+export function termsFor(packIds: string[] = ALL_PACK_IDS): Term[] {
   const known = packIds.filter((id) => id in packs);
-  const base = (known.length ? known : [DEFAULT_PACK_ID]).flatMap((id) => getPack(id).terms);
+  const base = (known.length ? known : ALL_PACK_IDS).flatMap((id) => getPack(id).terms);
   return [...base, ...extraIndex.values()];
 }
 
@@ -55,7 +61,7 @@ export function knownTermNames(packIds?: string[]): string[] {
   return termsFor(packIds).map((t) => t.canonical);
 }
 
-export function matcherFor(packIds: string[] = [DEFAULT_PACK_ID]): Matcher {
+export function matcherFor(packIds: string[] = ALL_PACK_IDS): Matcher {
   return createMatcher(termsFor(packIds));
 }
 

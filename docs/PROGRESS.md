@@ -97,9 +97,17 @@
 - Chave da conta de serviço trocada (a anterior passou a ser recusada pelo Google). Com a chave nova lida **só pela variável**, como na Vercel: `npm run e2e:lesson` **15/15** no projeto real (Gemini em ~9 s).
 - Ainda não publicado: depende do envio da branch ao GitHub e dos projetos na Vercel.
 
+## Fase 15: dicionário de sistemas distribuídos (29/11/2026)
+- **Novo dicionário** `sistemas-distribuidos.json` com 46 termos, em pt e es (definição, exemplo e passos), a partir do plano de ensino da disciplina (BSI, 2026.2). **Todos `reviewed: false`**: falta a revisão do professor da disciplina.
+- **Aulas novas usam os dois dicionários**; aulas criadas antes continuam só com o de programação. PDF e tradução consideram todos.
+- O corretor aceita termos de até 4 palavras ("chamada de procedimento remoto", "commit em duas fases").
+- Aula de demonstração e materiais do provedor `mock` passaram a ser sobre sistemas distribuídos.
+- Testes novos: ids e variações únicos entre os dicionários, toda forma falada é reconhecida, palavras comuns da disciplina não são trocadas.
+- Não verificado: como o Chrome escreve esses termos com microfone real (as variações são hipóteses).
+
 ## Pendências para a equipe
 - **Aprovar o uso do Gemini gratuito** com a instituição: no plano gratuito o Google pode usar a transcrição enviada para melhorar os produtos dele (no plano pago, não).
-- **Revisão humana do conteúdo** dos 40 termos (explicações e traduções) antes da demo. Nada na interface diz "verificado".
+- **Revisão humana do conteúdo** dos 40 termos de programação e dos 46 de sistemas distribuídos (explicações e traduções) antes da demo. Nada na interface diz "verificado".
 - Variações fonéticas são hipóteses: validar no Teste A (`docs/TESTE_MANUAL.md`).
 - **Textos de consentimento** são marcadores ("texto a ser aprovado pela instituição"). O piloto considera só alunos maiores de idade.
 - **Publicar** seguindo `docs/DEPLOY.md` (site e API na Vercel, limpeza de 24 h pelo GitHub Actions).

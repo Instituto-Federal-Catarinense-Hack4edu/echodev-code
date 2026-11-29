@@ -12,4 +12,9 @@ describe("demo lesson", () => {
       expect(withFuzzy.match(text), text).toEqual(exactOnly.match(text));
     }
   });
+
+  it("every sentence highlights a term of the lesson", () => {
+    const m = createMatcher(termsFor());
+    for (const { text } of demo.utterances) expect(m.match(text).terms.length, text).toBeGreaterThan(0);
+  });
 });

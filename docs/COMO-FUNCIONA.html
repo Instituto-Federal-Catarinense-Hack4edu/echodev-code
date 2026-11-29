@@ -263,7 +263,7 @@ details p { margin-top: 4px; }
       <p>O reconhecimento do Google é treinado para português do dia a dia. Quando o professor fala um termo em inglês, ele escreve algo parecido em português: <span class="strike">comiti</span> em vez de <em>commit</em>, <span class="strike">pul rikuesti</span> em vez de <em>pull request</em>. O dicionário conserta isso no navegador do professor, antes de a frase sair.</p>
 
       <h3>O que existe para cada termo</h3>
-      <p>Os 40 termos ficam num arquivo JSON versionado no repositório (<code>web/src/content/packs/programacao-geral.json</code>). Cada termo tem:</p>
+      <p>Os termos ficam em dois arquivos JSON versionados no repositório: <code>programacao-geral.json</code> (40 termos) e <code>sistemas-distribuidos.json</code> (46 termos), em <code>web/src/content/packs/</code>. Cada termo tem:</p>
 <pre>{
   "id": "commit",
   "canonical": "commit",                       // como deve aparecer na legenda
@@ -309,7 +309,7 @@ details p { margin-top: 4px; }
       <p>Na tela ao vivo, o quadro "Corrigir reconhecimento de termo" grava um par "o reconhecimento escreveu X → é o termo Y" na tabela <code>term_corrections</code>. O par vira variação extra na hora e passa a valer em todas as aulas. Para não virar um problema, o EchoDev recusa textos com menos de 3 letras, palavras comuns do português ("que", "para isso"), palavrões e o que já é outro termo.</p>
 
       <h3>A IA aumenta o dicionário (com aprovação do professor)</h3>
-      <p>Os 40 termos são só o começo. No fim de cada aula, a IA lista os termos técnicos que apareceram e que o dicionário não tem (o glossário da aula, Parte 3). Quando o professor aprova o glossário, cada termo vai para a coleção <code>glossaryTerms</code> do Firestore e passa a valer em todas as aulas seguintes: o corretor do navegador do professor destaca o termo (e troca os erros de reconhecimento que a IA sugeriu e o professor manteve), e o aluno toca nele e vê a explicação em três profundidades. A IA nunca participa da aula ao vivo: ela só escreve o glossário depois, e o que entra no dicionário passou pelo professor.</p>
+      <p>Os termos dos dois dicionários são só o começo. No fim de cada aula, a IA lista os termos técnicos que apareceram e que o dicionário não tem (o glossário da aula, Parte 3). Quando o professor aprova o glossário, cada termo vai para a coleção <code>glossaryTerms</code> do Firestore e passa a valer em todas as aulas seguintes: o corretor do navegador do professor destaca o termo (e troca os erros de reconhecimento que a IA sugeriu e o professor manteve), e o aluno toca nele e vê a explicação em três profundidades. A IA nunca participa da aula ao vivo: ela só escreve o glossário depois, e o que entra no dicionário passou pelo professor.</p>
       <p>As mesmas proteções das correções valem aqui: nome ou erro de reconhecimento que seja palavra comum do português, palavrão, outro termo ou tenha menos de 3 letras fica de fora, e esses termos nunca usam a correção aproximada. Um termo aprovado não é sobrescrito por outra aula.</p>
 
       <h3>O que o estudante vê</h3>
@@ -453,7 +453,7 @@ details p { margin-top: 4px; }
             <tr><td>Fila: filtro → corretor → grava → publica</td><td class="mono">web/src/lib/realtime/use-teacher-stream.ts · persist.ts</td></tr>
             <tr><td>Filtro de palavrões</td><td class="mono">web/src/lib/text/profanity.ts</td></tr>
             <tr><td>Corretor de termos</td><td class="mono">web/src/lib/terms/matcher.ts</td></tr>
-            <tr><td>Pacote de 40 termos</td><td class="mono">web/src/content/packs/programacao-geral.json</td></tr>
+            <tr><td>Dicionários (40 + 46 termos)</td><td class="mono">web/src/content/packs/</td></tr>
             <tr><td>Correções do professor</td><td class="mono">web/src/lib/terms/corrections.ts · components/term-correction.tsx</td></tr>
             <tr><td>Canal ao vivo e recuperação de frases</td><td class="mono">web/src/lib/realtime/firestore.ts · client-state.ts</td></tr>
             <tr><td>Rotas da API (encerrar, gerar de novo)</td><td class="mono">api/app/routes/lessons.py</td></tr>

@@ -173,7 +173,7 @@ def main() -> int:
                         "title": "Teste de ponta a ponta",
                         "code": code,
                         "status": "criada",
-                        "pack_ids": ["programacao-geral"],
+                        "pack_ids": ["programacao-geral", "sistemas-distribuidos"],
                         "started_at": None,
                         "ended_at": None,
                     },

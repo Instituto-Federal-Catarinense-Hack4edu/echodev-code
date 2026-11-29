@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalize } from "./matcher";
-import { explain, getPack, getTerm, matcherFor, termsFor } from "./pack";
+import { ALL_PACK_IDS, DISTRIBUTED_PACK_ID, explain, getPack, getTerm, matcherFor, termsFor } from "./pack";
 
 const normalizeKey = (s: string) => normalize(s).replace(/[^\p{L}\p{N}]+/gu, "");
 
@@ -89,7 +89,7 @@ describe("programacao-geral pack", () => {
   });
 
   it("ignores unknown pack ids instead of crashing", () => {
-    expect(termsFor(["nao-existe"])).toHaveLength(40);
+    expect(termsFor(["nao-existe"])).toEqual(termsFor());
     expect(termsFor(["nao-existe", "programacao-geral"])).toHaveLength(40);
   });
 
@@ -101,5 +101,79 @@ describe("programacao-geral pack", () => {
     expect(r.fellBack).toBe(false);
     expect(r.lang).toBe("es");
     expect(explain(commit, "passos", "en").lang).toBe("pt");
+  });
+});
+
+describe("sistemas-distribuidos pack", () => {
+  const pack = getPack(DISTRIBUTED_PACK_ID);
+  const all = termsFor(ALL_PACK_IDS);
+  const m = matcherFor();
+
+  it("is complete in Portuguese and Spanish, all pending human review", () => {
+    for (const t of pack.terms) {
+      expect(t.reviewed, t.id).toBe(false);
+      for (const lang of ["pt", "es"] as const) {
+        for (const depth of ["curta", "exemplo", "passos"] as const) {
+          expect(explain(t, depth, lang).fellBack, `${t.id} ${depth} ${lang}`).toBe(false);
+        }
+      }
+      expect(t.explanations.es?.names?.length, t.id).toBeGreaterThan(0);
+      if (t.figurative) expect(t.literalMeaning, t.id).toBeTruthy();
+    }
+  });
+
+  it("ids and spoken keys are unique across every pack", () => {
+    expect(new Set(all.map((t) => t.id)).size).toBe(all.length);
+    const owner = new Map<string, string>();
+    for (const t of all) {
+      for (const phrase of [t.canonical, ...t.variants, ...(t.forms ?? [])]) {
+        const key = normalizeKey(phrase);
+        const prev = owner.get(key);
+        expect(prev === undefined || prev === t.id, `${phrase} in ${t.id} and ${prev}`).toBe(true);
+        owner.set(key, t.id);
+      }
+    }
+  });
+
+  it("finds every spoken form of every term", () => {
+    for (const t of pack.terms) {
+      for (const phrase of [t.canonical, ...t.variants, ...(t.forms ?? [])]) {
+        const r = m.match(`hoje vamos ver ${phrase} com calma`);
+        expect(r.terms.map((s) => s.termId), phrase).toEqual([t.id]);
+      }
+    }
+  });
+
+  it("corrects likely misrecognitions and keeps the longest term", () => {
+    const cases: [string, string, string[]][] = [
+      ["o midleware esconde a rede", "o middleware esconde a rede", ["middleware"]],
+      ["cada tred no claster", "cada thread no cluster", ["thread", "cluster"]],
+      ["deu ded lock", "deu deadlock", ["deadlock"]],
+      ["consistência eventual", "consistência eventual", ["consistencia-eventual"]],
+      ["commit em duas fases", "commit em duas fases", ["comprometimento-distribuido"]],
+      ["uma chamada de procedimento remoto", "uma chamada de procedimento remoto", ["rpc"]],
+    ];
+    for (const [input, text, ids] of cases) {
+      const r = m.match(input);
+      expect(r.text).toBe(text);
+      expect(r.terms.map((s) => s.termId)).toEqual(ids);
+    }
+  });
+
+  it("never rewrites ordinary words of a distributed-systems class", () => {
+    const words = [
+      "trade", "treta", "tarde", "três", "rede", "redes", "modelo", "camada", "mensagens", "coordenador",
+      "cliente", "servidor", "servidores", "recurso", "recursos", "evento", "eventos", "sucesso", "soquete",
+      "soco", "social", "clausura", "clássico", "clara", "custo", "claustro", "mestre", "medida", "médio",
+      "multa", "multiplica", "múltiplo", "multidão", "chega", "cheque", "checar", "checagem", "dedo",
+      "astro", "astronauta", "pública", "publicar", "público", "piada", "peça", "ponto", "pontos",
+      "revisão", "prova", "seminário", "trabalho", "falha", "falhas", "líder", "fila", "cópia", "nome", "nomes",
+      "segurança", "chave", "cálculo", "tempo", "horário", "disponível", "arquitetura", "software", "hardware",
+    ];
+    const changed = words.filter((w) => {
+      const r = m.match(w);
+      return r.text !== w;
+    });
+    expect(changed).toEqual([]);
   });
 });

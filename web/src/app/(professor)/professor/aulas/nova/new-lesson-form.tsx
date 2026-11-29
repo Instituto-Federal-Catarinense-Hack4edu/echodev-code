@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { generateLessonCode } from "@/lib/lesson-code";
 import { doc, serverTimestamp, writeBatch } from "firebase/firestore";
 import { getDb } from "@/lib/firebase/client";
-import { DEFAULT_PACK_ID } from "@/lib/terms/pack";
+import { ALL_PACK_IDS } from "@/lib/terms/pack";
 import { useProfile } from "@/lib/firebase/use-profile";
 import { t } from "@/lib/i18n/pt-BR";
 
@@ -49,7 +49,7 @@ export function NewLessonForm() {
         title: title.trim(),
         code,
         status: "criada",
-        pack_ids: [DEFAULT_PACK_ID],
+        pack_ids: ALL_PACK_IDS,
         started_at: null,
         ended_at: null,
         created_at: serverTimestamp(),
