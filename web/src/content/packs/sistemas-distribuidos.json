@@ -1,0 +1,1629 @@
+{
+  "id": "sistemas-distribuidos",
+  "name": "Sistemas Distribuídos",
+  "version": 1,
+  "terms": [
+    {
+      "id": "sistema-distribuido",
+      "canonical": "sistema distribuído",
+      "variants": [],
+      "forms": [
+        "sistemas distribuídos"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um conjunto de computadores independentes que, para quem usa, parece um sistema só. Eles se comunicam por troca de mensagens na rede e cooperam para uma tarefa comum.",
+          "example": "Um serviço de vídeo: o catálogo, o login e os vídeos ficam em máquinas diferentes, mas você vê um único site.",
+          "steps": [
+            "Várias máquinas independentes são ligadas por uma rede.",
+            "Elas trocam mensagens para coordenar o trabalho.",
+            "O usuário enxerga um único sistema."
+          ]
+        },
+        "es": {
+          "names": [
+            "sistema distribuido",
+            "sistemas distribuidos"
+          ],
+          "short": "Sistema distribuido: un conjunto de computadoras independientes que, para quien las usa, parece un solo sistema. Se comunican por intercambio de mensajes en la red y cooperan en una tarea común.",
+          "example": "Un servicio de video: el catálogo, el inicio de sesión y los videos están en máquinas distintas, pero tú ves un único sitio.",
+          "steps": [
+            "Varias máquinas independientes se conectan por una red.",
+            "Intercambian mensajes para coordinar el trabajo.",
+            "El usuario ve un único sistema."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "transparencia",
+      "canonical": "transparência",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Esconder do usuário que o sistema está espalhado em várias máquinas. Há vários tipos: de acesso, de localização, de migração, de replicação, de concorrência e de falha.",
+          "example": "Você abre um arquivo na nuvem sem saber em qual servidor ele está: isso é transparência de localização.",
+          "steps": [
+            "Descubra o que precisa ficar escondido (localização, réplicas, falhas...).",
+            "Dê ao usuário uma interface única.",
+            "Deixe o sistema cuidar da diferença entre as máquinas."
+          ]
+        },
+        "es": {
+          "names": [
+            "transparencia"
+          ],
+          "short": "Transparencia: ocultar al usuario que el sistema está repartido en varias máquinas. Hay varios tipos: de acceso, de ubicación, de migración, de replicación, de concurrencia y de fallo.",
+          "example": "Abres un archivo en la nube sin saber en qué servidor está: eso es transparencia de ubicación.",
+          "steps": [
+            "Define qué debe quedar oculto (ubicación, réplicas, fallos...).",
+            "Ofrece al usuario una interfaz única.",
+            "Deja que el sistema se ocupe de las diferencias entre máquinas."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "escalabilidade",
+      "canonical": "escalabilidade",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "A capacidade de um sistema crescer sem perder muito desempenho. Pode crescer em tamanho (mais usuários e recursos), em distância geográfica e em administração (mais organizações envolvidas).",
+          "example": "Na semana de matrículas, a escola liga mais servidores e o site continua rápido: o sistema escalou.",
+          "steps": [
+            "Meça onde está o gargalo.",
+            "Distribua o trabalho ou replique os dados.",
+            "Adicione máquinas (horizontal) ou reforce a máquina (vertical)."
+          ]
+        },
+        "es": {
+          "names": [
+            "escalabilidad"
+          ],
+          "short": "Escalabilidad: la capacidad de un sistema de crecer sin perder mucho rendimiento. Puede crecer en tamaño (más usuarios y recursos), en distancia geográfica y en administración (más organizaciones).",
+          "example": "En la semana de matrículas, la escuela enciende más servidores y el sitio sigue rápido: el sistema escaló.",
+          "steps": [
+            "Mide dónde está el cuello de botella.",
+            "Reparte el trabajo o replica los datos.",
+            "Agrega máquinas (horizontal) o refuerza la máquina (vertical)."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "middleware",
+      "canonical": "middleware",
+      "variants": [
+        "midleware",
+        "midouer",
+        "mid ware",
+        "middle ware",
+        "mideluer"
+      ],
+      "forms": [
+        "middlewares"
+      ],
+      "category": "conceitos",
+      "figurative": true,
+      "literalMeaning": "Em inglês, \"middle\" quer dizer \"meio\": é o software que fica no meio.",
+      "explanations": {
+        "pt": {
+          "short": "Uma camada de software entre os aplicativos e os sistemas operacionais das máquinas. Ela esconde as diferenças entre as máquinas e oferece serviços comuns, como comunicação e nomes.",
+          "example": "O aplicativo pede 'chame esta função remota' e o middleware cuida da rede, do formato dos dados e dos erros.",
+          "steps": [
+            "O aplicativo usa a interface do middleware.",
+            "O middleware conversa com o sistema operacional de cada máquina.",
+            "Ele entrega serviços prontos: comunicação, nomes, segurança."
+          ]
+        },
+        "es": {
+          "names": [
+            "middleware"
+          ],
+          "short": "Middleware: una capa de software entre las aplicaciones y los sistemas operativos de las máquinas. Oculta las diferencias entre ellas y ofrece servicios comunes, como comunicación y nombres.",
+          "example": "La aplicación pide 'llama a esta función remota' y el middleware se ocupa de la red, del formato de los datos y de los errores.",
+          "steps": [
+            "La aplicación usa la interfaz del middleware.",
+            "El middleware habla con el sistema operativo de cada máquina.",
+            "Entrega servicios listos: comunicación, nombres, seguridad."
+          ],
+          "literal": "En inglés, \"middle\" significa \"medio\": es el software que está en el medio."
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "concorrencia",
+      "canonical": "concorrência",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Várias tarefas em andamento ao mesmo tempo, disputando os mesmos recursos. É preciso coordenar o acesso para que o resultado continue correto.",
+          "example": "Duas pessoas compram o último ingresso ao mesmo tempo: sem controle, o sistema venderia o mesmo ingresso duas vezes.",
+          "steps": [
+            "Identifique o recurso compartilhado.",
+            "Escolha como coordenar o acesso (trava, fila...).",
+            "Teste com vários acessos simultâneos."
+          ]
+        },
+        "es": {
+          "names": [
+            "concurrencia"
+          ],
+          "short": "Concurrencia: varias tareas en curso al mismo tiempo que compiten por los mismos recursos. Hay que coordinar el acceso para que el resultado siga siendo correcto.",
+          "example": "Dos personas compran la última entrada a la vez: sin control, el sistema vendería la misma entrada dos veces.",
+          "steps": [
+            "Identifica el recurso compartido.",
+            "Elige cómo coordinar el acceso (bloqueo, cola...).",
+            "Prueba con varios accesos simultáneos."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "sistema-pervasivo",
+      "canonical": "sistema pervasivo",
+      "variants": [],
+      "forms": [
+        "sistemas pervasivos",
+        "sistemas distribuídos pervasivos",
+        "computação pervasiva"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um sistema distribuído espalhado pelo ambiente, com dispositivos pequenos, móveis ou embutidos. Ele se adapta ao contexto e quase não exige administração do usuário.",
+          "example": "Uma casa com sensores e lâmpadas que se ajustam sozinhas quando alguém entra na sala.",
+          "steps": [
+            "Dispositivos pequenos percebem o ambiente.",
+            "Eles se conectam e trocam dados.",
+            "O sistema se adapta às mudanças sozinho."
+          ]
+        },
+        "es": {
+          "names": [
+            "sistema pervasivo",
+            "sistemas pervasivos"
+          ],
+          "short": "Sistema pervasivo: un sistema distribuido repartido por el entorno, con dispositivos pequeños, móviles o integrados. Se adapta al contexto y casi no exige administración del usuario.",
+          "example": "Una casa con sensores y lámparas que se ajustan solas cuando alguien entra en la sala.",
+          "steps": [
+            "Dispositivos pequeños perciben el entorno.",
+            "Se conectan e intercambian datos.",
+            "El sistema se adapta solo a los cambios."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "computacao-em-nuvem",
+      "canonical": "computação em nuvem",
+      "variants": [],
+      "forms": [
+        "computação na nuvem"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Usar, pela internet, servidores, armazenamento e programas de um provedor, pagando pelo que se usa. Os recursos aumentam ou diminuem conforme a necessidade.",
+          "example": "A escola aluga um servidor por uma semana para o evento e o desliga depois.",
+          "steps": [
+            "Escolha o serviço no provedor.",
+            "Crie o recurso pela internet.",
+            "Aumente, diminua ou desligue quando quiser."
+          ]
+        },
+        "es": {
+          "names": [
+            "computación en la nube",
+            "computación en nube"
+          ],
+          "short": "Computación en la nube: usar por internet servidores, almacenamiento y programas de un proveedor, pagando por lo que se usa. Los recursos aumentan o disminuyen según la necesidad.",
+          "example": "La escuela alquila un servidor por una semana para el evento y lo apaga después.",
+          "steps": [
+            "Elige el servicio del proveedor.",
+            "Crea el recurso por internet.",
+            "Aumenta, reduce o apaga cuando quieras."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "cliente-servidor",
+      "canonical": "cliente-servidor",
+      "variants": [],
+      "forms": [
+        "cliente e servidor",
+        "modelo cliente servidor"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um estilo em que o cliente pede um serviço e o servidor responde. O servidor costuma atender muitos clientes ao mesmo tempo.",
+          "example": "O navegador (cliente) pede uma página e o servidor web devolve o HTML.",
+          "steps": [
+            "O cliente envia um pedido.",
+            "O servidor processa o pedido.",
+            "O servidor devolve a resposta ao cliente."
+          ]
+        },
+        "es": {
+          "names": [
+            "cliente-servidor",
+            "cliente servidor"
+          ],
+          "short": "Cliente-servidor: un estilo en que el cliente pide un servicio y el servidor responde. El servidor suele atender a muchos clientes a la vez.",
+          "example": "El navegador (cliente) pide una página y el servidor web devuelve el HTML.",
+          "steps": [
+            "El cliente envía una solicitud.",
+            "El servidor procesa la solicitud.",
+            "El servidor devuelve la respuesta al cliente."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "peer-to-peer",
+      "canonical": "peer-to-peer",
+      "variants": [
+        "peer to peer",
+        "pir tu pir",
+        "pier to pier",
+        "pi to pi"
+      ],
+      "forms": [
+        "P2P",
+        "ponto a ponto"
+      ],
+      "category": "conceitos",
+      "figurative": true,
+      "literalMeaning": "Em inglês, \"peer\" quer dizer \"igual\" ou \"colega\": de igual para igual.",
+      "explanations": {
+        "pt": {
+          "short": "Uma arquitetura em que os participantes são iguais: cada um pode pedir e também oferecer serviços. Não depende de um servidor central para tudo.",
+          "example": "Num programa de compartilhamento de arquivos, quem baixa um pedaço também envia esse pedaço para os outros.",
+          "steps": [
+            "Cada nó entra na rede e encontra outros nós.",
+            "Os nós trocam dados diretamente.",
+            "Se um nó sai, os outros continuam."
+          ]
+        },
+        "es": {
+          "names": [
+            "peer-to-peer",
+            "entre pares"
+          ],
+          "short": "Peer-to-peer: una arquitectura en que los participantes son iguales: cada uno puede pedir y también ofrecer servicios. No depende de un servidor central para todo.",
+          "example": "En un programa para compartir archivos, quien descarga una parte también la envía a los demás.",
+          "steps": [
+            "Cada nodo entra en la red y encuentra a otros.",
+            "Los nodos intercambian datos directamente.",
+            "Si un nodo se va, los demás siguen."
+          ],
+          "literal": "En inglés, \"peer\" significa \"igual\" o \"par\": de igual a igual."
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "arquitetura-centralizada",
+      "canonical": "arquitetura centralizada",
+      "variants": [],
+      "forms": [
+        "arquiteturas centralizadas"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um ponto central (em geral o servidor) concentra o controle ou os dados, e os outros dependem dele. É simples, mas o ponto central pode virar gargalo e ponto único de falha.",
+          "example": "Um sistema de notas em um único servidor: se ele cair, ninguém consulta as notas.",
+          "steps": [
+            "Um servidor guarda os dados e as regras.",
+            "Os clientes fazem pedidos a ele.",
+            "Planeje o que acontece se ele falhar."
+          ]
+        },
+        "es": {
+          "names": [
+            "arquitectura centralizada",
+            "arquitecturas centralizadas"
+          ],
+          "short": "Arquitectura centralizada: un punto central (en general el servidor) concentra el control o los datos, y los demás dependen de él. Es simple, pero puede volverse cuello de botella y punto único de fallo.",
+          "example": "Un sistema de notas en un único servidor: si se cae, nadie consulta las notas.",
+          "steps": [
+            "Un servidor guarda los datos y las reglas.",
+            "Los clientes le hacen solicitudes.",
+            "Planifica qué pasa si falla."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "arquitetura-descentralizada",
+      "canonical": "arquitetura descentralizada",
+      "variants": [],
+      "forms": [
+        "arquiteturas descentralizadas"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "O controle e os dados ficam divididos entre vários participantes, sem um centro único. Costuma ser mais resistente a falhas, porém mais difícil de coordenar.",
+          "example": "Numa rede peer-to-peer, se alguns computadores saem, os outros continuam compartilhando.",
+          "steps": [
+            "Divida os dados e o controle entre os nós.",
+            "Defina como um nó encontra os dados de que precisa.",
+            "Trate a entrada e a saída de nós."
+          ]
+        },
+        "es": {
+          "names": [
+            "arquitectura descentralizada",
+            "arquitecturas descentralizadas"
+          ],
+          "short": "Arquitectura descentralizada: el control y los datos se reparten entre varios participantes, sin un centro único. Suele resistir mejor los fallos, pero es más difícil de coordinar.",
+          "example": "En una red peer-to-peer, si algunas computadoras salen, las demás siguen compartiendo.",
+          "steps": [
+            "Reparte los datos y el control entre los nodos.",
+            "Define cómo un nodo encuentra lo que necesita.",
+            "Trata la entrada y salida de nodos."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "arquitetura-hibrida",
+      "canonical": "arquitetura híbrida",
+      "variants": [],
+      "forms": [
+        "arquiteturas híbridas"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Combina partes centralizadas e descentralizadas. Usa um ponto central para o que é mais fácil assim e deixa o trabalho pesado distribuído.",
+          "example": "Um programa de arquivos em que um servidor guarda a lista de quem tem cada arquivo e os usuários trocam os arquivos entre si.",
+          "steps": [
+            "Escolha o que precisa de um ponto central.",
+            "Distribua o resto entre os participantes.",
+            "Veja o que acontece se o ponto central cair."
+          ]
+        },
+        "es": {
+          "names": [
+            "arquitectura híbrida",
+            "arquitecturas híbridas"
+          ],
+          "short": "Arquitectura híbrida: combina partes centralizadas y descentralizadas. Usa un punto central para lo que así es más fácil y deja el trabajo pesado distribuido.",
+          "example": "Un programa de archivos en que un servidor guarda la lista de quién tiene cada archivo y los usuarios intercambian los archivos entre sí.",
+          "steps": [
+            "Elige qué necesita un punto central.",
+            "Reparte el resto entre los participantes.",
+            "Mira qué pasa si el punto central se cae."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "publish-subscribe",
+      "canonical": "publish-subscribe",
+      "variants": [
+        "publish subscribe",
+        "publishe subscribe",
+        "pablish subscribe",
+        "publish subscraibe"
+      ],
+      "forms": [
+        "publicação e assinatura"
+      ],
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um estilo em que quem publica não conhece quem recebe. Quem publica envia eventos por assunto, e quem se inscreveu naquele assunto recebe.",
+          "example": "Um aplicativo publica 'nova nota'; o boletim e o aplicativo do aluno, inscritos nesse assunto, recebem.",
+          "steps": [
+            "Os interessados se inscrevem em um assunto.",
+            "Alguém publica um evento nesse assunto.",
+            "O sistema entrega o evento a todos os inscritos."
+          ]
+        },
+        "es": {
+          "names": [
+            "publish-subscribe",
+            "publicación-suscripción"
+          ],
+          "short": "Publish-subscribe: un estilo en que quien publica no conoce a quien recibe. Quien publica envía eventos por tema, y quien se suscribió a ese tema los recibe.",
+          "example": "Una aplicación publica 'nueva nota'; el boletín y la aplicación del alumno, suscritos a ese tema, la reciben.",
+          "steps": [
+            "Los interesados se suscriben a un tema.",
+            "Alguien publica un evento en ese tema.",
+            "El sistema entrega el evento a todos los suscriptores."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "arquitetura-em-camadas",
+      "canonical": "arquitetura em camadas",
+      "variants": [],
+      "forms": [
+        "arquiteturas em camadas"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "O sistema é dividido em camadas, e cada uma usa os serviços da camada de baixo. Um exemplo comum é interface, regras do negócio e dados.",
+          "example": "A tela pede 'salvar nota', a camada de regras valida e a camada de dados grava no banco.",
+          "steps": [
+            "Separe as responsabilidades em camadas.",
+            "Cada camada fala só com a vizinha.",
+            "Troque uma camada sem mexer nas outras."
+          ]
+        },
+        "es": {
+          "names": [
+            "arquitectura en capas",
+            "arquitecturas en capas"
+          ],
+          "short": "Arquitectura en capas: el sistema se divide en capas, y cada una usa los servicios de la capa inferior. Un ejemplo común es interfaz, reglas de negocio y datos.",
+          "example": "La pantalla pide 'guardar nota', la capa de reglas valida y la capa de datos graba en la base.",
+          "steps": [
+            "Separa las responsabilidades en capas.",
+            "Cada capa habla solo con la vecina.",
+            "Cambia una capa sin tocar las otras."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "interceptador",
+      "canonical": "interceptador",
+      "variants": [],
+      "forms": [
+        "interceptadores"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um trecho de software que entra no caminho de uma chamada e faz algo a mais, sem mudar o programa original. É uma forma de adaptar o middleware.",
+          "example": "Antes de cada chamada remota, um interceptador registra quem chamou e quanto tempo levou.",
+          "steps": [
+            "A chamada sai do programa.",
+            "O interceptador a captura e executa uma ação extra.",
+            "A chamada segue para o destino."
+          ]
+        },
+        "es": {
+          "names": [
+            "interceptor",
+            "interceptores"
+          ],
+          "short": "Interceptor: un trozo de software que entra en el camino de una llamada y hace algo más, sin cambiar el programa original. Es una forma de adaptar el middleware.",
+          "example": "Antes de cada llamada remota, un interceptor registra quién llamó y cuánto tardó.",
+          "steps": [
+            "La llamada sale del programa.",
+            "El interceptor la captura y ejecuta una acción extra.",
+            "La llamada sigue hacia su destino."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "autogerenciamento",
+      "canonical": "autogerenciamento",
+      "variants": [],
+      "forms": [
+        "realimentação de controle"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "A capacidade de o sistema se ajustar sozinho, observando como está e corrigindo o que precisa. Costuma usar um ciclo de realimentação: medir, analisar e agir.",
+          "example": "Se o tempo de resposta sobe, o sistema liga mais um servidor sem ninguém pedir.",
+          "steps": [
+            "Meça o estado do sistema.",
+            "Compare com o que é desejado.",
+            "Aja para corrigir e meça de novo."
+          ]
+        },
+        "es": {
+          "names": [
+            "autogestión",
+            "autoadministración"
+          ],
+          "short": "Autogestión: la capacidad del sistema de ajustarse solo, observando cómo está y corrigiendo lo que haga falta. Suele usar un ciclo de retroalimentación: medir, analizar y actuar.",
+          "example": "Si el tiempo de respuesta sube, el sistema enciende otro servidor sin que nadie lo pida.",
+          "steps": [
+            "Mide el estado del sistema.",
+            "Compáralo con lo deseado.",
+            "Actúa para corregir y vuelve a medir."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "astrolabe",
+      "canonical": "Astrolabe",
+      "variants": [
+        "astrolábio",
+        "astrolabio",
+        "astro lab"
+      ],
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um sistema de monitoração que junta informações de muitas máquinas em resumos organizados em hierarquia. Assim dá para saber o estado geral sem consultar uma por uma.",
+          "example": "Em vez de perguntar a 1.000 servidores, consulta-se a média de uso de cada zona.",
+          "steps": [
+            "Cada máquina informa o próprio estado.",
+            "As zonas calculam resumos (média, máximo...).",
+            "O resumo sobe de nível até a visão geral."
+          ]
+        },
+        "es": {
+          "names": [
+            "astrolabe",
+            "astrolabio"
+          ],
+          "short": "Astrolabe: un sistema de monitoreo que reúne información de muchas máquinas en resúmenes jerárquicos. Así se conoce el estado general sin consultar una por una.",
+          "example": "En vez de preguntar a 1.000 servidores, se consulta el promedio de uso de cada zona.",
+          "steps": [
+            "Cada máquina informa su estado.",
+            "Las zonas calculan resúmenes (promedio, máximo...).",
+            "El resumen sube de nivel hasta la vista general."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "processo",
+      "canonical": "processo",
+      "variants": [],
+      "forms": [
+        "processos"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um programa em execução, com memória e recursos próprios. Processos são isolados: um não mexe na memória do outro sem pedir.",
+          "example": "O navegador e o editor de texto abertos ao mesmo tempo são processos diferentes.",
+          "steps": [
+            "O sistema operacional cria o processo.",
+            "Ele ganha memória e recursos próprios.",
+            "Processos trocam mensagens para cooperar."
+          ]
+        },
+        "es": {
+          "names": [
+            "proceso",
+            "procesos"
+          ],
+          "short": "Proceso: un programa en ejecución, con memoria y recursos propios. Los procesos están aislados: uno no toca la memoria del otro sin pedirlo.",
+          "example": "El navegador y el editor de texto abiertos a la vez son procesos distintos.",
+          "steps": [
+            "El sistema operativo crea el proceso.",
+            "Recibe memoria y recursos propios.",
+            "Los procesos intercambian mensajes para cooperar."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "thread",
+      "canonical": "thread",
+      "variants": [
+        "tred",
+        "treds"
+      ],
+      "forms": [
+        "threads"
+      ],
+      "category": "conceitos",
+      "figurative": true,
+      "literalMeaning": "Em inglês, \"thread\" quer dizer \"fio\" ou \"linha\".",
+      "explanations": {
+        "pt": {
+          "short": "Uma linha de execução dentro de um processo. Várias threads do mesmo processo dividem a memória, então trocam dados rápido, mas precisam de cuidado para não se atrapalhar.",
+          "example": "Um servidor web usa uma thread para cada pedido: enquanto uma espera o disco, outra atende.",
+          "steps": [
+            "Um processo cria as threads.",
+            "As threads compartilham a memória do processo.",
+            "Use sincronização ao mexer nos mesmos dados."
+          ]
+        },
+        "es": {
+          "names": [
+            "hilo",
+            "hilos",
+            "thread"
+          ],
+          "short": "Hilo (thread): una línea de ejecución dentro de un proceso. Varios hilos del mismo proceso comparten la memoria, así que intercambian datos rápido, pero hay que cuidar que no se estorben.",
+          "example": "Un servidor web usa un hilo para cada solicitud: mientras uno espera el disco, otro atiende.",
+          "steps": [
+            "Un proceso crea los hilos.",
+            "Los hilos comparten la memoria del proceso.",
+            "Usa sincronización al tocar los mismos datos."
+          ],
+          "literal": "En inglés, \"thread\" significa \"hilo\"."
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "virtualizacao",
+      "canonical": "virtualização",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Fazer um computador se comportar como se fosse vários, ou imitar um recurso que não está ali fisicamente. Permite usar melhor a máquina e isolar programas.",
+          "example": "Um único servidor roda três sistemas operacionais diferentes, cada um na sua máquina virtual.",
+          "steps": [
+            "Instale o programa de virtualização.",
+            "Crie uma máquina virtual.",
+            "Instale nela o sistema e os programas."
+          ]
+        },
+        "es": {
+          "names": [
+            "virtualización"
+          ],
+          "short": "Virtualización: hacer que una computadora se comporte como si fuera varias, o imitar un recurso que no está ahí físicamente. Permite aprovechar mejor la máquina y aislar programas.",
+          "example": "Un único servidor ejecuta tres sistemas operativos distintos, cada uno en su máquina virtual.",
+          "steps": [
+            "Instala el programa de virtualización.",
+            "Crea una máquina virtual.",
+            "Instala en ella el sistema y los programas."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "maquina-virtual",
+      "canonical": "máquina virtual",
+      "variants": [],
+      "forms": [
+        "máquinas virtuais"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um computador simulado por software dentro de outro computador. Tem sistema operacional próprio e fica isolado das outras máquinas virtuais.",
+          "example": "No laboratório, você abre um Linux em uma máquina virtual sem apagar o Windows.",
+          "steps": [
+            "O hipervisor cria a máquina virtual.",
+            "Ela recebe parte da memória e do disco.",
+            "Você instala um sistema e usa como um computador."
+          ]
+        },
+        "es": {
+          "names": [
+            "máquina virtual",
+            "máquinas virtuales"
+          ],
+          "short": "Máquina virtual: una computadora simulada por software dentro de otra. Tiene su propio sistema operativo y está aislada de las demás.",
+          "example": "En el laboratorio, abres un Linux en una máquina virtual sin borrar Windows.",
+          "steps": [
+            "El hipervisor crea la máquina virtual.",
+            "Recibe parte de la memoria y del disco.",
+            "Instalas un sistema y la usas como una computadora."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "cluster",
+      "canonical": "cluster",
+      "variants": [
+        "claster",
+        "clâster",
+        "clusteer"
+      ],
+      "forms": [
+        "clusters"
+      ],
+      "category": "conceitos",
+      "figurative": true,
+      "literalMeaning": "Em inglês, \"cluster\" quer dizer \"aglomerado\" ou \"grupo\".",
+      "explanations": {
+        "pt": {
+          "short": "Um grupo de computadores ligados por uma rede rápida que trabalham juntos como se fossem um. Serve para dar mais capacidade ou para continuar funcionando se uma máquina falhar.",
+          "example": "Um site grande divide os acessos entre dez servidores iguais que formam um cluster.",
+          "steps": [
+            "Ligue várias máquinas em rede rápida.",
+            "Distribua os pedidos entre elas.",
+            "Se uma cair, as outras assumem."
+          ]
+        },
+        "es": {
+          "names": [
+            "clúster",
+            "cluster",
+            "clusters"
+          ],
+          "short": "Clúster: un grupo de computadoras unidas por una red rápida que trabajan juntas como si fueran una. Sirve para dar más capacidad o para seguir funcionando si una máquina falla.",
+          "example": "Un sitio grande reparte los accesos entre diez servidores iguales que forman un clúster.",
+          "steps": [
+            "Conecta varias máquinas en una red rápida.",
+            "Reparte las solicitudes entre ellas.",
+            "Si una cae, las demás la reemplazan."
+          ],
+          "literal": "En inglés, \"cluster\" significa \"racimo\" o \"grupo\"."
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "migracao-de-codigo",
+      "canonical": "migração de código",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Mover um programa (ou parte dele) de uma máquina para outra, às vezes enquanto ele está rodando. Ajuda a dividir a carga e a levar o processamento para perto dos dados.",
+          "example": "Em vez de baixar um banco enorme, envia-se o programa de consulta até o servidor do banco.",
+          "steps": [
+            "Escolha o que vai migrar (código, dados, estado).",
+            "Envie para a outra máquina.",
+            "Retome a execução lá."
+          ]
+        },
+        "es": {
+          "names": [
+            "migración de código"
+          ],
+          "short": "Migración de código: mover un programa (o parte de él) de una máquina a otra, a veces mientras se ejecuta. Ayuda a repartir la carga y a llevar el procesamiento cerca de los datos.",
+          "example": "En vez de descargar una base enorme, se envía el programa de consulta al servidor de la base.",
+          "steps": [
+            "Elige qué migrar (código, datos, estado).",
+            "Envíalo a la otra máquina.",
+            "Retoma allí la ejecución."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "rpc",
+      "canonical": "RPC",
+      "variants": [],
+      "forms": [
+        "chamada de procedimento remoto",
+        "chamadas de procedimento remoto",
+        "chamada remota",
+        "chamadas remotas"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Chamada de procedimento remoto: chamar uma função de outra máquina como se fosse local. O software esconde o envio da mensagem e a espera pela resposta.",
+          "example": "O programa chama somar(2, 3) e a conta é feita em outro computador, que devolve 5.",
+          "steps": [
+            "O cliente chama a função normalmente.",
+            "Um representante (stub) empacota os dados e envia.",
+            "O servidor executa e devolve a resposta."
+          ]
+        },
+        "es": {
+          "names": [
+            "RPC",
+            "llamada a procedimiento remoto"
+          ],
+          "short": "RPC (llamada a procedimiento remoto): llamar a una función de otra máquina como si fuera local. El software oculta el envío del mensaje y la espera de la respuesta.",
+          "example": "El programa llama a sumar(2, 3) y la cuenta se hace en otra computadora, que devuelve 5.",
+          "steps": [
+            "El cliente llama a la función normalmente.",
+            "Un representante (stub) empaqueta los datos y los envía.",
+            "El servidor ejecuta y devuelve la respuesta."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "socket",
+      "canonical": "socket",
+      "variants": [],
+      "forms": [
+        "sockets",
+        "soquete",
+        "soquetes"
+      ],
+      "category": "conceitos",
+      "figurative": true,
+      "literalMeaning": "Em inglês, \"socket\" quer dizer \"tomada\" ou \"encaixe\".",
+      "explanations": {
+        "pt": {
+          "short": "Um ponto de comunicação que um programa usa para enviar e receber dados pela rede. Cada lado abre um socket e eles se conectam.",
+          "example": "O servidor abre um socket na porta 80 e espera conexões; o navegador abre outro e se conecta.",
+          "steps": [
+            "O servidor abre um socket e espera.",
+            "O cliente abre um socket e se conecta.",
+            "Os dois trocam dados até fechar."
+          ]
+        },
+        "es": {
+          "names": [
+            "socket",
+            "sockets"
+          ],
+          "short": "Socket: un punto de comunicación que un programa usa para enviar y recibir datos por la red. Cada lado abre un socket y se conectan.",
+          "example": "El servidor abre un socket en el puerto 80 y espera conexiones; el navegador abre otro y se conecta.",
+          "steps": [
+            "El servidor abre un socket y espera.",
+            "El cliente abre un socket y se conecta.",
+            "Ambos intercambian datos hasta cerrar."
+          ],
+          "literal": "En inglés, \"socket\" significa \"enchufe\" o \"toma\"."
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "fila-de-mensagens",
+      "canonical": "fila de mensagens",
+      "variants": [],
+      "forms": [
+        "filas de mensagens",
+        "fila de mensagem"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um lugar onde mensagens esperam até serem lidas. Quem envia e quem recebe não precisam estar ligados ao mesmo tempo.",
+          "example": "O pedido do aluno entra na fila; o servidor de matrículas lê quando estiver livre.",
+          "steps": [
+            "Quem envia coloca a mensagem na fila.",
+            "A fila guarda a mensagem.",
+            "Quem recebe retira quando puder."
+          ]
+        },
+        "es": {
+          "names": [
+            "cola de mensajes",
+            "colas de mensajes"
+          ],
+          "short": "Cola de mensajes: un lugar donde los mensajes esperan hasta ser leídos. Quien envía y quien recibe no necesitan estar conectados a la vez.",
+          "example": "La solicitud del alumno entra en la cola; el servidor de matrículas la lee cuando esté libre.",
+          "steps": [
+            "Quien envía coloca el mensaje en la cola.",
+            "La cola guarda el mensaje.",
+            "Quien recibe lo retira cuando puede."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "multicast",
+      "canonical": "multicast",
+      "variants": [
+        "multicaste",
+        "multi cast",
+        "malticast"
+      ],
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Enviar uma mesma mensagem para um grupo de destinatários de uma vez. Evita mandar uma cópia separada para cada um.",
+          "example": "A transmissão de uma aula é enviada uma vez e chega a todos os inscritos do grupo.",
+          "steps": [
+            "Forme o grupo de destinatários.",
+            "Envie a mensagem uma vez para o grupo.",
+            "A rede ou o middleware entrega a cada membro."
+          ]
+        },
+        "es": {
+          "names": [
+            "multicast",
+            "multidifusión"
+          ],
+          "short": "Multicast: enviar un mismo mensaje a un grupo de destinatarios de una vez. Evita enviar una copia separada a cada uno.",
+          "example": "La transmisión de una clase se envía una vez y llega a todos los suscriptores del grupo.",
+          "steps": [
+            "Forma el grupo de destinatarios.",
+            "Envía el mensaje una vez al grupo.",
+            "La red o el middleware lo entrega a cada miembro."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "latencia",
+      "canonical": "latência",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "O tempo que uma mensagem leva para ir de um ponto a outro. Em sistemas distribuídos, ela costuma limitar a rapidez da resposta.",
+          "example": "Uma chamada para um servidor em outro país demora mais do que para um no mesmo prédio.",
+          "steps": [
+            "Meça o tempo de ida e volta.",
+            "Veja quanto é rede e quanto é processamento.",
+            "Aproxime os dados ou diminua as viagens."
+          ]
+        },
+        "es": {
+          "names": [
+            "latencia"
+          ],
+          "short": "Latencia: el tiempo que tarda un mensaje en ir de un punto a otro. En sistemas distribuidos suele limitar la rapidez de la respuesta.",
+          "example": "Una llamada a un servidor en otro país tarda más que a uno en el mismo edificio.",
+          "steps": [
+            "Mide el tiempo de ida y vuelta.",
+            "Mira cuánto es red y cuánto es procesamiento.",
+            "Acerca los datos o reduce los viajes."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "nomeacao",
+      "canonical": "nomeação",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Dar nomes a recursos e descobrir onde eles estão. O nome é fácil para as pessoas, e o sistema o traduz para um endereço.",
+          "example": "Você digita escola.edu.br e o sistema encontra o endereço IP do servidor.",
+          "steps": [
+            "Cada recurso recebe um nome.",
+            "Um serviço guarda a relação entre nome e endereço.",
+            "O programa pergunta ao serviço e usa o endereço."
+          ]
+        },
+        "es": {
+          "names": [
+            "nombrado",
+            "nomenclatura"
+          ],
+          "short": "Nombrado: dar nombres a los recursos y descubrir dónde están. El nombre es fácil para las personas y el sistema lo traduce a una dirección.",
+          "example": "Escribes escuela.edu y el sistema encuentra la dirección IP del servidor.",
+          "steps": [
+            "Cada recurso recibe un nombre.",
+            "Un servicio guarda la relación entre nombre y dirección.",
+            "El programa pregunta al servicio y usa la dirección."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "dns",
+      "canonical": "DNS",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "O sistema de nomes da internet: traduz nomes como ifc.edu.br em endereços IP. É distribuído: vários servidores guardam pedaços dessa lista.",
+          "example": "Ao abrir um site, o navegador primeiro pergunta ao DNS qual é o endereço IP dele.",
+          "steps": [
+            "O navegador pergunta o nome ao DNS.",
+            "Servidores consultam uns aos outros.",
+            "A resposta é o endereço IP do site."
+          ]
+        },
+        "es": {
+          "names": [
+            "DNS"
+          ],
+          "short": "DNS: el sistema de nombres de internet, que traduce nombres como ifc.edu.br en direcciones IP. Es distribuido: varios servidores guardan partes de esa lista.",
+          "example": "Al abrir un sitio, el navegador primero pregunta al DNS cuál es su dirección IP.",
+          "steps": [
+            "El navegador pregunta el nombre al DNS.",
+            "Los servidores se consultan entre sí.",
+            "La respuesta es la dirección IP del sitio."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "relogio-logico",
+      "canonical": "relógio lógico",
+      "variants": [],
+      "forms": [
+        "relógios lógicos",
+        "relógio de Lamport",
+        "relógios de Lamport"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um contador que ordena eventos quando os relógios das máquinas não são iguais. O importante é saber o que veio antes, não a hora exata.",
+          "example": "No relógio de Lamport, se uma mensagem sai com número 5, quem recebe ajusta o próprio contador para pelo menos 6.",
+          "steps": [
+            "Cada processo tem um contador.",
+            "Some 1 a cada evento e envie o número nas mensagens.",
+            "Ao receber, use o maior valor entre o seu e o recebido, e some 1."
+          ]
+        },
+        "es": {
+          "names": [
+            "reloj lógico",
+            "relojes lógicos"
+          ],
+          "short": "Reloj lógico: un contador que ordena eventos cuando los relojes de las máquinas no coinciden. Lo importante es saber qué ocurrió antes, no la hora exacta.",
+          "example": "En el reloj de Lamport, si un mensaje sale con el número 5, quien lo recibe ajusta su contador a 6 como mínimo.",
+          "steps": [
+            "Cada proceso tiene un contador.",
+            "Suma 1 en cada evento y envía el número en los mensajes.",
+            "Al recibir, toma el mayor entre el tuyo y el recibido, y suma 1."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "exclusao-mutua",
+      "canonical": "exclusão mútua",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "A garantia de que só um processo por vez usa um recurso compartilhado. Em sistemas distribuídos, isso é feito com troca de mensagens, por exemplo com um coordenador.",
+          "example": "Duas máquinas querem gravar no mesmo arquivo: o coordenador deixa uma gravar e a outra espera.",
+          "steps": [
+            "O processo pede permissão para usar o recurso.",
+            "Quem coordena dá a permissão a um só.",
+            "Ao terminar, o processo libera o recurso."
+          ]
+        },
+        "es": {
+          "names": [
+            "exclusión mutua"
+          ],
+          "short": "Exclusión mutua: la garantía de que un solo proceso a la vez usa un recurso compartido. En sistemas distribuidos se logra con mensajes, por ejemplo con un coordinador.",
+          "example": "Dos máquinas quieren escribir en el mismo archivo: el coordinador deja escribir a una y la otra espera.",
+          "steps": [
+            "El proceso pide permiso para usar el recurso.",
+            "Quien coordina da el permiso a uno solo.",
+            "Al terminar, el proceso libera el recurso."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "eleicao-de-lider",
+      "canonical": "eleição de líder",
+      "variants": [],
+      "forms": [
+        "eleição de coordenador",
+        "algoritmo de eleição",
+        "algoritmos de eleição"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um algoritmo em que os processos escolhem um coordenador entre si. É usado quando o coordenador anterior falha ou no início.",
+          "example": "No algoritmo do valentão, quem percebe que o coordenador caiu inicia a eleição, e ganha o processo ativo de maior número.",
+          "steps": [
+            "Alguém percebe que falta um líder.",
+            "Os processos trocam mensagens de eleição.",
+            "O vencedor avisa a todos."
+          ]
+        },
+        "es": {
+          "names": [
+            "elección de líder",
+            "elección de coordinador"
+          ],
+          "short": "Elección de líder: un algoritmo en que los procesos eligen un coordinador entre ellos. Se usa cuando el coordinador anterior falla o al inicio.",
+          "example": "En el algoritmo del matón (bully), quien nota que el coordinador cayó inicia la elección, y gana el proceso activo con mayor número.",
+          "steps": [
+            "Alguien nota que falta un líder.",
+            "Los procesos intercambian mensajes de elección.",
+            "El ganador avisa a todos."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "deadlock",
+      "canonical": "deadlock",
+      "variants": [
+        "dedlock",
+        "ded lock",
+        "dead lock",
+        "dédlóque",
+        "dedloque"
+      ],
+      "forms": [
+        "deadlocks"
+      ],
+      "category": "conceitos",
+      "figurative": true,
+      "literalMeaning": "Em inglês, \"deadlock\" quer dizer \"impasse\".",
+      "explanations": {
+        "pt": {
+          "short": "Um impasse: cada processo espera por um recurso que está com outro, e ninguém anda. O sistema trava até alguém ceder ou ser interrompido.",
+          "example": "O processo A tem o arquivo 1 e quer o 2; o processo B tem o 2 e quer o 1.",
+          "steps": [
+            "Dois processos seguram um recurso cada.",
+            "Cada um espera pelo recurso do outro.",
+            "É preciso evitar, detectar ou quebrar a espera."
+          ]
+        },
+        "es": {
+          "names": [
+            "interbloqueo",
+            "bloqueo mutuo",
+            "deadlock"
+          ],
+          "short": "Interbloqueo (deadlock): cada proceso espera un recurso que tiene otro, y nadie avanza. El sistema se traba hasta que alguien ceda o sea interrumpido.",
+          "example": "El proceso A tiene el archivo 1 y quiere el 2; el proceso B tiene el 2 y quiere el 1.",
+          "steps": [
+            "Dos procesos retienen un recurso cada uno.",
+            "Cada uno espera el recurso del otro.",
+            "Hay que evitar, detectar o romper la espera."
+          ],
+          "literal": "En inglés, \"deadlock\" significa \"punto muerto\"."
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "replicacao",
+      "canonical": "replicação",
+      "variants": [],
+      "forms": [
+        "replicações",
+        "réplica",
+        "réplicas"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Manter cópias dos mesmos dados em várias máquinas. Aumenta a disponibilidade e pode deixar a leitura mais rápida, mas exige manter as cópias de acordo entre si.",
+          "example": "As notas ficam em três servidores: se um cair, os outros dois ainda respondem.",
+          "steps": [
+            "Copie os dados para outras máquinas.",
+            "Escolha como atualizar as cópias.",
+            "Teste a queda de uma delas."
+          ]
+        },
+        "es": {
+          "names": [
+            "replicación"
+          ],
+          "short": "Replicación: mantener copias de los mismos datos en varias máquinas. Aumenta la disponibilidad y puede acelerar la lectura, pero exige mantener las copias de acuerdo entre sí.",
+          "example": "Las notas están en tres servidores: si uno cae, los otros dos aún responden.",
+          "steps": [
+            "Copia los datos a otras máquinas.",
+            "Elige cómo actualizar las copias.",
+            "Prueba la caída de una de ellas."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "consistencia",
+      "canonical": "consistência",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Quanto as cópias dos dados concordam entre si. Na consistência forte, quem lê vê sempre a última gravação; outros modelos aceitam pequenos atrasos.",
+          "example": "Você muda a senha e, logo depois, outro servidor já precisa aceitar a nova: isso pede consistência forte.",
+          "steps": [
+            "Defina o que o usuário pode ver.",
+            "Escolha o modelo de consistência.",
+            "Pese a resposta rápida contra o acordo entre cópias."
+          ]
+        },
+        "es": {
+          "names": [
+            "consistencia"
+          ],
+          "short": "Consistencia: cuánto coinciden entre sí las copias de los datos. En la consistencia fuerte, quien lee ve siempre la última escritura; otros modelos aceptan pequeños retrasos.",
+          "example": "Cambias la contraseña y, enseguida, otro servidor ya debe aceptar la nueva: eso pide consistencia fuerte.",
+          "steps": [
+            "Define qué puede ver el usuario.",
+            "Elige el modelo de consistencia.",
+            "Pesa la respuesta rápida contra el acuerdo entre copias."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "consistencia-eventual",
+      "canonical": "consistência eventual",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um modelo em que as cópias podem ficar diferentes por um tempo, mas, se ninguém mais gravar, todas acabam iguais. É comum quando a disponibilidade importa mais que o dado exato no momento.",
+          "example": "Uma foto curtida aparece com 10 curtidas para você e 12 para outra pessoa; depois, as duas veem o mesmo número.",
+          "steps": [
+            "Grave em uma cópia.",
+            "As outras recebem a mudança depois.",
+            "Com o tempo, todas ficam iguais."
+          ]
+        },
+        "es": {
+          "names": [
+            "consistencia eventual"
+          ],
+          "short": "Consistencia eventual: un modelo en que las copias pueden diferir por un tiempo, pero, si nadie escribe más, todas terminan iguales. Es común cuando importa más la disponibilidad que el dato exacto en el momento.",
+          "example": "Una foto aparece con 10 me gusta para ti y 12 para otra persona; después, ambos ven el mismo número.",
+          "steps": [
+            "Escribe en una copia.",
+            "Las demás reciben el cambio después.",
+            "Con el tiempo, todas quedan iguales."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "teorema-cap",
+      "canonical": "teorema CAP",
+      "variants": [
+        "teorema cape"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Diz que, quando a rede se divide (partição), um sistema distribuído precisa escolher entre consistência e disponibilidade. As três letras são consistência, disponibilidade e tolerância a partições.",
+          "example": "Com a rede cortada entre dois servidores, ou o sistema recusa gravações para não errar, ou aceita e arrisca dados diferentes.",
+          "steps": [
+            "Imagine a rede cortada entre as máquinas.",
+            "Decida se o sistema responde ou se recusa.",
+            "Anote o que se perde em cada escolha."
+          ]
+        },
+        "es": {
+          "names": [
+            "teorema CAP"
+          ],
+          "short": "Teorema CAP: dice que, cuando la red se divide (partición), un sistema distribuido debe elegir entre consistencia y disponibilidad. Las letras son consistencia, disponibilidad y tolerancia a particiones.",
+          "example": "Con la red cortada entre dos servidores, o el sistema rechaza escrituras para no errar, o las acepta y arriesga datos distintos.",
+          "steps": [
+            "Imagina la red cortada entre las máquinas.",
+            "Decide si el sistema responde o se niega.",
+            "Anota qué se pierde en cada elección."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "quorum",
+      "canonical": "quórum",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "O número mínimo de cópias ou participantes que precisam concordar para uma operação valer. Garante que leitura e escrita se encontrem em pelo menos uma cópia em comum.",
+          "example": "Com 5 cópias, escrever em 3 e ler de 3 garante que a leitura veja a última escrita.",
+          "steps": [
+            "Conte as cópias.",
+            "Escolha quantas confirmam a escrita e a leitura.",
+            "A soma deve ser maior que o total de cópias."
+          ]
+        },
+        "es": {
+          "names": [
+            "quórum",
+            "quorum"
+          ],
+          "short": "Quórum: el número mínimo de copias o participantes que deben estar de acuerdo para que una operación valga. Garantiza que lectura y escritura coincidan en al menos una copia.",
+          "example": "Con 5 copias, escribir en 3 y leer de 3 garantiza que la lectura vea la última escritura.",
+          "steps": [
+            "Cuenta las copias.",
+            "Elige cuántas confirman la escritura y la lectura.",
+            "La suma debe ser mayor que el total de copias."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "tolerancia-a-falhas",
+      "canonical": "tolerância a falhas",
+      "variants": [],
+      "forms": [
+        "tolerância à falhas",
+        "tolerante a falhas",
+        "tolerantes a falhas"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "A capacidade de continuar funcionando, mesmo que pior, quando partes do sistema falham. Costuma usar cópias, detecção de falha e troca automática.",
+          "example": "Se um servidor queima, outro assume e quem usa só percebe uma pequena demora.",
+          "steps": [
+            "Detecte a falha.",
+            "Mantenha cópias ou substitutos.",
+            "Troque para o substituto sem parar o serviço."
+          ]
+        },
+        "es": {
+          "names": [
+            "tolerancia a fallos",
+            "tolerante a fallos",
+            "tolerancia a fallas"
+          ],
+          "short": "Tolerancia a fallos: la capacidad de seguir funcionando, aunque peor, cuando partes del sistema fallan. Suele usar copias, detección del fallo y reemplazo automático.",
+          "example": "Si un servidor se quema, otro lo reemplaza y quien usa solo nota una pequeña demora.",
+          "steps": [
+            "Detecta el fallo.",
+            "Mantén copias o sustitutos.",
+            "Pasa al sustituto sin detener el servicio."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "falha-bizantina",
+      "canonical": "falha bizantina",
+      "variants": [],
+      "forms": [
+        "falhas bizantinas"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Quando um componente falha de qualquer jeito, inclusive mentindo: manda respostas diferentes para cada um. É o tipo de falha mais difícil de tratar.",
+          "example": "Um servidor com defeito diz '10' para um computador e '20' para outro.",
+          "steps": [
+            "Aceite que um componente pode mentir.",
+            "Compare as respostas de vários componentes.",
+            "Para concordar com k componentes mentindo, são precisos pelo menos 3k + 1."
+          ]
+        },
+        "es": {
+          "names": [
+            "fallo bizantino",
+            "fallos bizantinos"
+          ],
+          "short": "Fallo bizantino: cuando un componente falla de cualquier manera, incluso mintiendo: da respuestas distintas a cada uno. Es el tipo de fallo más difícil de tratar.",
+          "example": "Un servidor defectuoso dice '10' a una computadora y '20' a otra.",
+          "steps": [
+            "Acepta que un componente puede mentir.",
+            "Compara las respuestas de varios componentes.",
+            "Para acordar con k componentes mintiendo, hacen falta al menos 3k + 1."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "comprometimento-distribuido",
+      "canonical": "comprometimento distribuído",
+      "variants": [],
+      "forms": [
+        "comprometimento em duas fases",
+        "commit em duas fases",
+        "commit de duas fases",
+        "efetivação em duas fases"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Garantir que todos os participantes de uma operação confirmem juntos ou ninguém confirme. O mais conhecido é o protocolo em duas fases (2PC): perguntar a todos e depois decidir.",
+          "example": "Uma transferência entre dois bancos: ou os dois gravam, ou nenhum grava.",
+          "steps": [
+            "O coordenador pergunta se todos conseguem.",
+            "Todos respondem sim ou não.",
+            "Se todos disserem sim, ele manda confirmar; senão, desfazer."
+          ]
+        },
+        "es": {
+          "names": [
+            "compromiso distribuido",
+            "confirmación distribuida"
+          ],
+          "short": "Compromiso distribuido: garantizar que todos los participantes de una operación confirmen juntos o ninguno. El más conocido es el protocolo de dos fases (2PC): preguntar a todos y después decidir.",
+          "example": "Una transferencia entre dos bancos: o ambos escriben, o ninguno.",
+          "steps": [
+            "El coordinador pregunta si todos pueden.",
+            "Todos responden sí o no.",
+            "Si todos dicen sí, ordena confirmar; si no, deshacer."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "consenso",
+      "canonical": "consenso",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Vários processos concordarem sobre um mesmo valor, mesmo com falhas e mensagens atrasadas. É a base de muitos sistemas que mantêm réplicas.",
+          "example": "Cinco servidores precisam decidir qual foi a última gravação; o grupo escolhe um valor único.",
+          "steps": [
+            "Cada processo propõe um valor.",
+            "Eles trocam mensagens para decidir.",
+            "Todos os corretos ficam com o mesmo valor."
+          ]
+        },
+        "es": {
+          "names": [
+            "consenso"
+          ],
+          "short": "Consenso: que varios procesos acuerden un mismo valor, aun con fallos y mensajes retrasados. Es la base de muchos sistemas con réplicas.",
+          "example": "Cinco servidores deben decidir cuál fue la última escritura; el grupo elige un valor único.",
+          "steps": [
+            "Cada proceso propone un valor.",
+            "Intercambian mensajes para decidir.",
+            "Todos los correctos terminan con el mismo valor."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "checkpoint",
+      "canonical": "checkpoint",
+      "variants": [
+        "check point",
+        "chequepoint",
+        "cheque point",
+        "tchek point"
+      ],
+      "forms": [
+        "checkpoints",
+        "ponto de verificação"
+      ],
+      "category": "conceitos",
+      "figurative": true,
+      "literalMeaning": "Em inglês, \"checkpoint\" quer dizer \"ponto de verificação\".",
+      "explanations": {
+        "pt": {
+          "short": "Um ponto salvo do estado de um programa, para voltar a ele depois de uma falha. Evita recomeçar tudo do zero.",
+          "example": "Um cálculo de 10 horas salva o estado a cada hora; se cair na hora 8, recomeça da hora 7.",
+          "steps": [
+            "Salve o estado de tempos em tempos.",
+            "Se houver falha, carregue o último ponto salvo.",
+            "Continue a partir dali."
+          ]
+        },
+        "es": {
+          "names": [
+            "checkpoint",
+            "punto de control"
+          ],
+          "short": "Checkpoint: un punto guardado del estado de un programa, para volver a él tras un fallo. Evita empezar todo desde cero.",
+          "example": "Un cálculo de 10 horas guarda el estado cada hora; si cae en la hora 8, retoma desde la 7.",
+          "steps": [
+            "Guarda el estado de vez en cuando.",
+            "Si hay un fallo, carga el último punto guardado.",
+            "Continúa desde ahí."
+          ],
+          "literal": "En inglés, \"checkpoint\" significa \"punto de control\"."
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "criptografia",
+      "canonical": "criptografia",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Transformar uma mensagem para que só quem tem a chave consiga ler. Protege dados que passam por redes em que não se confia.",
+          "example": "O cadeado no navegador mostra que os dados trocados com o site estão criptografados.",
+          "steps": [
+            "Escolha o algoritmo e a chave.",
+            "Cifre a mensagem antes de enviar.",
+            "Quem recebe usa a chave para decifrar."
+          ]
+        },
+        "es": {
+          "names": [
+            "criptografía",
+            "cifrado"
+          ],
+          "short": "Criptografía: transformar un mensaje para que solo quien tenga la clave pueda leerlo. Protege datos que pasan por redes en las que no se confía.",
+          "example": "El candado del navegador muestra que los datos intercambiados con el sitio están cifrados.",
+          "steps": [
+            "Elige el algoritmo y la clave.",
+            "Cifra el mensaje antes de enviarlo.",
+            "Quien recibe usa la clave para descifrarlo."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "autenticacao",
+      "canonical": "autenticação",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Confirmar que alguém ou algo é quem diz ser. É diferente de autorização, que decide o que essa pessoa pode fazer.",
+          "example": "Digitar a senha prova quem é você; depois, o sistema verifica se pode ver as notas.",
+          "steps": [
+            "Peça uma prova de identidade (senha, chave, digital).",
+            "Confira a prova.",
+            "Só então decida o que a pessoa pode fazer."
+          ]
+        },
+        "es": {
+          "names": [
+            "autenticación"
+          ],
+          "short": "Autenticación: confirmar que alguien o algo es quien dice ser. Es distinta de la autorización, que decide qué puede hacer esa persona.",
+          "example": "Escribir la contraseña prueba quién eres; después, el sistema verifica si puedes ver las notas.",
+          "steps": [
+            "Pide una prueba de identidad (contraseña, clave, huella).",
+            "Comprueba la prueba.",
+            "Solo entonces decide qué puede hacer la persona."
+          ]
+        }
+      },
+      "reviewed": false
+    }
+  ]
+}

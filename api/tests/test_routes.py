@@ -208,12 +208,12 @@ class RecordingProvider(MockProvider):
 def test_end_saves_glossary_draft_without_known_terms(client, fake, llm):
     lesson = _setup(fake)
     res = client.post(
-        f"/lessons/{lesson}/end", headers=TEACHER, json={"known_terms": ["Git Init", "commit"]}
+        f"/lessons/{lesson}/end", headers=TEACHER, json={"known_terms": ["Stub", "commit"]}
     )
     assert res.status_code == 200, res.text
     glossary = fake.materials[lesson]["glossario"]
     assert glossary["status"] == "rascunho"
-    assert [t["termo"] for t in glossary["content"]["termos"]] == ["componente"]
+    assert [t["termo"] for t in glossary["content"]["termos"]] == ["coordenador"]
 
 
 def test_prompt_lists_the_known_terms(app, client, fake):
@@ -243,7 +243,7 @@ def test_broken_glossary_entries_are_dropped_not_retried():
 
     good = MOCK_MATERIALS["glossario"][0]
     data = {**MOCK_MATERIALS, "glossario": [good, {"termo": "sem explicação"}, "texto"]}
-    assert [t.termo for t in Materials.model_validate(data).glossario] == ["git init"]
+    assert [t.termo for t in Materials.model_validate(data).glossario] == ["stub"]
     assert Materials.model_validate({**MOCK_MATERIALS, "glossario": None}).glossario == []
 
 
@@ -253,12 +253,14 @@ def test_clean_glossary_dedupes_terms_and_tidies_variants():
 
     base = TermoGlossario.model_validate(MOCK_MATERIALS["glossario"][1])
     terms = [
-        base.model_copy(update={"variacoes": ["  compo  nente ", "ab", "Componente", "componete"]}),
-        base.model_copy(update={"termo": "Componente"}),  # same term again
+        base.model_copy(
+            update={"variacoes": [" coor  denador ", "ab", "Coordenador", "cordenador"]}
+        ),
+        base.model_copy(update={"termo": "Coordenador"}),  # same term again
     ]
     cleaned = clean_glossary(terms, [])
     assert len(cleaned) == 1
-    assert cleaned[0].variacoes == ["componete"]
+    assert cleaned[0].variacoes == ["cordenador"]
 
 
 def test_end_response_skips_material_edited_out_of_schema(client, fake, llm):

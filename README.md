@@ -95,16 +95,16 @@ Use uma **janela anônima** (Ctrl+Shift+N) para o aluno: cada janela guarda um l
 1. **Professor**: clique em **Nova aula**, dê um título e crie. Anote o código de 6 caracteres.
 2. **Aluno** (janela anônima): digite o código em **Entrar em uma aula** e aceite os consentimentos.
 3. *(Opcional, espanhol)* **Aluno**: toque em **Ver em espanhol** na barra da legenda. O Chrome do professor (138+) traduz sozinho; na primeira vez ele baixa o pacote de espanhol ao iniciar a transcrição.
-4. **Professor**: clique em **Usar aula de demonstração** (22 frases prontas sobre Git e React) ou em **Iniciar transcrição** (microfone).
-5. **Aluno**: as frases chegam ao vivo, com "comiti" corrigido para **commit**. Toque num termo destacado e responda "Essa explicação ajudou?". Em espanhol, o jargão continua igual: "commit", "push", "pull request".
+4. **Professor**: clique em **Usar aula de demonstração** (22 frases prontas de revisão de sistemas distribuídos) ou em **Iniciar transcrição** (microfone).
+5. **Aluno**: as frases chegam ao vivo, com "midleware" corrigido para **middleware**. Toque num termo destacado e responda "Essa explicação ajudou?". Em espanhol, o jargão continua igual: "middleware", "cluster", "RPC".
 
 **Depois da aula (IA)**
 6. **Professor**: **Encerrar aula** (com o Gemini, leva até 1 minuto) → **Revisar e aprovar**.
-7. Revise e **aprove** o resumo, o quiz e o **glossário**: os termos técnicos novos que a IA encontrou na aula (além dos 40 do dicionário), com explicação em português e espanhol. Ao aprovar o glossário, eles entram no dicionário.
+7. Revise e **aprove** o resumo, o quiz e o **glossário**: os termos técnicos novos que a IA encontrou na aula (além dos que o dicionário já tem), com explicação em português e espanhol. Ao aprovar o glossário, eles entram no dicionário.
 8. **Aluno**: clique em **Ver resumo e quiz**: resumo, quiz, glossário e o PDF.
 
 **O dicionário que aprende**
-9. **Professor**: crie **outra aula** e rode a demonstração de novo. Os termos aprovados no passo 7 (por exemplo, "componente") agora aparecem **destacados** na legenda; toque para ver a explicação.
+9. **Professor**: crie **outra aula** e rode a demonstração de novo. Os termos aprovados no passo 7 (por exemplo, "coordenador") agora aparecem **destacados** na legenda; toque para ver a explicação.
 
 ### Se algo der errado
 - **"E-mail ou senha incorretos"**: confira a senha da tabela; se os usuários não existirem, rode `npm run seed:dev`.
@@ -130,7 +130,7 @@ Tudo roda no seu computador, com usuários de teste próprios e sem tocar no pro
 ## Demonstração em 2 minutos (sem internet, sem conta)
 1. `npm --prefix web run dev`.
 2. Abra http://localhost:3000/demo/professor e, em outra aba, http://localhost:3000/demo/estudante.
-3. No professor, clique em **Usar aula de demonstração**: as frases aparecem na aba do estudante, com "comiti" corrigido para **commit**, "pul rikuesti" para **pull request** etc.
+3. No professor, clique em **Usar aula de demonstração**: as frases aparecem na aba do estudante, com "midleware" corrigido para **middleware**, "ded lock" para **deadlock** etc.
 4. No estudante, toque num termo destacado, troque a profundidade e o idioma, aumente a letra, role para cima para reler ("Voltar ao vivo").
 
 ## Configuração
@@ -164,7 +164,7 @@ web/        Next.js 16 (App Router, TypeScript, Tailwind, shadcn/ui)
   src/lib/stt       SttProvider, Web Speech, aula falsa
   src/lib/realtime  RealtimeTransport (local e Firestore), recuperação por seq
   src/lib/firebase  cliente do Firebase, perfil do usuário
-  src/content       pacote de 40 termos e roteiro da aula de demonstração
+  src/content       dicionários (programação, 40 termos; sistemas distribuídos, 46) e roteiro da aula de demonstração
 api/        FastAPI (Python): encerrar aula, resumo/quiz por IA, limpeza, exclusão de conta
 firestore.rules, firestore.indexes.json, firebase.json   regras, índices e emuladores
 scripts/    seed, teacher:add, load_test, emuladores (dev_emulators.mjs)

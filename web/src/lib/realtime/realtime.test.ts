@@ -148,6 +148,7 @@ describe("LocalTransport", () => {
     teacher.serveHistory((after) => history.filter((m) => m.seq > after));
 
     await teacher.publish(msg(4));
+    await vi.waitFor(() => expect(got.length).toBeGreaterThan(0)); // busy machines need more than 30 ms
     await new Promise((r) => setTimeout(r, 30));
     expect(got.map((m) => m.seq)).toEqual([4]);
 
@@ -165,6 +166,7 @@ describe("LocalTransport", () => {
     await teacher.publishControl({ type: "lesson_ended", at: 1 });
     // A malformed control payload must be ignored.
     new BroadcastChannel("echodev:lesson:test-end").postMessage({ kind: "control", payload: { type: "x" } });
+    await vi.waitFor(() => expect(got.length).toBeGreaterThan(0)); // busy machines need more than 30 ms
     await new Promise((r) => setTimeout(r, 30));
     expect(got).toEqual(["lesson_ended"]);
     teacher.close();

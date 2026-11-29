@@ -41,7 +41,7 @@ interface Entry {
   mode: "replace" | "keep";
 }
 
-const MAX_TOKENS = 3;
+const MAX_TOKENS = 4; // "chamada de procedimento remoto"
 const WORD_RE = /[\p{L}\p{N}_]+/gu;
 /** Only whitespace or a single hyphen may sit between tokens of one multi-word term. */
 const JOINER_RE = /^(\s+|\s*-\s*)$/;
