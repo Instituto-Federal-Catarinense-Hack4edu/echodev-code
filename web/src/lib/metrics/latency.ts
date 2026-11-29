@@ -25,6 +25,10 @@ export interface LatencyRow {
   delivery: number | null;
   /** Final text -> sentence back through the live listener. */
   total: number | null;
+  /** End of speech -> student: last recognized word until the sentence arrives. */
+  spoken: number | null;
+  /** Start of speech -> student: first recognized word until the sentence arrives. */
+  fromStart: number | null;
 }
 
 export const METRICS = [
@@ -36,6 +40,8 @@ export const METRICS = [
   "save",
   "delivery",
   "total",
+  "spoken",
+  "fromStart",
 ] as const;
 export type Metric = (typeof METRICS)[number];
 
@@ -71,7 +77,7 @@ export function measuredRows(rows: readonly LatencyRow[]): readonly LatencyRow[]
 export function summarize(rows: readonly LatencyRow[]): Record<Metric, Stats | null> {
   const used = measuredRows(rows);
   return Object.fromEntries(
-    METRICS.map((m) => [m, stats(used.map((r) => r[m]).filter((v): v is number => v !== null))]),
+    METRICS.map((m) => [m, stats(used.map((r) => r[m]).filter((v): v is number => typeof v === "number"))]),
   ) as Record<Metric, Stats | null>;
 }
 
@@ -142,8 +148,8 @@ export class LatencyLog {
     return () => this.listeners.delete(fn);
   };
 
-  add(row: Omit<LatencyRow, "delivery" | "total">, clock: { writeAt: number; finalAt: number }): void {
-    const full: LatencyRow = { ...row, delivery: null, total: null };
+  add(row: Omit<LatencyRow, "delivery" | "total" | "spoken" | "fromStart">, clock: { writeAt: number; finalAt: number }): void {
+    const full: LatencyRow = { ...row, delivery: null, total: null, spoken: null, fromStart: null };
     const rows = [...this.data.rows.filter((r) => r.seq !== row.seq), full].slice(-MAX_ROWS);
     this.set({ ...this.data, rows });
     if (row.save === null) return; // a failed write never comes back through the listener
@@ -161,8 +167,17 @@ export class LatencyLog {
     }
     this.waiting.delete(seq);
     this.echoes.delete(seq);
+    const total = at - w.finalAt;
     const rows = this.data.rows.map((r) =>
-      r.seq === seq ? { ...r, delivery: at - w.writeAt, total: at - w.finalAt } : r,
+      r.seq === seq
+        ? {
+            ...r,
+            delivery: at - w.writeAt,
+            total,
+            spoken: r.recognizer === null ? null : r.recognizer + total,
+            fromStart: r.speaking === null ? null : r.speaking + total,
+          }
+        : r,
     );
     this.set({ ...this.data, rows });
   }
@@ -183,8 +198,8 @@ export class LatencyLog {
 }
 
 /** One decimal under 10 ms (the corrector takes less than 1 ms), with the Brazilian comma. */
-const cell = (v: number | null) =>
-  v === null ? "" : v < 10 ? String(Math.round(v * 10) / 10).replace(".", ",") : String(Math.round(v));
+const cell = (v: number | null | undefined) =>
+  v === null || v === undefined ? "" : v < 10 ? String(Math.round(v * 10) / 10).replace(".", ",") : String(Math.round(v));
 
 export interface CsvLabels {
   metrics: Record<Metric, string>;

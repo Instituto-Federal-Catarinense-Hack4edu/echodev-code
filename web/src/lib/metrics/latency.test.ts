@@ -58,6 +58,11 @@ describe("LatencyLog", () => {
       [250, 350],
       [300, 310],
     ]);
+    // 300 ms for the recognizer to close it, 2000 ms since the first word.
+    expect(log.snapshot().rows.map((r) => [r.spoken, r.fromStart])).toEqual([
+      [650, 2350],
+      [610, 2310],
+    ]);
     log.echo(1, 9999); // a repeated echo changes nothing
     expect(log.snapshot().rows[0].delivery).toBe(250);
   });
@@ -99,6 +104,6 @@ describe("summary and CSV", () => {
     const csv = latencyCsv(log.snapshot(), t.latency.csv);
     expect(csv.startsWith("﻿")).toBe(true);
     expect(csv).toContain(`${t.latency.csv.metrics.total};1;350;350;350;350;350`);
-    expect(csv.trimEnd().split("\r\n").at(-1)).toMatch(/^1;.*;5;1;2000;300;0;2;;100;250;350$/);
+    expect(csv.trimEnd().split("\r\n").at(-1)).toMatch(/^1;.*;5;1;2000;300;0;2;;100;250;350;650;2350$/);
   });
 });

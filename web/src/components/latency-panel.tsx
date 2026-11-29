@@ -34,15 +34,24 @@ export function LiveLatencyPanel({ log, name }: { log: LatencyLog; name: string 
   return <LatencyPanel data={useLatency(log)} name={name} defaultOpen />;
 }
 
+/** Speech -> student; the scripted demo has no speech, so it counts from the ready sentence. */
+const headline = (r: LatencyRow) => (r.source === "fake" ? r.total : r.spoken);
+
+function headlineMedian(data: LatencyData): number | undefined {
+  const sum = summarize(data.rows);
+  const demoOnly = data.rows.every((r) => r.source === "fake");
+  return (demoOnly ? sum.total : sum.spoken)?.median;
+}
+
 /** Newest sentence and lesson median, always in sight above the live sentences. */
 export function LatencyStrip({ data }: { data: LatencyData }) {
   const last = data.rows.at(-1);
   if (!last) return null;
   const items = [
-    { label: t.latency.strip.last, value: last.total, strong: true },
+    { label: t.latency.strip.last, value: headline(last), strong: true },
     { label: t.latency.strip.recognizer, value: last.recognizer },
-    { label: t.latency.strip.translation, value: last.translation },
-    { label: t.latency.strip.median, value: summarize(data.rows).total?.median },
+    { label: t.latency.strip.network, value: last.total },
+    { label: t.latency.strip.median, value: headlineMedian(data) },
   ];
   return (
     <dl
@@ -67,7 +76,7 @@ export function SentenceLatency({ row }: { row: LatencyRow | undefined }) {
   return (
     <span className="mt-1.5 ml-auto h-fit shrink-0 rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.7rem] whitespace-nowrap text-muted-foreground tabular-nums">
       <span className="sr-only">{t.latency.strip.sentence}: </span>
-      {ms(row.total)}
+      {ms(headline(row))}
     </span>
   );
 }
@@ -93,7 +102,7 @@ export function LatencyPanel(props: { data: LatencyData; name: string; defaultOp
         <Timer aria-hidden className="size-5 text-muted-foreground" />
         <span className="mr-auto">{t.latency.title}</span>
         <span className="text-sm font-normal text-muted-foreground">
-          {t.latency.headline(measuredRows(data.rows).length, ms(sum.total?.median))}
+          {t.latency.headline(measuredRows(data.rows).length, ms(headlineMedian(data)))}
         </span>
       </summary>
       <div className="mt-4 space-y-4">
