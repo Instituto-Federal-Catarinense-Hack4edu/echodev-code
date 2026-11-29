@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   BarChart3,
   BookOpen,
@@ -25,6 +25,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { CopyButton } from "@/components/copy-button";
+import { LatencyPanel } from "@/components/latency-panel";
 import { LessonReport, type TermRow } from "@/components/lesson-report";
 import { NotFoundCard } from "@/components/not-found-card";
 import { PageHeader, SectionTitle } from "@/components/page-header";
@@ -52,6 +53,7 @@ import { getDb } from "@/lib/firebase/client";
 import { getPlain } from "@/lib/firebase/data";
 import { useProfile } from "@/lib/firebase/use-profile";
 import { t } from "@/lib/i18n/pt-BR";
+import { loadLatency } from "@/lib/metrics/latency";
 
 type MaterialStatus = "rascunho" | "aprovado" | "descartado";
 
@@ -154,6 +156,9 @@ export function LessonDashboard() {
       setBusy(false);
     }
   }
+
+  // Only shown after `data` loads, so it is never part of the server render.
+  const latency = useMemo(() => loadLatency(id), [id]);
 
   if (notFound) return <NotFoundCard />;
   if (!data) return <LoadingState text={t.common.loading} />;
@@ -330,6 +335,8 @@ export function LessonDashboard() {
           <LessonReport report={report} terms={data.terms} />
         )}
       </section>
+
+      <LatencyPanel data={latency} name={lesson.code} />
     </main>
   );
 }

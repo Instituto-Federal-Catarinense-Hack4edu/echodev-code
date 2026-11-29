@@ -15,7 +15,9 @@ import { TeacherConsole } from "@/components/teacher-console";
 import { TermCorrection, loadCorrections, type Corrections } from "@/components/term-correction";
 import { ApiError, apiFetch, wakeApi } from "@/lib/api/client";
 import { doc, serverTimestamp, updateDoc } from "firebase/firestore";
-import { FirestoreTransport, maxSeq, persistUtterance } from "@/lib/realtime/firestore";
+import { LiveLatencyPanel } from "@/components/latency-panel";
+import { LatencyLog } from "@/lib/metrics/latency";
+import { FirestoreTransport, maxSeq, persistUtterance, watchDelivery } from "@/lib/realtime/firestore";
 import type { UtteranceMessage } from "@/lib/realtime/schemas";
 import { getDb } from "@/lib/firebase/client";
 import { getPlain } from "@/lib/firebase/data";
@@ -95,6 +97,17 @@ export function TeacherLive() {
     return () => tr.close();
   }, [liveLessonId]);
 
+  // Times of each step, kept only in this browser. The extra listener receives each sentence
+  // back like a student would, on the same clock that sent it.
+  const [latency, setLatency] = useState<LatencyLog | null>(null);
+  useEffect(() => {
+    if (!liveLessonId || initialSeq === null) return;
+    const log = new LatencyLog(liveLessonId);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser storage, only after mount
+    setLatency(log);
+    return watchDelivery(getDb(), liveLessonId, initialSeq, (seq) => log.echo(seq, performance.now()));
+  }, [liveLessonId, initialSeq]);
+
   const lessonId = lesson?.id ?? null;
   useEffect(() => {
     if (!lessonId) return;
@@ -133,12 +146,14 @@ export function TeacherLive() {
     setEndError(null);
     // Stop listening and wait for pending sentences, so nothing lands after the summary.
     await streamApi.current?.stopAndFlush();
+    const endStart = performance.now();
     try {
       await apiFetch(`/lessons/${lesson.id}/end`, {
         method: "POST",
         body: generateBody(lesson.pack_ids),
         timeoutMs: END_TIMEOUT_MS,
       });
+      latency?.setAi(performance.now() - endStart);
     } catch (e) {
       // 502 (LLM failed) or a timeout still leave the lesson ended on the server: trust the
       // real status, not the error.
@@ -223,9 +238,11 @@ export function TeacherLive() {
             initialSeq={initialSeq}
             packIds={lesson.pack_ids}
             extraVariants={corrections}
+            latency={latency}
             onFirstStart={goLive}
           />
           <TermCorrection packIds={lesson.pack_ids} onSaved={addCorrection} />
+          {latency && <LiveLatencyPanel log={latency} name={lesson.code} />}
         </>
       )}
 

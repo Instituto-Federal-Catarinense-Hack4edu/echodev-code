@@ -18,6 +18,7 @@ import type { SttProvider } from "@/lib/stt/types";
 import type { UtteranceMessage } from "@/lib/realtime/schemas";
 import type { RealtimeTransport, TransportStatus } from "@/lib/realtime/types";
 import type { PersistFn } from "@/lib/realtime/persist";
+import type { LatencyLog } from "@/lib/metrics/latency";
 import { useTeacherStream } from "@/lib/realtime/use-teacher-stream";
 import { useEsTranslation } from "@/lib/translate/use-es-translation";
 import { t } from "@/lib/i18n/pt-BR";
@@ -34,6 +35,7 @@ interface Props {
   initialSeq?: number;
   packIds?: string[];
   extraVariants?: Record<string, string[]>;
+  latency?: LatencyLog | null;
   /** Called once the stream helpers exist (local history server, stop before ending). */
   onReady?: (api: {
     historySince: (afterSeq: number) => UtteranceMessage[];
@@ -52,6 +54,7 @@ export function TeacherConsole(props: Props) {
     initialSeq: props.initialSeq,
     packIds: props.packIds,
     extraVariants: props.extraVariants,
+    latency: props.latency,
   });
   const { status, partial, sentences, error, persistError, wpm, start, pause, historySince, stopAndFlush } =
     stream;
