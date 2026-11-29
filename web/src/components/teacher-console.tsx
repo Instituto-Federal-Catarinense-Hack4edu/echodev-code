@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Captions, Gauge, Languages, Mic, Pause, Play, Radio, RotateCcw, ScrollText, Wifi, WifiOff, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,7 @@ import type { SttProvider } from "@/lib/stt/types";
 import type { UtteranceMessage } from "@/lib/realtime/schemas";
 import type { RealtimeTransport, TransportStatus } from "@/lib/realtime/types";
 import type { PersistFn } from "@/lib/realtime/persist";
+import { LatencyStrip, SentenceLatency, useLatency } from "@/components/latency-panel";
 import type { LatencyLog } from "@/lib/metrics/latency";
 import { useTeacherStream } from "@/lib/realtime/use-teacher-stream";
 import { useEsTranslation } from "@/lib/translate/use-es-translation";
@@ -59,6 +60,8 @@ export function TeacherConsole(props: Props) {
   const { status, partial, sentences, error, persistError, wpm, start, pause, historySince, stopAndFlush } =
     stream;
   const { onReady, onFirstStart } = props;
+  const latency = useLatency(props.latency);
+  const latencyBySeq = useMemo(() => new Map(latency.rows.map((r) => [r.seq, r])), [latency]);
 
   const [supported, setSupported] = useState(true);
   const [micTesting, setMicTesting] = useState(false);
@@ -344,6 +347,7 @@ export function TeacherConsole(props: Props) {
           {sentences.length > 0 && <Badge variant="secondary">{t.teacher.sentencesCount(sentences.length)}</Badge>}
           {phase === "live" && <StatusPill tone="live">{t.lessons.live}</StatusPill>}
         </div>
+        <LatencyStrip data={latency} />
         <div ref={list} className="nice-scroll flex-1 overflow-y-auto px-3 py-3 text-lg">
           {sentences.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-muted-foreground">
@@ -384,6 +388,7 @@ export function TeacherConsole(props: Props) {
                         </span>
                       )}
                     </span>
+                    <SentenceLatency row={latencyBySeq.get(s.seq)} />
                   </li>
                 ))}
               </ol>

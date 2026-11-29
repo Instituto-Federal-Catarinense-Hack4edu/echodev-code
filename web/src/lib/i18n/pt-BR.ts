@@ -569,6 +569,13 @@ export const t = {
       delivery: "do envio até chegar num ouvinte como o do aluno",
       total: "da frase pronta até chegar num ouvinte como o do aluno",
     },
+    strip: {
+      last: "Última frase até o aluno",
+      sentence: "Até o aluno",
+      recognizer: "Chrome fechar a frase",
+      translation: "Tradução",
+      median: "Mediana até o aluno",
+    },
     columns: { n: "Frases", median: "Mediana", p95: "95% até", min: "Mínimo", max: "Máximo" },
     ai: "Resumo, quiz e glossário pela IA:",
     aiPending: "medido ao encerrar a aula",

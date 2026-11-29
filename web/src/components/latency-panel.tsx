@@ -3,23 +3,78 @@
 import { useSyncExternalStore } from "react";
 import { Download, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { latencyCsv, measuredRows, METRICS, summarize, type LatencyData, type LatencyLog } from "@/lib/metrics/latency";
+import {
+  latencyCsv,
+  measuredRows,
+  METRICS,
+  summarize,
+  type LatencyData,
+  type LatencyLog,
+  type LatencyRow,
+} from "@/lib/metrics/latency";
 import { t } from "@/lib/i18n/pt-BR";
+import { cn } from "@/lib/utils";
 
-const ms = (v: number | undefined) =>
-  v === undefined
+const ms = (v: number | null | undefined) =>
+  v === undefined || v === null
     ? "–"
     : v >= 10_000
       ? `${(v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} s`
       : `${v.toLocaleString("pt-BR", { maximumFractionDigits: v < 10 ? 1 : 0 })} ms`;
 
-export function LiveLatencyPanel({ log, name }: { log: LatencyLog; name: string }) {
-  const data = useSyncExternalStore(log.subscribe, log.snapshot, log.snapshot);
-  return <LatencyPanel data={data} name={name} />;
+const NO_DATA: LatencyData = { rows: [], aiMs: null };
+const noSubscribe = () => () => undefined;
+const noData = () => NO_DATA;
+
+export function useLatency(log: LatencyLog | null | undefined): LatencyData {
+  return useSyncExternalStore(log?.subscribe ?? noSubscribe, log?.snapshot ?? noData, noData);
 }
 
-/** Times of the lesson, for the team's notes. Collapsed, so it never gets in the way of the class. */
-export function LatencyPanel({ data, name }: { data: LatencyData; name: string }) {
+export function LiveLatencyPanel({ log, name }: { log: LatencyLog; name: string }) {
+  return <LatencyPanel data={useLatency(log)} name={name} defaultOpen />;
+}
+
+/** Newest sentence and lesson median, always in sight above the live sentences. */
+export function LatencyStrip({ data }: { data: LatencyData }) {
+  const last = data.rows.at(-1);
+  if (!last) return null;
+  const items = [
+    { label: t.latency.strip.last, value: last.total, strong: true },
+    { label: t.latency.strip.recognizer, value: last.recognizer },
+    { label: t.latency.strip.translation, value: last.translation },
+    { label: t.latency.strip.median, value: summarize(data.rows).total?.median },
+  ];
+  return (
+    <dl
+      aria-label={t.latency.title}
+      className="grid grid-cols-2 gap-x-4 gap-y-2 border-b bg-muted/40 px-5 py-3 sm:grid-cols-4"
+    >
+      {items.map((it) => (
+        <div key={it.label}>
+          <dt className="text-xs text-muted-foreground">{it.label}</dt>
+          <dd className={cn("font-mono text-lg font-semibold tabular-nums", it.strong && "text-primary")}>
+            {ms(it.value)}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Time of one sentence, next to its text. */
+export function SentenceLatency({ row }: { row: LatencyRow | undefined }) {
+  if (!row) return null;
+  return (
+    <span className="mt-1.5 ml-auto h-fit shrink-0 rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.7rem] whitespace-nowrap text-muted-foreground tabular-nums">
+      <span className="sr-only">{t.latency.strip.sentence}: </span>
+      {ms(row.total)}
+    </span>
+  );
+}
+
+/** Times of the lesson, for the team's notes. */
+export function LatencyPanel(props: { data: LatencyData; name: string; defaultOpen?: boolean }) {
+  const { data, name } = props;
   if (data.rows.length === 0 && data.aiMs === null) return null;
   const sum = summarize(data.rows);
 
@@ -33,7 +88,7 @@ export function LatencyPanel({ data, name }: { data: LatencyData; name: string }
   }
 
   return (
-    <details className="surface p-5">
+    <details className="surface p-5" open={props.defaultOpen}>
       <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-2.5 font-semibold">
         <Timer aria-hidden className="size-5 text-muted-foreground" />
         <span className="mr-auto">{t.latency.title}</span>

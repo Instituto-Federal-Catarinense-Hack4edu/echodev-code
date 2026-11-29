@@ -106,7 +106,7 @@
 - Não verificado: como o Chrome escreve esses termos com microfone real (as variações são hipóteses).
 
 ## Fase 16: tempos medidos (29/11/2026)
-- Seção **"Tempos medidos"** (recolhida) na aula ao vivo do professor e no painel da aula, com planilha CSV: frase inteira, fim da fala, fila, corretor, tradução, gravação, entrega ao vivo, total até o aluno e tempo da IA ao encerrar.
+- **Na hora, na tela do professor**: faixa com a última frase e a mediana, e o tempo ao lado de cada frase. Seção **"Tempos medidos"** (aberta na aula ao vivo, recolhida no painel da aula), com planilha CSV: frase inteira, fim da fala, fila, corretor, tradução, gravação, entrega ao vivo, total até o aluno e tempo da IA ao encerrar.
 - Verificado nos emuladores: aula de demonstração, números ao vivo, encerramento, painel e CSV. Não verificado: microfone real (frase inteira e fim da fala), tradutor do Chrome e o projeto real.
 
 ## Pendências para a equipe
