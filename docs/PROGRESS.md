@@ -105,6 +105,10 @@
 - Testes novos: ids e variações únicos entre os dicionários, toda forma falada é reconhecida, palavras comuns da disciplina não são trocadas.
 - Não verificado: como o Chrome escreve esses termos com microfone real (as variações são hipóteses).
 
+## Fase 16: tempos medidos (29/11/2026)
+- **Na hora, na tela do professor**: faixa com a última frase e a mediana, e o tempo ao lado de cada frase. Seção **"Tempos medidos"** (aberta na aula ao vivo, recolhida no painel da aula), com planilha CSV: frase inteira, fim da fala, fila, corretor, tradução, gravação, entrega ao vivo, total até o aluno e tempo da IA ao encerrar.
+- Verificado nos emuladores: aula de demonstração, números ao vivo, encerramento, painel e CSV. Não verificado: microfone real (frase inteira e fim da fala), tradutor do Chrome e o projeto real.
+
 ## Pendências para a equipe
 - **Aprovar o uso do Gemini gratuito** com a instituição: no plano gratuito o Google pode usar a transcrição enviada para melhorar os produtos dele (no plano pago, não).
 - **Revisão humana do conteúdo** dos 40 termos de programação e dos 46 de sistemas distribuídos (explicações e traduções) antes da demo. Nada na interface diz "verificado".

@@ -147,6 +147,7 @@ describe("sistemas-distribuidos pack", () => {
   it("corrects likely misrecognitions and keeps the longest term", () => {
     const cases: [string, string, string[]][] = [
       ["o midleware esconde a rede", "o middleware esconde a rede", ["middleware"]],
+      ["o midway esconde a rede", "o middleware esconde a rede", ["middleware"]], // real test, 29/11
       ["cada tred no claster", "cada thread no cluster", ["thread", "cluster"]],
       ["deu ded lock", "deu deadlock", ["deadlock"]],
       ["consistência eventual", "consistência eventual", ["consistencia-eventual"]],

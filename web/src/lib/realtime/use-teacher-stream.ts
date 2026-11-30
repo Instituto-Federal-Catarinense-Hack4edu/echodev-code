@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createMatcher, type MatchableTerm } from "@/lib/terms/matcher";
 import { termsFor } from "@/lib/terms/pack";
+import { createSpeechClock, type LatencyLog } from "@/lib/metrics/latency";
 import type { SttError, SttProvider, SttStatus } from "@/lib/stt/types";
 import { createWpmMeter } from "@/lib/stt/wpm";
 import { censor } from "@/lib/text/profanity";
@@ -26,6 +27,16 @@ export interface TeacherStreamOptions {
   initialSeq?: number;
   /** Translates each sentence to Spanish; a failure only drops the translation. */
   translate?: ((text: string) => Promise<string>) | null;
+  /** Records how long each step takes (times only, never the text). */
+  latency?: LatencyLog | null;
+}
+
+/** When the recognizer finished a sentence (performance.now clock). */
+interface Heard {
+  source: string;
+  finalAt: number;
+  speaking: number | null;
+  recognizer: number | null;
 }
 
 async function translateText(
@@ -61,13 +72,16 @@ export function useTeacherStream(opts: TeacherStreamOptions) {
   const maxSeqRef = useRef(opts.currentMaxSeq);
   const queueRef = useRef<Promise<void>>(Promise.resolve());
   const translateRef = useRef(opts.translate ?? null);
+  const latencyRef = useRef(opts.latency ?? null);
+  const speechRef = useRef(createSpeechClock());
 
   useEffect(() => {
     transportRef.current = transport;
     persistRef.current = persist;
     maxSeqRef.current = opts.currentMaxSeq;
     translateRef.current = opts.translate ?? null;
-  }, [transport, persist, opts.currentMaxSeq, opts.translate]);
+    latencyRef.current = opts.latency ?? null;
+  }, [transport, persist, opts.currentMaxSeq, opts.translate, opts.latency]);
 
   useEffect(() => {
     if (initialSeq > seqRef.current) seqRef.current = initialSeq;
@@ -88,11 +102,14 @@ export function useTeacherStream(opts: TeacherStreamOptions) {
     matcherRef.current = matcher;
   }, [matcher]);
 
-  const processFinal = useCallback(async (raw: string) => {
+  const processFinal = useCallback(async (raw: string, heard: Heard) => {
+    const startedAt = performance.now();
     // Swear words are masked before anything else, so they never leave this browser.
     const { text, terms } = matcherRef.current.match(censor(raw).text);
+    const matchedAt = performance.now();
     const now = Date.now();
     const es = await translateText(translateRef.current, text, terms);
+    const translatedAt = performance.now();
     let msg: UtteranceMessage = {
       seq: seqRef.current + 1,
       text,
@@ -103,15 +120,34 @@ export function useTeacherStream(opts: TeacherStreamOptions) {
     };
     // Store first, then publish: what students see live is exactly what backfill returns.
     const p = persistRef.current;
+    const writeAt = performance.now();
+    let save: number | null = null;
     if (p) {
       try {
         msg = await persistWithRenumber(msg, p, maxSeqRef.current);
+        save = performance.now() - writeAt;
         setPersistError(null);
       } catch (e: unknown) {
         // Still publish live; students recover nothing for this one, but the lesson goes on.
         setPersistError(e instanceof Error ? e.message : String(e));
       }
     }
+    latencyRef.current?.add(
+      {
+        seq: msg.seq,
+        at: now,
+        source: heard.source,
+        words: text.split(/\s+/).filter(Boolean).length,
+        terms: terms.length,
+        speaking: heard.speaking,
+        recognizer: heard.recognizer,
+        queue: startedAt - heard.finalAt,
+        corrector: matchedAt - startedAt,
+        translation: es ? translatedAt - matchedAt : null,
+        save,
+      },
+      { writeAt, finalAt: heard.finalAt },
+    );
     seqRef.current = msg.seq;
     historyRef.current.push(msg);
     setSentences((s) => [...s, msg]);
@@ -121,7 +157,17 @@ export function useTeacherStream(opts: TeacherStreamOptions) {
 
   const handleFinal = useCallback(
     (raw: string) => {
-      queueRef.current = queueRef.current.then(() => processFinal(raw)).catch(() => undefined);
+      const finalAt = performance.now();
+      const source = providerRef.current?.name ?? "";
+      const spoken = speechRef.current.final(finalAt);
+      // The scripted demo has no recognizer to measure.
+      const heard: Heard = {
+        source,
+        finalAt,
+        speaking: source === "fake" ? null : spoken.speaking,
+        recognizer: source === "fake" ? null : spoken.recognizer,
+      };
+      queueRef.current = queueRef.current.then(() => processFinal(raw, heard)).catch(() => undefined);
     },
     [processFinal],
   );
@@ -131,10 +177,18 @@ export function useTeacherStream(opts: TeacherStreamOptions) {
       if (providerRef.current && providerRef.current !== provider) providerRef.current.stop();
       providerRef.current = provider;
       setError(null);
+      speechRef.current.reset();
       provider.start({
         onFinal: handleFinal,
-        onPartial: (p) => setPartial(censor(p).text),
-        onStatus: setStatus,
+        onPartial: (p) => {
+          speechRef.current.partial(p, performance.now());
+          setPartial(censor(p).text);
+        },
+        onStatus: (s) => {
+          // Partial text lost in a restart must not count as the start of the next sentence.
+          if (s === "restarting") speechRef.current.reset();
+          setStatus(s);
+        },
         onError: (e) => {
           if (e.fatal) setError(e);
         },

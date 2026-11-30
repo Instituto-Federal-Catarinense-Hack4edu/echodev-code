@@ -158,6 +158,27 @@ export function utteranceFetcher(db: Firestore, lessonId: string): FetchSince {
   };
 }
 
+/**
+ * Calls back when each new sentence arrives through a live listener, as it does for students.
+ * Writes go through a transaction, so nothing is delivered from the local cache first.
+ */
+export function watchDelivery(
+  db: Firestore,
+  lessonId: string,
+  afterSeq: number,
+  onArrive: (seq: number) => void,
+): Unsubscribe {
+  return onSnapshot(
+    query(utterancesOf(db, lessonId), where("seq", ">", afterSeq), orderBy("seq")),
+    (snap) => {
+      for (const change of snap.docChanges()) {
+        if (change.type === "added") onArrive(change.doc.data().seq as number);
+      }
+    },
+    () => undefined, // measuring only: never disturbs the lesson
+  );
+}
+
 /** Highest stored seq: a reloaded teacher page continues numbering from here. */
 export async function maxSeq(db: Firestore, lessonId: string): Promise<number> {
   const snap = await getDocs(query(utterancesOf(db, lessonId), orderBy("seq", "desc"), limit(1)));

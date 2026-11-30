@@ -202,3 +202,12 @@ Riscos conhecidos que ficaram (sem mudança no banco, para não exigir SQL novo)
 - **Só termos estrangeiros aceitam correção aproximada** (middleware, thread, cluster...); palavras do português (consistência, replicação, processo...) só por grafia exata, para não trocar fala comum. A variação "trede" foi retirada porque fazia "trade" (de trade-off) virar thread.
 - **Termo mais longo vence**: "commit em duas fases" é comprometimento distribuído, não commit do Git.
 - **Teste no projeto real** (`scripts/e2e_lesson.py`) continua com frases de Git; ele confere o fluxo, não o conteúdo.
+
+## Fase 16 (29/11/2026)
+- **Tempos à vista na tela do professor** (pedido do usuário): faixa com a última frase e a mediana acima das frases, o tempo ao lado de cada frase e a tabela aberta. Na tela do aluno não aparece nada.
+- **Medição só no navegador do professor** (`localStorage`, `echodev:latency:<aula>`): nada novo no banco, nas regras ou na API. Guarda tempos e quantidades, nunca o texto, o áudio nem dados de alunos.
+- **Entrega medida por um ouvinte igual ao do aluno, na própria página do professor**: envia e recebe no mesmo relógio, então o número é exato. Relógios de dois aparelhos podem diferir mais que a própria latência. Não inclui a internet do celular de cada aluno nem o desenho na tela; custa uma leitura a mais por frase.
+- **Fim da fala é aproximado**: a Web Speech API não diz quando a pessoa parou de falar; conta-se da última mudança do texto parcial até a frase pronta. O tempo do microfone até a primeira palavra só sai filmando as duas telas.
+- **Número principal = do fim da fala até o aluno** (pedido do usuário, para o artigo): fim da fala + frase pronta até o aluno. Na demonstração, que não tem fala, conta só da frase pronta.
+- **"midway" vira middleware**: foi o que o Chrome escreveu no teste com microfone de 29/11.
+- **Demonstração fora do resumo** quando há frases de microfone (as linhas continuam na planilha, com a origem).
