@@ -109,6 +109,11 @@
 - **Na hora, na tela do professor**: faixa com a última frase e a mediana, e o tempo ao lado de cada frase. Seção **"Tempos medidos"** (aberta na aula ao vivo, recolhida no painel da aula), com planilha CSV: frase inteira, fim da fala, fila, corretor, tradução, gravação, entrega ao vivo, total até o aluno e tempo da IA ao encerrar.
 - Verificado nos emuladores: aula de demonstração, números ao vivo, encerramento, painel e CSV. Não verificado: microfone real (frase inteira e fim da fala), tradutor do Chrome e o projeto real.
 
+## Fase 17: aprovar tudo de uma vez (29/11/2026)
+- Botão **"Aprovar resumo e quiz"** na revisão: aprova os dois juntos, com as edições da tela. Glossário e espanhol continuam à parte.
+- Corrigido: salvar ou aprovar um cartão recarregava a tela e apagava edições ainda não salvas nos outros.
+- `docs/palavras-chave.txt`: lista de tudo o que o sistema reconhece (dicionários, termos aprendidos nas aulas e correções de professores).
+
 ## Pendências para a equipe
 - **Aprovar o uso do Gemini gratuito** com a instituição: no plano gratuito o Google pode usar a transcrição enviada para melhorar os produtos dele (no plano pago, não).
 - **Revisão humana do conteúdo** dos 40 termos de programação e dos 46 de sistemas distribuídos (explicações e traduções) antes da demo. Nada na interface diz "verificado".
