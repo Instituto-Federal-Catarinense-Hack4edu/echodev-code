@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
   BookOpen,
+  CheckCheck,
   CheckCircle2,
   FileText,
   Languages,
@@ -40,7 +41,7 @@ import {
   validResumo,
   type LessonDates,
 } from "@/lib/materials";
-import { collection, doc, getDocs, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
+import { collection, doc, getDocs, serverTimestamp, setDoc, updateDoc, writeBatch } from "firebase/firestore";
 import { getDb } from "@/lib/firebase/client";
 import { getPlain } from "@/lib/firebase/data";
 import { useProfile } from "@/lib/firebase/use-profile";
@@ -77,6 +78,13 @@ export function TeacherReview() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // Both must exist and be in use: discarded material is never brought back by "approve all".
+  const both = [resumo, quiz];
+  const showApproveAll =
+    both.every((r) => r && r.status !== "descartado") && both.some((r) => r?.status === "rascunho");
+  const canApproveAll =
+    showApproveAll && !!resumo && !!quiz && validResumo(cleanResumo(resumo.content)) && validQuiz(quiz.content);
 
   const load = useCallback(async () => {
     const db = getDb();
@@ -185,6 +193,36 @@ export function TeacherReview() {
     }
   }
 
+  /** Summary and quiz in one write: students never see one without the other. */
+  async function approveAll() {
+    if (!canApproveAll || !resumo || !quiz) return;
+    setBusy(true);
+    setError(null);
+    setMessage(null);
+    const batch = writeBatch(getDb());
+    const approve = (row: Row<unknown>, content: unknown) =>
+      batch.update(doc(getDb(), "lessons", id, "materials", row.id), {
+        content,
+        status: "aprovado",
+        approved_at: serverTimestamp(),
+        updated_at: serverTimestamp(),
+      });
+    const resumoContent = cleanResumo(resumo.content);
+    approve(resumo, resumoContent);
+    approve(quiz, quiz.content);
+    try {
+      await batch.commit();
+      // Local update (no reload): unsaved edits in the other cards are kept.
+      setResumo({ ...resumo, content: resumoContent, status: "aprovado" });
+      setQuiz({ ...quiz, status: "aprovado" });
+      setMessage(t.review.approvedAll);
+    } catch {
+      setError(t.common.error);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function save<C>(row: Row<C>, content: C, status: Status) {
     setBusy(true);
     setError(null);
@@ -210,7 +248,13 @@ export function TeacherReview() {
     }
     setBusy(false);
     setMessage(saved);
-    await load();
+    // Local update (no reload): unsaved edits in the other cards are kept.
+    const update = { ...row, content, status };
+    if (row.kind === "resumo") setResumo(update as unknown as Row<Resumo>);
+    else if (row.kind === "quiz") setQuiz(update as unknown as Row<QuizItem[]>);
+    else if (row.kind === "glossario") setGlossario(update as unknown as Row<Glossario>);
+    else if (row.kind === "resumo_es") setResumoEs(update as unknown as Row<Resumo>);
+    else setQuizEs(update as unknown as Row<QuizItem[]>);
   }
 
   if (notFound) return <NotFoundCard />;
@@ -291,6 +335,18 @@ export function TeacherReview() {
           )}
           {hasApproved && <p className="text-sm text-muted-foreground">{t.review.discardFirst}</p>}
         </div>
+      )}
+
+      {showApproveAll && (
+        <section className="surface flex flex-wrap items-center gap-3 p-5" aria-label={t.review.approveAll}>
+          <p className="mr-auto flex-1 basis-72 text-sm text-muted-foreground">
+            {canApproveAll ? t.review.approveAllHint : t.review.approveAllInvalid}
+          </p>
+          <Button size="lg" onClick={() => void approveAll()} disabled={busy || !canApproveAll}>
+            <CheckCheck aria-hidden />
+            {t.review.approveAll}
+          </Button>
+        </section>
       )}
 
       {resumo && (

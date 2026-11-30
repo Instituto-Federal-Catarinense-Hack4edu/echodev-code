@@ -211,3 +211,7 @@ Riscos conhecidos que ficaram (sem mudança no banco, para não exigir SQL novo)
 - **Número principal = do fim da fala até o aluno** (pedido do usuário, para o artigo): fim da fala + frase pronta até o aluno. Na demonstração, que não tem fala, conta só da frase pronta.
 - **"midway" vira middleware**: foi o que o Chrome escreveu no teste com microfone de 29/11.
 - **Demonstração fora do resumo** quando há frases de microfone (as linhas continuam na planilha, com a origem).
+
+## Fase 17 (29/11/2026)
+- **Aprovar tudo não inclui o glossário nem o espanhol**: o glossário aprovado muda o dicionário de todas as aulas, e o espanhol vem de tradução automática; os dois pedem revisão própria. Material descartado não volta por esse botão, e com algo inválido nada é aprovado (gravação única).
+- **`docs/palavras-chave.txt` é uma fotografia** de 29/11/2026; os termos aprendidos nas aulas mudam com o uso.

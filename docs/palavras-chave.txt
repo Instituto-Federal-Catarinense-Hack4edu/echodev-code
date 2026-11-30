@@ -1,0 +1,296 @@
+﻿ECHODEV: PALAVRAS-CHAVE QUE O SISTEMA RECONHECE
+Situação em 29/11/2026
+
+Total: 88 termos e 293 jeitos de escrever reconhecidos.
+Nas aulas novas valem todos. Maiúsculas, acentos e hífen não fazem diferença.
+Termos estrangeiros também aceitam grafias parecidas que não estão nesta lista.
+
+======================================================================
+PROGRAMAÇÃO GERAL (40 termos)
+======================================================================
+
+-- Conceitos --
+  1. variável
+     Também reconhece: variáveis
+     Na legenda em espanhol: variable, variables
+  2. função
+     Também reconhece: funções
+     Na legenda em espanhol: función, funciones, funcion
+  3. parâmetro
+     Também reconhece: parâmetros
+     Na legenda em espanhol: parámetro, parámetros, parametro
+  4. return
+     Corrige quando o Chrome escreve: ritórn, riturn, ritorni
+     Na legenda em espanhol: return, retorno, devuelve
+  5. loop
+     Também reconhece: loops
+     Corrige quando o Chrome escreve: lupi, lup, lúpi
+     Na legenda em espanhol: bucle, bucles, ciclo, loop
+  6. while
+     Corrige quando o Chrome escreve: uaile, uáiou, uaiou
+     Na legenda em espanhol: while, mientras
+  7. if
+     Corrige quando o Chrome escreve: ífi, ifi
+     Na legenda em espanhol: if, si
+  8. else
+     Corrige quando o Chrome escreve: élse, elsi, élsi
+     Na legenda em espanhol: else, sino, si no
+  9. array
+     Também reconhece: arrays
+     Corrige quando o Chrome escreve: arrei, arrêi, arrai
+     Na legenda em espanhol: array, arreglo, arreglos, matriz
+ 10. string
+     Também reconhece: strings
+     Corrige quando o Chrome escreve: istring, estring, estringue
+     Na legenda em espanhol: string, cadena, cadenas
+ 11. boolean
+     Também reconhece: booleanos
+     Corrige quando o Chrome escreve: buleano, booleano, bulian, buliano
+     Na legenda em espanhol: booleano, booleanos, boolean
+ 12. objeto
+     Também reconhece: objetos
+     Na legenda em espanhol: objeto, objetos
+ 13. classe
+     Também reconhece: classes
+     Na legenda em espanhol: clase, clases
+ 14. método
+     Também reconhece: métodos
+     Na legenda em espanhol: método, métodos, metodo
+ 15. algoritmo
+     Também reconhece: algoritmos
+     Na legenda em espanhol: algoritmo, algoritmos
+ 16. null
+     Corrige quando o Chrome escreve: nal, nâl
+     Na legenda em espanhol: null, nulo
+ 17. undefined
+     Corrige quando o Chrome escreve: andefaind, ãndefaind, andifaind
+     Na legenda em espanhol: undefined, indefinido
+ 18. callback
+     Também reconhece: callbacks
+     Corrige quando o Chrome escreve: call back, col back, colbéqui, cól béque
+     Na legenda em espanhol: callback, callbacks
+ 19. bug
+     Também reconhece: bugs
+     Corrige quando o Chrome escreve: bâg, bugue
+     Na legenda em espanhol: bug, bugs, error, errores
+
+-- Ferramentas --
+ 20. debug
+     Corrige quando o Chrome escreve: dibâgui, debâg, dibag
+     Na legenda em espanhol: debug, depurar, depuración
+ 21. framework
+     Também reconhece: frameworks
+     Corrige quando o Chrome escreve: frame work, freimuork, freime uork
+     Na legenda em espanhol: framework, frameworks, marco de trabajo
+ 22. biblioteca
+     Também reconhece: bibliotecas
+     Na legenda em espanhol: biblioteca, bibliotecas, librería, librerías
+ 23. deploy
+     Corrige quando o Chrome escreve: diplói, deplói, diploi, deploi
+     Na legenda em espanhol: deploy, despliegue, desplegar, publicar
+ 24. console.log
+     Corrige quando o Chrome escreve: console log, consoli log, cônsole log
+     Na legenda em espanhol: console.log
+
+-- Git e GitHub --
+ 25. git
+     Corrige quando o Chrome escreve: guit, guiti, gíti
+     Na legenda em espanhol: git
+ 26. GitHub
+     Corrige quando o Chrome escreve: guit hub, guiti hub, guitirrâb
+     Na legenda em espanhol: github
+ 27. commit
+     Também reconhece: commits
+     Corrige quando o Chrome escreve: comiti, comit, comíti, comitê, comite, convite
+     Na legenda em espanhol: commit, commits, confirmación
+ 28. push
+     Corrige quando o Chrome escreve: puxi, pushi, pâch
+     Na legenda em espanhol: push, empujar
+ 29. pull request
+     Também reconhece: pull requests
+     Corrige quando o Chrome escreve: pul request, pul rikuesti, pou request, pull rikuest, pul requesti
+     Na legenda em espanhol: pull request, solicitud de extracción, solicitud de cambios
+ 30. branch
+     Também reconhece: branches
+     Corrige quando o Chrome escreve: brenchi, branchi, brench, brânch
+     Na legenda em espanhol: rama, ramas, branch
+ 31. merge
+     Corrige quando o Chrome escreve: merji, mergi, mérgi
+     Na legenda em espanhol: merge, fusión, fusionar, unir
+ 32. repositório
+     Também reconhece: repositórios
+     Corrige quando o Chrome escreve: repo
+     Na legenda em espanhol: repositorio, repositorios
+
+-- Web --
+ 33. HTML
+     Na legenda em espanhol: html
+ 34. CSS
+     Corrige quando o Chrome escreve: c s s, cê esse esse
+     Na legenda em espanhol: css
+ 35. JavaScript
+     Corrige quando o Chrome escreve: java script, javascripti, java scripti
+     Na legenda em espanhol: javascript
+ 36. API
+     Também reconhece: APIs
+     Corrige quando o Chrome escreve: a p i, eipiai, ei pi ai
+     Na legenda em espanhol: api, apis
+ 37. JSON
+     Corrige quando o Chrome escreve: jeisom, jason, djeison, jéison
+     Na legenda em espanhol: json
+ 38. React
+     Corrige quando o Chrome escreve: riéct, riact, rieact, riékti
+     Na legenda em espanhol: react
+ 39. useState
+     Corrige quando o Chrome escreve: use state, iuse state, iuz steite, iuse steite
+     Na legenda em espanhol: usestate
+ 40. useEffect
+     Corrige quando o Chrome escreve: use effect, iuz efect, iuse effect, use efect
+     Na legenda em espanhol: useeffect
+
+======================================================================
+SISTEMAS DISTRIBUÍDOS (46 termos)
+======================================================================
+ 41. sistema distribuído
+     Também reconhece: sistemas distribuídos
+     Na legenda em espanhol: sistema distribuido, sistemas distribuidos
+ 42. transparência
+     Na legenda em espanhol: transparencia
+ 43. escalabilidade
+     Na legenda em espanhol: escalabilidad
+ 44. middleware
+     Também reconhece: middlewares
+     Corrige quando o Chrome escreve: midleware, midouer, mid ware, middle ware, mideluer, midway, mid way
+     Na legenda em espanhol: middleware
+ 45. concorrência
+     Na legenda em espanhol: concurrencia
+ 46. sistema pervasivo
+     Também reconhece: sistemas pervasivos, sistemas distribuídos pervasivos, computação pervasiva
+     Na legenda em espanhol: sistema pervasivo, sistemas pervasivos
+ 47. computação em nuvem
+     Também reconhece: computação na nuvem
+     Na legenda em espanhol: computación en la nube, computación en nube
+ 48. cliente-servidor
+     Também reconhece: cliente e servidor, modelo cliente servidor
+     Na legenda em espanhol: cliente-servidor, cliente servidor
+ 49. peer-to-peer
+     Também reconhece: P2P, ponto a ponto
+     Corrige quando o Chrome escreve: peer to peer, pir tu pir, pier to pier, pi to pi
+     Na legenda em espanhol: peer-to-peer, entre pares
+ 50. arquitetura centralizada
+     Também reconhece: arquiteturas centralizadas
+     Na legenda em espanhol: arquitectura centralizada, arquitecturas centralizadas
+ 51. arquitetura descentralizada
+     Também reconhece: arquiteturas descentralizadas
+     Na legenda em espanhol: arquitectura descentralizada, arquitecturas descentralizadas
+ 52. arquitetura híbrida
+     Também reconhece: arquiteturas híbridas
+     Na legenda em espanhol: arquitectura híbrida, arquitecturas híbridas
+ 53. publish-subscribe
+     Também reconhece: publicação e assinatura
+     Corrige quando o Chrome escreve: publish subscribe, publishe subscribe, pablish subscribe, publish subscraibe
+     Na legenda em espanhol: publish-subscribe, publicación-suscripción
+ 54. arquitetura em camadas
+     Também reconhece: arquiteturas em camadas
+     Na legenda em espanhol: arquitectura en capas, arquitecturas en capas
+ 55. interceptador
+     Também reconhece: interceptadores
+     Na legenda em espanhol: interceptor, interceptores
+ 56. autogerenciamento
+     Também reconhece: realimentação de controle
+     Na legenda em espanhol: autogestión, autoadministración
+ 57. Astrolabe
+     Corrige quando o Chrome escreve: astrolábio, astrolabio, astro lab
+     Na legenda em espanhol: astrolabe, astrolabio
+ 58. processo
+     Também reconhece: processos
+     Na legenda em espanhol: proceso, procesos
+ 59. thread
+     Também reconhece: threads
+     Corrige quando o Chrome escreve: tred, treds
+     Na legenda em espanhol: hilo, hilos, thread
+ 60. virtualização
+     Na legenda em espanhol: virtualización
+ 61. máquina virtual
+     Também reconhece: máquinas virtuais
+     Na legenda em espanhol: máquina virtual, máquinas virtuales
+ 62. cluster
+     Também reconhece: clusters
+     Corrige quando o Chrome escreve: claster, clâster, clusteer
+     Na legenda em espanhol: clúster, cluster, clusters
+ 63. migração de código
+     Na legenda em espanhol: migración de código
+ 64. RPC
+     Também reconhece: chamada de procedimento remoto, chamadas de procedimento remoto, chamada remota, chamadas remotas
+     Na legenda em espanhol: RPC, llamada a procedimiento remoto
+ 65. socket
+     Também reconhece: sockets, soquete, soquetes
+     Na legenda em espanhol: socket, sockets
+ 66. fila de mensagens
+     Também reconhece: filas de mensagens, fila de mensagem
+     Na legenda em espanhol: cola de mensajes, colas de mensajes
+ 67. multicast
+     Corrige quando o Chrome escreve: multicaste, multi cast, malticast
+     Na legenda em espanhol: multicast, multidifusión
+ 68. latência
+     Na legenda em espanhol: latencia
+ 69. nomeação
+     Na legenda em espanhol: nombrado, nomenclatura
+ 70. DNS
+     Na legenda em espanhol: DNS
+ 71. relógio lógico
+     Também reconhece: relógios lógicos, relógio de Lamport, relógios de Lamport
+     Na legenda em espanhol: reloj lógico, relojes lógicos
+ 72. exclusão mútua
+     Na legenda em espanhol: exclusión mutua
+ 73. eleição de líder
+     Também reconhece: eleição de coordenador, algoritmo de eleição, algoritmos de eleição
+     Na legenda em espanhol: elección de líder, elección de coordinador
+ 74. deadlock
+     Também reconhece: deadlocks
+     Corrige quando o Chrome escreve: dedlock, ded lock, dead lock, dédlóque, dedloque
+     Na legenda em espanhol: interbloqueo, bloqueo mutuo, deadlock
+ 75. replicação
+     Também reconhece: replicações, réplica, réplicas
+     Na legenda em espanhol: replicación
+ 76. consistência
+     Na legenda em espanhol: consistencia
+ 77. consistência eventual
+     Na legenda em espanhol: consistencia eventual
+ 78. teorema CAP
+     Corrige quando o Chrome escreve: teorema cape
+     Na legenda em espanhol: teorema CAP
+ 79. quórum
+     Na legenda em espanhol: quórum, quorum
+ 80. tolerância a falhas
+     Também reconhece: tolerância à falhas, tolerante a falhas, tolerantes a falhas
+     Na legenda em espanhol: tolerancia a fallos, tolerante a fallos, tolerancia a fallas
+ 81. falha bizantina
+     Também reconhece: falhas bizantinas
+     Na legenda em espanhol: fallo bizantino, fallos bizantinos
+ 82. comprometimento distribuído
+     Também reconhece: comprometimento em duas fases, commit em duas fases, commit de duas fases, efetivação em duas fases
+     Na legenda em espanhol: compromiso distribuido, confirmación distribuida
+ 83. consenso
+     Na legenda em espanhol: consenso
+ 84. checkpoint
+     Também reconhece: checkpoints, ponto de verificação
+     Corrige quando o Chrome escreve: check point, chequepoint, cheque point, tchek point
+     Na legenda em espanhol: checkpoint, punto de control
+ 85. criptografia
+     Na legenda em espanhol: criptografía, cifrado
+ 86. autenticação
+     Na legenda em espanhol: autenticación
+
+======================================================================
+TERMOS APRENDIDOS NAS AULAS (glossário da IA aprovado por professor) (2 termos)
+======================================================================
+ 87. back-end
+     Na legenda em espanhol: back-end
+ 88. front-end
+     Na legenda em espanhol: front-end
+
+======================================================================
+CORREÇÕES CADASTRADAS POR PROFESSORES (0)
+======================================================================
+Nenhuma por enquanto.
