@@ -1,9 +1,9 @@
 ﻿ECHODEV: PALAVRAS-CHAVE QUE O SISTEMA RECONHECE
-Situação em 29/11/2026
+Situação em 30/11/2026
 
-Total: 88 termos e 293 jeitos de escrever reconhecidos.
+Total: 125 termos e 465 jeitos de escrever reconhecidos.
 Nas aulas novas valem todos. Maiúsculas, acentos e hífen não fazem diferença.
-Termos estrangeiros também aceitam grafias parecidas que não estão nesta lista.
+Termos estrangeiros também aceitam grafias parecidas ou com o mesmo som que não estão nesta lista.
 
 ======================================================================
 PROGRAMAÇÃO GERAL (40 termos)
@@ -283,11 +283,132 @@ SISTEMAS DISTRIBUÍDOS (46 termos)
      Na legenda em espanhol: autenticación
 
 ======================================================================
+NUVEM E INFRAESTRUTURA (37 termos)
+======================================================================
+ 87. Kubernetes
+     Corrige quando o Chrome escreve: kubernets, kubernete, cubernetes, cubernets, cubernete, cuber netes, cuber nets, kuber netes, cubo netes, cubo nets, cabernets, cabernet, uber netes, uber nets, kubernetis, cubernetis, cuber nétis, k8s
+     Na legenda em espanhol: Kubernetes
+ 88. Docker
+     Corrige quando o Chrome escreve: dóquer, doquer, docer, doker
+     Na legenda em espanhol: Docker
+ 89. contêiner
+     Também reconhece: contêineres, container, containers
+     Corrige quando o Chrome escreve: conteiner, contêine, conteine
+     Na legenda em espanhol: contenedor, contenedores, container
+ 90. microsserviço
+     Também reconhece: microsserviços
+     Corrige quando o Chrome escreve: microserviço, micro serviço, micro serviços, microserviços
+     Na legenda em espanhol: microservicio, microservicios
+ 91. orquestração
+     Na legenda em espanhol: orquestación
+ 92. balanceamento de carga
+     Também reconhece: balanceador de carga, balanceadores de carga
+     Corrige quando o Chrome escreve: load balance, load balancer, loud balancer, loud balance, lode balancer
+     Na legenda em espanhol: balanceo de carga, balanceador de carga
+ 93. cache
+     Também reconhece: caches
+     Na legenda em espanhol: caché, cache
+ 94. proxy
+     Também reconhece: proxies
+     Corrige quando o Chrome escreve: próxi, proxi, prócsi
+     Na legenda em espanhol: proxy
+ 95. gateway
+     Também reconhece: gateways
+     Corrige quando o Chrome escreve: gate way, gueituei, gueit uei, geitway
+     Na legenda em espanhol: gateway, pasarela, puerta de enlace
+ 96. API REST
+     Também reconhece: APIs REST, RESTful
+     Corrige quando o Chrome escreve: api resti, a p i rest
+     Na legenda em espanhol: API REST
+ 97. HTTP
+     Também reconhece: HTTPS
+     Na legenda em espanhol: HTTP, HTTPS
+ 98. TCP/IP
+     Também reconhece: TCP
+     Corrige quando o Chrome escreve: tcp ip
+     Na legenda em espanhol: TCP/IP
+ 99. UDP
+     Na legenda em espanhol: UDP
+100. gRPC
+     Corrige quando o Chrome escreve: g rpc, gê rpc
+     Na legenda em espanhol: gRPC
+101. WebSocket
+     Também reconhece: WebSockets
+     Corrige quando o Chrome escreve: web socket, uebi soquete, web soquete, ueb sóquete
+     Na legenda em espanhol: WebSocket, WebSockets
+102. broker
+     Também reconhece: brokers
+     Corrige quando o Chrome escreve: bróquer, broquer, bróker
+     Na legenda em espanhol: broker, intermediario
+103. Kafka
+     Corrige quando o Chrome escreve: cafca, cáfica, kafca, apache kafka
+     Na legenda em espanhol: Kafka
+104. RabbitMQ
+     Corrige quando o Chrome escreve: rabbit mq, rábit mq, rabbit m q, hábit mq, rabit mq
+     Na legenda em espanhol: RabbitMQ
+105. MQTT
+     Na legenda em espanhol: MQTT
+106. ZooKeeper
+     Corrige quando o Chrome escreve: zoo keeper, zu quíper, zuquiper, zookiper
+     Na legenda em espanhol: ZooKeeper
+107. NGINX
+     Corrige quando o Chrome escreve: engine x, enginex, endjin ex, n ginx, enjinx
+     Na legenda em espanhol: NGINX
+108. serverless
+     Corrige quando o Chrome escreve: server less, sérverles, serverles, sêrver les
+     Na legenda em espanhol: serverless, sin servidor
+109. failover
+     Corrige quando o Chrome escreve: fail over, feil over, feilôver, feil ôver
+     Na legenda em espanhol: failover, conmutación por error
+110. heartbeat
+     Corrige quando o Chrome escreve: heart beat, rart bit, hart bit, hart beat
+     Na legenda em espanhol: heartbeat, latido
+111. timestamp
+     Também reconhece: timestamps
+     Corrige quando o Chrome escreve: time stamp, taime stamp, taimestamp, taim istemp
+     Na legenda em espanhol: timestamp, marca de tiempo
+112. hipervisor
+     Também reconhece: hipervisores
+     Corrige quando o Chrome escreve: hypervisor, hiper visor
+     Na legenda em espanhol: hipervisor, hipervisores
+113. VirtualBox
+     Corrige quando o Chrome escreve: virtual box, virtual boxe, vírtual bóx
+     Na legenda em espanhol: VirtualBox
+114. computação de borda
+     Também reconhece: computação na borda, edge computing
+     Na legenda em espanhol: computación de borde, computación en el borde, edge computing
+115. Internet das Coisas
+     Também reconhece: IoT, internet of things
+     Na legenda em espanhol: Internet de las Cosas, IoT
+116. blockchain
+     Corrige quando o Chrome escreve: block chain, blocchain, bloque chain, blóqui tchein, blockchem
+     Na legenda em espanhol: blockchain, cadena de bloques
+117. Hadoop
+     Corrige quando o Chrome escreve: radup, ra dup, hadup, hadupe, radupe
+     Na legenda em espanhol: Hadoop
+118. MapReduce
+     Corrige quando o Chrome escreve: map reduce, mapa reduce, mepi ridiuce, map ridius
+     Na legenda em espanhol: MapReduce
+119. CORBA
+     Na legenda em espanhol: CORBA
+120. Java RMI
+     Também reconhece: RMI
+     Na legenda em espanhol: Java RMI, RMI
+121. MPI
+     Na legenda em espanhol: MPI
+122. BitTorrent
+     Corrige quando o Chrome escreve: bit torrent, bitorrent, bite torrent, beat torrent
+     Na legenda em espanhol: BitTorrent
+123. Linux
+     Corrige quando o Chrome escreve: línux, linox, linucs
+     Na legenda em espanhol: Linux
+
+======================================================================
 TERMOS APRENDIDOS NAS AULAS (glossário da IA aprovado por professor) (2 termos)
 ======================================================================
- 87. back-end
+124. back-end
      Na legenda em espanhol: back-end
- 88. front-end
+125. front-end
      Na legenda em espanhol: front-end
 
 ======================================================================

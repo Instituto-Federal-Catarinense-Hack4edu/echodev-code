@@ -19,6 +19,8 @@ export interface SttHandlers {
   /** Interim text (teacher screen only, never published). */
   onPartial?: (text: string) => void;
   onFinal: (text: string) => void;
+  /** Picks the best of the recognizer's guesses for one sentence (first = its favorite). */
+  chooseFinal?: (alternatives: string[]) => string;
   onStatus?: (status: SttStatus) => void;
   onError?: (error: SttError) => void;
 }

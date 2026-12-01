@@ -1,0 +1,1353 @@
+{
+  "id": "nuvem-e-infraestrutura",
+  "name": "Nuvem e Infraestrutura",
+  "version": 1,
+  "terms": [
+    {
+      "id": "kubernetes",
+      "canonical": "Kubernetes",
+      "variants": [
+        "kubernets",
+        "kubernete",
+        "cubernetes",
+        "cubernets",
+        "cubernete",
+        "cuber netes",
+        "cuber nets",
+        "kuber netes",
+        "cubo netes",
+        "cubo nets",
+        "cabernets",
+        "cabernet",
+        "uber netes",
+        "uber nets",
+        "kubernetis",
+        "cubernetis",
+        "cuber nétis",
+        "k8s"
+      ],
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Sistema que liga, distribui e recupera contêineres em várias máquinas. Você diz o estado desejado e ele tenta manter o sistema assim.",
+          "example": "Você pede 3 cópias do site; se uma cai, o Kubernetes cria outra.",
+          "steps": [
+            "Descreva o que quer rodar",
+            "O Kubernetes escolhe as máquinas",
+            "Se algo falhar, ele recria"
+          ]
+        },
+        "es": {
+          "names": [
+            "Kubernetes"
+          ],
+          "short": "Sistema que enciende, distribuye y recupera contenedores en varias máquinas. Indicas el estado deseado y él intenta mantenerlo.",
+          "example": "Pides 3 copias del sitio; si una se cae, Kubernetes crea otra.",
+          "steps": [
+            "Describe qué quieres ejecutar",
+            "Kubernetes elige las máquinas",
+            "Si algo falla, lo vuelve a crear"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "docker",
+      "canonical": "Docker",
+      "variants": [
+        "dóquer",
+        "doquer",
+        "docer",
+        "doker"
+      ],
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Ferramenta que empacota um programa com tudo o que ele precisa em um contêiner. Assim ele roda igual em qualquer computador com Docker.",
+          "example": "docker run nginx inicia um servidor web sem instalá-lo à mão.",
+          "steps": [
+            "Escreva um Dockerfile",
+            "Crie a imagem",
+            "Rode o contêiner"
+          ]
+        },
+        "es": {
+          "names": [
+            "Docker"
+          ],
+          "short": "Herramienta que empaqueta un programa con todo lo que necesita en un contenedor. Así se ejecuta igual en cualquier computadora con Docker.",
+          "example": "docker run nginx inicia un servidor web sin instalarlo a mano.",
+          "steps": [
+            "Escribe un Dockerfile",
+            "Crea la imagen",
+            "Ejecuta el contenedor"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "container",
+      "canonical": "contêiner",
+      "variants": [
+        "conteiner",
+        "contêine",
+        "conteine"
+      ],
+      "forms": [
+        "contêineres",
+        "container",
+        "containers"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um pacote isolado com o programa e tudo o que ele usa. É mais leve que uma máquina virtual, porque divide o sistema operacional da máquina.",
+          "example": "O site e o banco rodam em dois contêineres separados no mesmo servidor.",
+          "steps": [
+            "Crie uma imagem com o programa",
+            "Inicie o contêiner",
+            "Pare ou apague sem afetar os outros"
+          ]
+        },
+        "es": {
+          "names": [
+            "contenedor",
+            "contenedores",
+            "container"
+          ],
+          "short": "Un paquete aislado con el programa y todo lo que usa. Es más ligero que una máquina virtual, porque comparte el sistema operativo de la máquina.",
+          "example": "El sitio y la base se ejecutan en dos contenedores separados en el mismo servidor.",
+          "steps": [
+            "Crea una imagen con el programa",
+            "Inicia el contenedor",
+            "Detenlo o bórralo sin afectar a los demás"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "microsservico",
+      "canonical": "microsserviço",
+      "variants": [
+        "microserviço",
+        "micro serviço",
+        "micro serviços",
+        "microserviços"
+      ],
+      "forms": [
+        "microsserviços"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um programa pequeno e independente que faz uma parte do sistema. Cada um pode ser publicado e escalado sozinho.",
+          "example": "Uma loja com serviços separados para login, carrinho e pagamento.",
+          "steps": [
+            "Divida o sistema por função",
+            "Dê a cada parte uma API",
+            "Publique cada uma sozinha"
+          ]
+        },
+        "es": {
+          "names": [
+            "microservicio",
+            "microservicios"
+          ],
+          "short": "Un programa pequeño e independiente que hace una parte del sistema. Cada uno puede publicarse y escalarse solo.",
+          "example": "Una tienda con servicios separados para inicio de sesión, carrito y pago.",
+          "steps": [
+            "Divide el sistema por función",
+            "Da una API a cada parte",
+            "Publica cada una por separado"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "orquestracao",
+      "canonical": "orquestração",
+      "variants": [],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Coordenar automaticamente muitos contêineres ou serviços: onde rodam, quantos são e o que fazer quando falham.",
+          "example": "O Kubernetes faz a orquestração dos contêineres de um site.",
+          "steps": [
+            "Descreva os serviços",
+            "O orquestrador distribui",
+            "Ele corrige as falhas"
+          ]
+        },
+        "es": {
+          "names": [
+            "orquestación"
+          ],
+          "short": "Coordinar automáticamente muchos contenedores o servicios: dónde se ejecutan, cuántos son y qué hacer cuando fallan.",
+          "example": "Kubernetes hace la orquestación de los contenedores de un sitio.",
+          "steps": [
+            "Describe los servicios",
+            "El orquestador los reparte",
+            "Corrige los fallos"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "balanceamento-de-carga",
+      "canonical": "balanceamento de carga",
+      "variants": [
+        "load balance",
+        "load balancer",
+        "loud balancer",
+        "loud balance",
+        "lode balancer"
+      ],
+      "forms": [
+        "balanceador de carga",
+        "balanceadores de carga"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Dividir os pedidos entre vários servidores para nenhum ficar sobrecarregado. Também desvia de servidores que falharam.",
+          "example": "De cada três acessos, um vai para cada servidor.",
+          "steps": [
+            "O pedido chega ao balanceador",
+            "Ele escolhe um servidor",
+            "O servidor responde"
+          ]
+        },
+        "es": {
+          "names": [
+            "balanceo de carga",
+            "balanceador de carga"
+          ],
+          "short": "Repartir las solicitudes entre varios servidores para que ninguno se sobrecargue. También evita los servidores que fallaron.",
+          "example": "De cada tres accesos, uno va a cada servidor.",
+          "steps": [
+            "La solicitud llega al balanceador",
+            "Él elige un servidor",
+            "El servidor responde"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "cache",
+      "canonical": "cache",
+      "variants": [],
+      "forms": [
+        "caches"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Uma cópia temporária de dados usados com frequência, guardada em lugar rápido. Evita buscar a mesma coisa de novo.",
+          "example": "O navegador guarda o logo do site e não baixa outra vez.",
+          "steps": [
+            "Procure no cache",
+            "Se não houver, busque na origem",
+            "Guarde a cópia por um tempo"
+          ]
+        },
+        "es": {
+          "names": [
+            "caché",
+            "cache"
+          ],
+          "short": "Una copia temporal de datos usados con frecuencia, guardada en un lugar rápido. Evita buscar lo mismo otra vez.",
+          "example": "El navegador guarda el logo del sitio y no lo descarga otra vez.",
+          "steps": [
+            "Busca en la caché",
+            "Si no está, ve al origen",
+            "Guarda la copia por un tiempo"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "proxy",
+      "canonical": "proxy",
+      "variants": [
+        "próxi",
+        "proxi",
+        "prócsi"
+      ],
+      "forms": [
+        "proxies"
+      ],
+      "fuzzy": false,
+      "category": "web",
+      "explanations": {
+        "pt": {
+          "short": "Um intermediário que recebe os pedidos e os repassa. Serve para proteger, guardar cópias ou dividir acessos.",
+          "example": "Um proxy reverso recebe tudo e repassa para o servidor certo.",
+          "steps": [
+            "O cliente chama o proxy",
+            "O proxy chama o servidor",
+            "A resposta volta pelo proxy"
+          ]
+        },
+        "es": {
+          "names": [
+            "proxy"
+          ],
+          "short": "Un intermediario que recibe las solicitudes y las reenvía. Sirve para proteger, guardar copias o repartir accesos.",
+          "example": "Un proxy inverso recibe todo y lo reenvía al servidor correcto.",
+          "steps": [
+            "El cliente llama al proxy",
+            "El proxy llama al servidor",
+            "La respuesta vuelve por el proxy"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "gateway",
+      "canonical": "gateway",
+      "variants": [
+        "gate way",
+        "gueituei",
+        "gueit uei",
+        "geitway"
+      ],
+      "forms": [
+        "gateways"
+      ],
+      "category": "web",
+      "explanations": {
+        "pt": {
+          "short": "Uma porta de entrada entre redes ou sistemas. Um API gateway recebe todas as chamadas e encaminha para o serviço certo.",
+          "example": "O aplicativo chama só o gateway, que fala com os microsserviços.",
+          "steps": [
+            "O pedido chega ao gateway",
+            "Ele verifica e escolhe o serviço",
+            "A resposta volta por ele"
+          ]
+        },
+        "es": {
+          "names": [
+            "gateway",
+            "pasarela",
+            "puerta de enlace"
+          ],
+          "short": "Una puerta de entrada entre redes o sistemas. Un API gateway recibe todas las llamadas y las envía al servicio correcto.",
+          "example": "La aplicación llama solo al gateway, que habla con los microservicios.",
+          "steps": [
+            "La solicitud llega al gateway",
+            "Verifica y elige el servicio",
+            "La respuesta vuelve por él"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "rest",
+      "canonical": "API REST",
+      "variants": [
+        "api resti",
+        "a p i rest"
+      ],
+      "forms": [
+        "APIs REST",
+        "RESTful"
+      ],
+      "fuzzy": false,
+      "category": "web",
+      "explanations": {
+        "pt": {
+          "short": "Um estilo de API que usa os endereços e os verbos da web (GET, POST, PUT, DELETE) para ler e mudar dados.",
+          "example": "GET /alunos/10 devolve os dados do aluno 10.",
+          "steps": [
+            "Dê um endereço a cada recurso",
+            "Use o verbo certo",
+            "Responda, em geral, em JSON"
+          ]
+        },
+        "es": {
+          "names": [
+            "API REST"
+          ],
+          "short": "Un estilo de API que usa las direcciones y los verbos de la web (GET, POST, PUT, DELETE) para leer y cambiar datos.",
+          "example": "GET /alumnos/10 devuelve los datos del alumno 10.",
+          "steps": [
+            "Da una dirección a cada recurso",
+            "Usa el verbo correcto",
+            "Responde, en general, en JSON"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "http",
+      "canonical": "HTTP",
+      "variants": [],
+      "forms": [
+        "HTTPS"
+      ],
+      "fuzzy": false,
+      "category": "web",
+      "explanations": {
+        "pt": {
+          "short": "O protocolo que navegadores e servidores usam para pedir e enviar páginas e dados. O HTTPS é a versão com criptografia.",
+          "example": "Ao abrir um site, o navegador envia um pedido HTTP GET.",
+          "steps": [
+            "O cliente envia o pedido",
+            "O servidor processa",
+            "A resposta traz um código e o conteúdo"
+          ]
+        },
+        "es": {
+          "names": [
+            "HTTP",
+            "HTTPS"
+          ],
+          "short": "El protocolo que navegadores y servidores usan para pedir y enviar páginas y datos. HTTPS es la versión cifrada.",
+          "example": "Al abrir un sitio, el navegador envía una solicitud HTTP GET.",
+          "steps": [
+            "El cliente envía la solicitud",
+            "El servidor procesa",
+            "La respuesta trae un código y el contenido"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "tcp-ip",
+      "canonical": "TCP/IP",
+      "variants": [
+        "tcp ip"
+      ],
+      "forms": [
+        "TCP"
+      ],
+      "fuzzy": false,
+      "category": "web",
+      "explanations": {
+        "pt": {
+          "short": "O conjunto de protocolos da internet. O IP leva os pacotes até o endereço certo, e o TCP garante que cheguem completos e em ordem.",
+          "example": "O download de um arquivo usa TCP para não perder partes.",
+          "steps": [
+            "O dado vira pacotes",
+            "O IP encaminha",
+            "O TCP confere e reenvia o que faltar"
+          ]
+        },
+        "es": {
+          "names": [
+            "TCP/IP"
+          ],
+          "short": "El conjunto de protocolos de internet. IP lleva los paquetes a la dirección correcta y TCP garantiza que lleguen completos y en orden.",
+          "example": "La descarga de un archivo usa TCP para no perder partes.",
+          "steps": [
+            "El dato se divide en paquetes",
+            "IP los encamina",
+            "TCP verifica y reenvía lo que falte"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "udp",
+      "canonical": "UDP",
+      "variants": [],
+      "fuzzy": false,
+      "category": "web",
+      "explanations": {
+        "pt": {
+          "short": "Um protocolo que envia mensagens sem confirmar a chegada. É mais rápido, mas pode perder partes.",
+          "example": "Chamadas de vídeo usam UDP: é melhor perder um quadro do que atrasar.",
+          "steps": [
+            "Monte a mensagem",
+            "Envie sem esperar confirmação",
+            "Aceite possíveis perdas"
+          ]
+        },
+        "es": {
+          "names": [
+            "UDP"
+          ],
+          "short": "Un protocolo que envía mensajes sin confirmar la llegada. Es más rápido, pero puede perder partes.",
+          "example": "Las videollamadas usan UDP: es mejor perder un cuadro que atrasarse.",
+          "steps": [
+            "Arma el mensaje",
+            "Envíalo sin esperar confirmación",
+            "Acepta posibles pérdidas"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "grpc",
+      "canonical": "gRPC",
+      "variants": [
+        "g rpc",
+        "gê rpc"
+      ],
+      "fuzzy": false,
+      "category": "web",
+      "explanations": {
+        "pt": {
+          "short": "Uma ferramenta de chamada de procedimento remoto criada pelo Google. É rápida e gera o código do cliente e do servidor.",
+          "example": "Dois microsserviços conversam por gRPC.",
+          "steps": [
+            "Descreva as funções",
+            "Gere o código",
+            "Chame a função remota"
+          ]
+        },
+        "es": {
+          "names": [
+            "gRPC"
+          ],
+          "short": "Una herramienta de llamada a procedimiento remoto creada por Google. Es rápida y genera el código del cliente y del servidor.",
+          "example": "Dos microservicios se comunican por gRPC.",
+          "steps": [
+            "Describe las funciones",
+            "Genera el código",
+            "Llama a la función remota"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "websocket",
+      "canonical": "WebSocket",
+      "variants": [
+        "web socket",
+        "uebi soquete",
+        "web soquete",
+        "ueb sóquete"
+      ],
+      "forms": [
+        "WebSockets"
+      ],
+      "category": "web",
+      "explanations": {
+        "pt": {
+          "short": "Uma conexão que fica aberta entre navegador e servidor, para os dois enviarem mensagens quando quiserem.",
+          "example": "Um chat mostra a mensagem nova sem recarregar a página.",
+          "steps": [
+            "Abra a conexão",
+            "Troque mensagens",
+            "Feche no fim"
+          ]
+        },
+        "es": {
+          "names": [
+            "WebSocket",
+            "WebSockets"
+          ],
+          "short": "Una conexión que queda abierta entre navegador y servidor, para que ambos envíen mensajes cuando quieran.",
+          "example": "Un chat muestra el mensaje nuevo sin recargar la página.",
+          "steps": [
+            "Abre la conexión",
+            "Intercambia mensajes",
+            "Ciérrala al final"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "broker",
+      "canonical": "broker",
+      "variants": [
+        "bróquer",
+        "broquer",
+        "bróker"
+      ],
+      "forms": [
+        "brokers"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um intermediário de mensagens: recebe de quem publica e entrega a quem se inscreveu.",
+          "example": "Um sensor publica a temperatura no broker e o aplicativo recebe.",
+          "steps": [
+            "Quem publica envia ao broker",
+            "O broker guarda ou encaminha",
+            "Os inscritos recebem"
+          ]
+        },
+        "es": {
+          "names": [
+            "broker",
+            "intermediario"
+          ],
+          "short": "Un intermediario de mensajes: recibe de quien publica y entrega a quien se suscribió.",
+          "example": "Un sensor publica la temperatura en el broker y la aplicación la recibe.",
+          "steps": [
+            "Quien publica envía al broker",
+            "El broker guarda o reenvía",
+            "Los suscriptores reciben"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "kafka",
+      "canonical": "Kafka",
+      "variants": [
+        "cafca",
+        "cáfica",
+        "kafca",
+        "apache kafka"
+      ],
+      "fuzzy": false,
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Plataforma que guarda e distribui grandes fluxos de eventos. Vários programas podem ler os mesmos eventos.",
+          "example": "Cada compra vira um evento no Kafka, lido pelo estoque e pela entrega.",
+          "steps": [
+            "Crie um tópico",
+            "Publique eventos",
+            "Os leitores consomem no seu ritmo"
+          ]
+        },
+        "es": {
+          "names": [
+            "Kafka"
+          ],
+          "short": "Plataforma que guarda y distribuye grandes flujos de eventos. Varios programas pueden leer los mismos eventos.",
+          "example": "Cada compra es un evento en Kafka, leído por el almacén y por la entrega.",
+          "steps": [
+            "Crea un tema",
+            "Publica eventos",
+            "Los lectores consumen a su ritmo"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "rabbitmq",
+      "canonical": "RabbitMQ",
+      "variants": [
+        "rabbit mq",
+        "rábit mq",
+        "rabbit m q",
+        "hábit mq",
+        "rabit mq"
+      ],
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Um programa de filas de mensagens. Guarda as mensagens até que alguém possa processá-las.",
+          "example": "O site coloca 'enviar e-mail' na fila e outro programa envia.",
+          "steps": [
+            "Crie a fila",
+            "Publique a mensagem",
+            "Um trabalhador a processa"
+          ]
+        },
+        "es": {
+          "names": [
+            "RabbitMQ"
+          ],
+          "short": "Un programa de colas de mensajes. Guarda los mensajes hasta que alguien pueda procesarlos.",
+          "example": "El sitio pone 'enviar correo' en la cola y otro programa lo envía.",
+          "steps": [
+            "Crea la cola",
+            "Publica el mensaje",
+            "Un trabajador lo procesa"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "mqtt",
+      "canonical": "MQTT",
+      "variants": [],
+      "fuzzy": false,
+      "category": "web",
+      "explanations": {
+        "pt": {
+          "short": "Um protocolo leve de publicação e assinatura, muito usado em sensores e dispositivos pequenos.",
+          "example": "Um sensor publica 'sala/temperatura' e o painel recebe.",
+          "steps": [
+            "Conecte ao broker",
+            "Publique em um assunto",
+            "Assine os assuntos que interessam"
+          ]
+        },
+        "es": {
+          "names": [
+            "MQTT"
+          ],
+          "short": "Un protocolo ligero de publicación y suscripción, muy usado en sensores y dispositivos pequeños.",
+          "example": "Un sensor publica 'sala/temperatura' y el panel la recibe.",
+          "steps": [
+            "Conéctate al broker",
+            "Publica en un tema",
+            "Suscríbete a los temas que interesan"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "zookeeper",
+      "canonical": "ZooKeeper",
+      "variants": [
+        "zoo keeper",
+        "zu quíper",
+        "zuquiper",
+        "zookiper"
+      ],
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Um serviço que ajuda sistemas distribuídos a se coordenar: nomes, configuração, travas e eleição de líder.",
+          "example": "Cinco servidores usam o ZooKeeper para escolher o líder.",
+          "steps": [
+            "Os nós se conectam",
+            "Guardam o estado combinado",
+            "São avisados quando algo muda"
+          ]
+        },
+        "es": {
+          "names": [
+            "ZooKeeper"
+          ],
+          "short": "Un servicio que ayuda a los sistemas distribuidos a coordinarse: nombres, configuración, bloqueos y elección de líder.",
+          "example": "Cinco servidores usan ZooKeeper para elegir al líder.",
+          "steps": [
+            "Los nodos se conectan",
+            "Guardan el estado acordado",
+            "Reciben avisos cuando algo cambia"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "nginx",
+      "canonical": "NGINX",
+      "variants": [
+        "engine x",
+        "enginex",
+        "endjin ex",
+        "n ginx",
+        "enjinx"
+      ],
+      "fuzzy": false,
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Um servidor web muito usado também como proxy reverso e balanceador de carga.",
+          "example": "O NGINX recebe os acessos e divide entre três servidores.",
+          "steps": [
+            "Instale",
+            "Configure os destinos",
+            "Recarregue a configuração"
+          ]
+        },
+        "es": {
+          "names": [
+            "NGINX"
+          ],
+          "short": "Un servidor web muy usado también como proxy inverso y balanceador de carga.",
+          "example": "NGINX recibe los accesos y los reparte entre tres servidores.",
+          "steps": [
+            "Instala",
+            "Configura los destinos",
+            "Recarga la configuración"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "serverless",
+      "canonical": "serverless",
+      "variants": [
+        "server less",
+        "sérverles",
+        "serverles",
+        "sêrver les"
+      ],
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um modelo em que você publica só a função e o provedor cuida dos servidores. Em geral, paga-se pelo uso.",
+          "example": "Uma função redimensiona a foto toda vez que alguém envia uma.",
+          "steps": [
+            "Escreva a função",
+            "Publique no provedor",
+            "Ela roda quando é chamada"
+          ]
+        },
+        "es": {
+          "names": [
+            "serverless",
+            "sin servidor"
+          ],
+          "short": "Un modelo en que publicas solo la función y el proveedor se ocupa de los servidores. En general, se paga por uso.",
+          "example": "Una función cambia el tamaño de la foto cada vez que alguien envía una.",
+          "steps": [
+            "Escribe la función",
+            "Publícala en el proveedor",
+            "Se ejecuta cuando la llaman"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "failover",
+      "canonical": "failover",
+      "variants": [
+        "fail over",
+        "feil over",
+        "feilôver",
+        "feil ôver"
+      ],
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "A troca automática para um substituto quando o principal falha.",
+          "example": "O banco principal cai e a réplica assume em segundos.",
+          "steps": [
+            "Detecte a falha",
+            "Promova o substituto",
+            "Redirecione os acessos"
+          ]
+        },
+        "es": {
+          "names": [
+            "failover",
+            "conmutación por error"
+          ],
+          "short": "El cambio automático a un sustituto cuando el principal falla.",
+          "example": "La base principal se cae y la réplica la reemplaza en segundos.",
+          "steps": [
+            "Detecta el fallo",
+            "Promueve al sustituto",
+            "Redirige los accesos"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "heartbeat",
+      "canonical": "heartbeat",
+      "variants": [
+        "heart beat",
+        "rart bit",
+        "hart bit",
+        "hart beat"
+      ],
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Uma mensagem periódica que diz 'estou vivo'. Se para de chegar, o sistema suspeita de falha.",
+          "example": "Cada servidor avisa a cada 2 segundos; sem 3 avisos seguidos, é dado como caído.",
+          "steps": [
+            "Envie o sinal de tempos em tempos",
+            "Conte os que faltam",
+            "Trate como falha"
+          ]
+        },
+        "es": {
+          "names": [
+            "heartbeat",
+            "latido"
+          ],
+          "short": "Un mensaje periódico que dice 'estoy vivo'. Si deja de llegar, el sistema sospecha un fallo.",
+          "example": "Cada servidor avisa cada 2 segundos; sin 3 avisos seguidos, se da por caído.",
+          "steps": [
+            "Envía la señal de vez en cuando",
+            "Cuenta las que faltan",
+            "Trátalo como fallo"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "timestamp",
+      "canonical": "timestamp",
+      "variants": [
+        "time stamp",
+        "taime stamp",
+        "taimestamp",
+        "taim istemp"
+      ],
+      "forms": [
+        "timestamps"
+      ],
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Uma marca de tempo: registra quando algo aconteceu. Em sistemas distribuídos, ajuda a ordenar os eventos.",
+          "example": "A mensagem leva 10:32:05 para saber qual veio antes.",
+          "steps": [
+            "Registre o momento",
+            "Envie junto com o dado",
+            "Compare para ordenar"
+          ]
+        },
+        "es": {
+          "names": [
+            "timestamp",
+            "marca de tiempo"
+          ],
+          "short": "Una marca de tiempo: registra cuándo ocurrió algo. En sistemas distribuidos ayuda a ordenar los eventos.",
+          "example": "El mensaje lleva 10:32:05 para saber cuál vino antes.",
+          "steps": [
+            "Registra el momento",
+            "Envíalo con el dato",
+            "Compara para ordenar"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "hipervisor",
+      "canonical": "hipervisor",
+      "variants": [
+        "hypervisor",
+        "hiper visor"
+      ],
+      "forms": [
+        "hipervisores"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "O programa que cria e controla máquinas virtuais, dividindo o computador real entre elas.",
+          "example": "O VirtualBox é um hipervisor para o computador pessoal.",
+          "steps": [
+            "Instale o hipervisor",
+            "Crie as máquinas virtuais",
+            "Ele divide memória e processador"
+          ]
+        },
+        "es": {
+          "names": [
+            "hipervisor",
+            "hipervisores"
+          ],
+          "short": "El programa que crea y controla máquinas virtuales, repartiendo la computadora real entre ellas.",
+          "example": "VirtualBox es un hipervisor para la computadora personal.",
+          "steps": [
+            "Instala el hipervisor",
+            "Crea las máquinas virtuales",
+            "Reparte memoria y procesador"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "virtualbox",
+      "canonical": "VirtualBox",
+      "variants": [
+        "virtual box",
+        "virtual boxe",
+        "vírtual bóx"
+      ],
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Programa gratuito para criar máquinas virtuais no computador pessoal.",
+          "example": "Rodar Linux dentro do Windows para o laboratório.",
+          "steps": [
+            "Instale o VirtualBox",
+            "Crie a máquina",
+            "Instale o sistema"
+          ]
+        },
+        "es": {
+          "names": [
+            "VirtualBox"
+          ],
+          "short": "Programa gratuito para crear máquinas virtuales en la computadora personal.",
+          "example": "Ejecutar Linux dentro de Windows para el laboratorio.",
+          "steps": [
+            "Instala VirtualBox",
+            "Crea la máquina",
+            "Instala el sistema"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "edge-computing",
+      "canonical": "computação de borda",
+      "variants": [],
+      "forms": [
+        "computação na borda",
+        "edge computing"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Processar os dados perto de onde são criados, em vez de mandar tudo para a nuvem. Diminui a latência.",
+          "example": "Uma câmera detecta movimento nela mesma e envia só o alerta.",
+          "steps": [
+            "Processe perto do dispositivo",
+            "Envie só o necessário",
+            "Use a nuvem para o resto"
+          ]
+        },
+        "es": {
+          "names": [
+            "computación de borde",
+            "computación en el borde",
+            "edge computing"
+          ],
+          "short": "Procesar los datos cerca de donde se crean, en vez de enviar todo a la nube. Reduce la latencia.",
+          "example": "Una cámara detecta movimiento en ella misma y envía solo la alerta.",
+          "steps": [
+            "Procesa cerca del dispositivo",
+            "Envía solo lo necesario",
+            "Usa la nube para el resto"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "iot",
+      "canonical": "Internet das Coisas",
+      "variants": [],
+      "forms": [
+        "IoT",
+        "internet of things"
+      ],
+      "fuzzy": false,
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Objetos comuns com sensores e conexão, que coletam e trocam dados.",
+          "example": "Uma lâmpada que você liga pelo celular.",
+          "steps": [
+            "O sensor coleta",
+            "O dado vai pela rede",
+            "Um sistema reage"
+          ]
+        },
+        "es": {
+          "names": [
+            "Internet de las Cosas",
+            "IoT"
+          ],
+          "short": "Objetos comunes con sensores y conexión, que recogen e intercambian datos.",
+          "example": "Una lámpara que enciendes con el celular.",
+          "steps": [
+            "El sensor recoge",
+            "El dato va por la red",
+            "Un sistema reacciona"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "blockchain",
+      "canonical": "blockchain",
+      "variants": [
+        "block chain",
+        "blocchain",
+        "bloque chain",
+        "blóqui tchein",
+        "blockchem"
+      ],
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um registro distribuído em blocos encadeados. As cópias entram em consenso, o que torna muito difícil mudar o passado.",
+          "example": "Uma moeda digital registra cada transferência em blocos.",
+          "steps": [
+            "Reúna transações em um bloco",
+            "A rede entra em consenso",
+            "O bloco é ligado ao anterior"
+          ]
+        },
+        "es": {
+          "names": [
+            "blockchain",
+            "cadena de bloques"
+          ],
+          "short": "Un registro distribuido en bloques encadenados. Las copias llegan a un consenso, lo que hace muy difícil cambiar el pasado.",
+          "example": "Una moneda digital registra cada transferencia en bloques.",
+          "steps": [
+            "Reúne transacciones en un bloque",
+            "La red llega a un consenso",
+            "El bloque se une al anterior"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "hadoop",
+      "canonical": "Hadoop",
+      "variants": [
+        "radup",
+        "ra dup",
+        "hadup",
+        "hadupe",
+        "radupe"
+      ],
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Conjunto de ferramentas para guardar e processar muitos dados em um cluster de máquinas comuns.",
+          "example": "Contar palavras em milhões de arquivos, dividindo entre 50 máquinas.",
+          "steps": [
+            "Espalhe os dados",
+            "Processe perto deles",
+            "Junte os resultados"
+          ]
+        },
+        "es": {
+          "names": [
+            "Hadoop"
+          ],
+          "short": "Conjunto de herramientas para guardar y procesar muchos datos en un clúster de máquinas comunes.",
+          "example": "Contar palabras en millones de archivos, repartidos entre 50 máquinas.",
+          "steps": [
+            "Reparte los datos",
+            "Procesa cerca de ellos",
+            "Junta los resultados"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "mapreduce",
+      "canonical": "MapReduce",
+      "variants": [
+        "map reduce",
+        "mapa reduce",
+        "mepi ridiuce",
+        "map ridius"
+      ],
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Um jeito de processar muitos dados em duas etapas: cada máquina transforma sua parte (map) e depois os resultados são juntados (reduce).",
+          "example": "Cada máquina conta palavras de um arquivo; no fim, somam-se as contas.",
+          "steps": [
+            "Divida os dados",
+            "Aplique o map em paralelo",
+            "Junte com o reduce"
+          ]
+        },
+        "es": {
+          "names": [
+            "MapReduce"
+          ],
+          "short": "Una forma de procesar muchos datos en dos etapas: cada máquina transforma su parte (map) y luego se juntan los resultados (reduce).",
+          "example": "Cada máquina cuenta palabras de un archivo; al final, se suman.",
+          "steps": [
+            "Divide los datos",
+            "Aplica map en paralelo",
+            "Junta con reduce"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "corba",
+      "canonical": "CORBA",
+      "variants": [],
+      "fuzzy": false,
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Um padrão antigo para programas de linguagens diferentes chamarem objetos uns dos outros pela rede.",
+          "example": "Um programa em Java chama um objeto em C++ por CORBA.",
+          "steps": [
+            "Descreva a interface",
+            "Gere o código",
+            "Chame o objeto remoto"
+          ]
+        },
+        "es": {
+          "names": [
+            "CORBA"
+          ],
+          "short": "Un estándar antiguo para que programas de lenguajes distintos llamen a objetos unos de otros por la red.",
+          "example": "Un programa en Java llama a un objeto en C++ por CORBA.",
+          "steps": [
+            "Describe la interfaz",
+            "Genera el código",
+            "Llama al objeto remoto"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "java-rmi",
+      "canonical": "Java RMI",
+      "variants": [],
+      "forms": [
+        "RMI"
+      ],
+      "fuzzy": false,
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "A forma do Java de chamar métodos de objetos que estão em outra máquina.",
+          "example": "O cliente chama conta.saldo() e o método roda no servidor.",
+          "steps": [
+            "Defina a interface remota",
+            "Registre o objeto",
+            "Chame pelo cliente"
+          ]
+        },
+        "es": {
+          "names": [
+            "Java RMI",
+            "RMI"
+          ],
+          "short": "La forma de Java de llamar métodos de objetos que están en otra máquina.",
+          "example": "El cliente llama a cuenta.saldo() y el método se ejecuta en el servidor.",
+          "steps": [
+            "Define la interfaz remota",
+            "Registra el objeto",
+            "Llámalo desde el cliente"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "mpi",
+      "canonical": "MPI",
+      "variants": [],
+      "fuzzy": false,
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Um padrão para programas paralelos trocarem mensagens, comum em supercomputadores e clusters.",
+          "example": "100 processos calculam partes de uma simulação e trocam as bordas.",
+          "steps": [
+            "Inicie os processos",
+            "Divida o trabalho",
+            "Troque mensagens e junte"
+          ]
+        },
+        "es": {
+          "names": [
+            "MPI"
+          ],
+          "short": "Un estándar para que programas paralelos intercambien mensajes, común en supercomputadoras y clústeres.",
+          "example": "100 procesos calculan partes de una simulación e intercambian los bordes.",
+          "steps": [
+            "Inicia los procesos",
+            "Divide el trabajo",
+            "Intercambia mensajes y junta"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "bittorrent",
+      "canonical": "BitTorrent",
+      "variants": [
+        "bit torrent",
+        "bitorrent",
+        "bite torrent",
+        "beat torrent"
+      ],
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Um protocolo peer-to-peer de compartilhamento: quem baixa um pedaço também envia para os outros.",
+          "example": "Um arquivo grande chega em pedaços vindos de várias pessoas.",
+          "steps": [
+            "Encontre quem tem o arquivo",
+            "Baixe pedaços de vários",
+            "Envie os que já tem"
+          ]
+        },
+        "es": {
+          "names": [
+            "BitTorrent"
+          ],
+          "short": "Un protocolo peer-to-peer para compartir: quien descarga una parte también la envía a los demás.",
+          "example": "Un archivo grande llega en partes de varias personas.",
+          "steps": [
+            "Encuentra quién tiene el archivo",
+            "Descarga partes de varios",
+            "Envía las que ya tienes"
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "linux",
+      "canonical": "Linux",
+      "variants": [
+        "línux",
+        "linox",
+        "linucs"
+      ],
+      "fuzzy": false,
+      "category": "ferramentas",
+      "explanations": {
+        "pt": {
+          "short": "Um sistema operacional livre, muito usado em servidores e na nuvem.",
+          "example": "A maioria dos servidores de nuvem roda Linux.",
+          "steps": [
+            "Escolha uma distribuição",
+            "Instale ou use uma máquina virtual",
+            "Use o terminal"
+          ]
+        },
+        "es": {
+          "names": [
+            "Linux"
+          ],
+          "short": "Un sistema operativo libre, muy usado en servidores y en la nube.",
+          "example": "La mayoría de los servidores en la nube usa Linux.",
+          "steps": [
+            "Elige una distribución",
+            "Instala o usa una máquina virtual",
+            "Usa la terminal"
+          ]
+        }
+      },
+      "reviewed": false
+    }
+  ]
+}

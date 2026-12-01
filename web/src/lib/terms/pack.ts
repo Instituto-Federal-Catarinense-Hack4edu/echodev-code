@@ -1,3 +1,4 @@
+import rawInfra from "@/content/packs/nuvem-e-infraestrutura.json";
 import rawPack from "@/content/packs/programacao-geral.json";
 import rawDistributed from "@/content/packs/sistemas-distribuidos.json";
 import { createMatcher, type Matcher } from "./matcher";
@@ -5,10 +6,12 @@ import { PackSchema, type Depth, type Lang, type Pack, type Term } from "./schem
 
 export const DEFAULT_PACK_ID = "programacao-geral";
 export const DISTRIBUTED_PACK_ID = "sistemas-distribuidos";
+export const INFRA_PACK_ID = "nuvem-e-infraestrutura";
 
 const packs: Record<string, Pack> = {
   [DEFAULT_PACK_ID]: PackSchema.parse(rawPack),
   [DISTRIBUTED_PACK_ID]: PackSchema.parse(rawDistributed),
+  [INFRA_PACK_ID]: PackSchema.parse(rawInfra),
 };
 
 /** Every versioned pack: what new lessons use, and the default when no pack is given. */

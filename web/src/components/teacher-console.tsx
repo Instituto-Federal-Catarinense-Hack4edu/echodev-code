@@ -5,6 +5,7 @@ import { Captions, Gauge, Languages, Mic, Pause, Play, Radio, RotateCcw, ScrollT
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CaptionText } from "@/components/caption-text";
+import { LocalRecognition } from "@/components/local-recognition";
 import { MicTest } from "@/components/mic-test";
 import { SectionTitle } from "@/components/page-header";
 import { Notice, Spinner } from "@/components/states";
@@ -13,6 +14,8 @@ import { TermSheet } from "@/components/term-sheet";
 import type { Depth, Lang } from "@/lib/terms/schemas";
 import { controlPhase, type Source } from "@/lib/stt/control-phase";
 import { FakeSttProvider } from "@/lib/stt/fake";
+import { biasPhrases } from "@/lib/stt/local";
+import { termsFor } from "@/lib/terms/pack";
 import { WebSpeechProvider } from "@/lib/stt/webspeech";
 import type { SttProvider } from "@/lib/stt/types";
 import type { UtteranceMessage } from "@/lib/realtime/schemas";
@@ -70,7 +73,9 @@ export function TeacherConsole(props: Props) {
   const [starting, setStarting] = useState(false);
   const [pausedByUser, setPausedByUser] = useState(false);
   const [slowRestart, setSlowRestart] = useState(false);
-  const speech = useRef<WebSpeechProvider | null>(null);
+  const speech = useRef<{ provider: WebSpeechProvider; local: boolean } | null>(null);
+  const [local, setLocal] = useState(false);
+  const [fellBack, setFellBack] = useState(false);
   const demo = useRef<FakeSttProvider | null>(null);
   const list = useRef<HTMLDivElement>(null);
   const [openTerm, setOpenTerm] = useState<string | null>(null);
@@ -132,8 +137,19 @@ export function TeacherConsole(props: Props) {
   function begin(kind: Source, opts: { restartDemo?: boolean } = {}) {
     let provider: SttProvider;
     if (kind === "mic") {
-      speech.current ??= new WebSpeechProvider();
-      provider = speech.current;
+      if (speech.current?.local !== local) {
+        const options = local
+          ? {
+              phrases: biasPhrases(termsFor(props.packIds)),
+              onFallback: () => {
+                setFellBack(true);
+                setLocal(false);
+              },
+            }
+          : null;
+        speech.current = { provider: new WebSpeechProvider("pt-BR", options), local };
+      }
+      provider = speech.current.provider;
     } else {
       demo.current ??= new FakeSttProvider();
       if (opts.restartDemo) demo.current.reset();
@@ -332,6 +348,15 @@ export function TeacherConsole(props: Props) {
           {persistError && <Notice tone="error">{t.teacher.persistError(persistError)}</Notice>}
         </section>
 
+        <LocalRecognition
+          enabled={local}
+          onChange={(on) => {
+            setFellBack(false);
+            setLocal(on);
+          }}
+          disabled={phase === "live" || phase === "starting"}
+          fellBack={fellBack}
+        />
         <TranslationPanel translation={translation} />
       </div>
 

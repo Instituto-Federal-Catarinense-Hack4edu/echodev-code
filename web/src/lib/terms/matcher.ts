@@ -15,13 +15,23 @@ const FUZZY_BLOCKLIST = new Set([
   "merece", "mergulho", // ~ merge
   "reage", "reacao", // ~ react
   "retorno", "retornar", // ~ return
-  "comite", "comites", "commita", "comida", // ~ commit / comiti (comitê = committee)
+  "comite", "comites", "commita", "comida", "comete", "cometi", // ~ commit / comiti (comitê = committee)
   "debate", "debito", // ~ debug
   "deplora", // ~ deploy
   "strong", // ~ string
   "arroba", // ~ array
 ]);
 const FUZZY_MIN_LEN = 5;
+/** Words split by the recognizer are rejoined, but never across these ("só que te" is not "soquete"). */
+const FUNCTION_WORDS = new Set(
+  (
+    "a o e as os um uma de da do das dos em na no nas nos que te se me lhe so com por pra para ao aos " +
+    "eu ele ela nos eles elas ou mas nem ja la ca isso isto esse essa este esta meu seu sua tem ver vai"
+  ).split(" "),
+);
+/** Sound keys: exact from 5 letters, one letter apart from 7. */
+const SOUND_MIN_LEN = 5;
+const SOUND_FUZZY_MIN_LEN = 7;
 
 export interface MatchResult {
   text: string;
@@ -64,6 +74,35 @@ function tokenize(text: string): Token[] {
 
 function phraseKey(s: string): string[] {
   return tokenize(s).map((t) => t.norm);
+}
+
+const DOUBLED = /([a-z])+/g;
+
+/**
+ * How a foreign word sounds when a Brazilian speaker says it and the recognizer writes it as
+ * Portuguese: "Kubernetes", "cubernétis" and "kuber nets" share one key. Takes normalized text.
+ */
+export function soundKey(norm: string): string {
+  return norm
+    .replace(/[^a-z0-9]/g, "")
+    .replace(/ph/g, "f")
+    .replace(/th/g, "t")
+    .replace(/tch|sch|sh|ch/g, "x")
+    .replace(/ck/g, "k")
+    .replace(/qu(?=[ei])/g, "k")
+    .replace(/c(?=[eiy])/g, "s")
+    .replace(/[cq]/g, "k")
+    .replace(/g(?=[eiy])/g, "j")
+    .replace(/h/g, "")
+    .replace(/y/g, "i")
+    .replace(/w/g, "u")
+    .replace(/z/g, "s")
+    .replace(/oo|ou/g, "u")
+    .replace(/ee/g, "i")
+    .replace(/ea/g, "e")
+    .replace(/m(?=[^aeioum]|$)/g, "n")
+    .replace(DOUBLED, "$1")
+    .replace(/[ei](s?)$/, "$1");
 }
 
 export interface Matcher {
@@ -178,6 +217,40 @@ export function createMatcher(terms: MatchableTerm[]): Matcher {
     return pickBest(candidates);
   }
 
+  // Same sound, different spelling (and possibly split in 2 or 3 words). Only long keys: short
+  // ones would collide with everyday Portuguese.
+  const soundKeys = new Map<string, Entry>();
+  for (const t of terms) {
+    if (t.fuzzy === false) continue;
+    for (const phrase of [t.canonical, ...t.variants]) {
+      const key = soundKey(phraseKey(phrase).join(""));
+      const entry: Entry = { termId: t.id, canonical: t.canonical, mode: "replace" };
+      if (key.length >= SOUND_MIN_LEN && !soundKeys.has(key)) soundKeys.set(key, entry);
+    }
+  }
+
+  function soundLookup(tokens: Token[], i: number, n: number, text: string): Entry | undefined {
+    const slice = tokens.slice(i, i + n);
+    for (let k = 1; k < n; k++) {
+      if (!JOINER_RE.test(text.slice(slice[k - 1].end, slice[k].start))) return undefined;
+    }
+    // Never swallow a word that is a term by itself, nor a blocked everyday word.
+    if (slice.some((t) => dict.has(t.norm) || FUZZY_BLOCKLIST.has(t.norm))) return undefined;
+    if (n > 1 && slice.some((t) => FUNCTION_WORDS.has(t.norm))) return undefined;
+    const key = soundKey(slice.map((t) => t.norm).join(""));
+    if (key.length < SOUND_MIN_LEN || /^\d/.test(key)) return undefined;
+    const exact = soundKeys.get(key);
+    if (exact) return exact;
+    if (key.length < SOUND_FUZZY_MIN_LEN) return undefined;
+    const candidates: { d: number; entry: Entry }[] = [];
+    for (const [k, v] of soundKeys) {
+      if (k.length < SOUND_FUZZY_MIN_LEN || k[0] !== key[0]) continue;
+      const d = editDistance(key, k, 1);
+      if (d <= 1) candidates.push({ d, entry: v });
+    }
+    return pickBest(candidates);
+  }
+
   function fuzzyLookup(tokens: Token[], i: number, n: number, text: string): Entry | undefined {
     if (n === 1) return fuzzyWord(tokens[i].norm);
     const [a, b] = [tokens[i], tokens[i + 1]];
@@ -191,7 +264,9 @@ export function createMatcher(terms: MatchableTerm[]): Matcher {
       if (!JOINER_RE.test(text.slice(slice[k - 1].end, slice[k].start))) return undefined;
     }
     const norms = slice.map((t) => t.norm);
-    return dict.get(norms.join(" ")) ?? (n > 1 ? dict.get("~" + norms.join("")) : undefined);
+    const spaced = dict.get(norms.join(" "));
+    if (spaced || n === 1 || norms.some((w) => FUNCTION_WORDS.has(w))) return spaced;
+    return dict.get("~" + norms.join(""));
   }
 
   function replacementFor(original: string, entry: Entry): string {
@@ -235,6 +310,15 @@ export function createMatcher(terms: MatchableTerm[]): Matcher {
           }
         }
         if (!found) {
+          for (let n = Math.min(3, tokens.length - i); n >= 1; n--) {
+            const entry = soundLookup(tokens, i, n, text);
+            if (entry) {
+              found = { entry, n };
+              break;
+            }
+          }
+        }
+        if (!found) {
           i++;
           continue;
         }
@@ -253,4 +337,24 @@ export function createMatcher(terms: MatchableTerm[]): Matcher {
       return { text: out, terms: spans };
     },
   };
+}
+
+/**
+ * The recognizer's guess with the most distinct dictionary terms. Its favorite (the first) wins
+ * ties, so ordinary sentences never change; a much shorter guess is never taken.
+ */
+export function pickAlternative(matcher: Matcher, alternatives: string[]): string {
+  const [first = "", ...others] = alternatives;
+  const score = (s: string) => new Set(matcher.match(s).terms.map((t) => t.termId)).size;
+  let best = first;
+  let bestScore = score(first);
+  for (const alt of others) {
+    if (alt.length < first.length * 0.7) continue;
+    const n = score(alt);
+    if (n > bestScore) {
+      best = alt;
+      bestScore = n;
+    }
+  }
+  return best;
 }

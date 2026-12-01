@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createMatcher, type MatchableTerm } from "@/lib/terms/matcher";
+import { createMatcher, pickAlternative, type MatchableTerm } from "@/lib/terms/matcher";
 import { termsFor } from "@/lib/terms/pack";
 import { createSpeechClock, type LatencyLog } from "@/lib/metrics/latency";
 import type { SttError, SttProvider, SttStatus } from "@/lib/stt/types";
@@ -180,6 +180,7 @@ export function useTeacherStream(opts: TeacherStreamOptions) {
       speechRef.current.reset();
       provider.start({
         onFinal: handleFinal,
+        chooseFinal: (alternatives) => pickAlternative(matcherRef.current, alternatives),
         onPartial: (p) => {
           speechRef.current.partial(p, performance.now());
           setPartial(censor(p).text);

@@ -171,6 +171,14 @@ export const t = {
     transcription: "Transcrição",
     listening: "Ouvindo",
     tapTermHint: "Clique em um termo destacado para ver a explicação que o estudante recebe.",
+    local: {
+      title: "Reconhecimento no computador (teste)",
+      hint: "O Chrome reconhece a fala neste computador e recebe a lista de termos do dicionário, para acertar mais palavras técnicas. Compare com o modo normal antes de usar numa aula.",
+      use: "Usar neste computador",
+      installing: "Baixando o pacote de português do Chrome…",
+      failed: "Não foi possível baixar o pacote. A transcrição continua no modo normal.",
+      fellBack: "Este computador não conseguiu usar esse modo; a transcrição voltou para o modo normal.",
+    },
     translation: {
       title: "Tradução para espanhol",
       hint: "Cada aluno escolhe no próprio aparelho se quer ler em português ou em espanhol. Este Chrome traduz as frases, sem mandar a fala para outro servidor.",
@@ -598,7 +606,7 @@ export const t = {
       source: "Origem",
       words: "Palavras",
       terms: "Termos",
-      sourceName: (s: string) => (s === "fake" ? "demonstração" : s === "webspeech" ? "microfone" : s),
+      sourceName: (s: string) => (s === "fake" ? "demonstração" : s === "webspeech" ? "microfone" : s === "webspeech-local" ? "microfone (no computador)" : s),
       stats: { n: "Frases", median: "Mediana", mean: "Média", p95: "Percentil 95", min: "Mínimo", max: "Máximo" },
       metrics: {
         speaking: "Frase inteira (inclui a fala)",

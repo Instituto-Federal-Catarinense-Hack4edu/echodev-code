@@ -215,3 +215,11 @@ Riscos conhecidos que ficaram (sem mudança no banco, para não exigir SQL novo)
 ## Fase 17 (29/11/2026)
 - **Aprovar tudo não inclui o glossário nem o espanhol**: o glossário aprovado muda o dicionário de todas as aulas, e o espanhol vem de tradução automática; os dois pedem revisão própria. Material descartado não volta por esse botão, e com algo inválido nada é aprovado (gravação única).
 - **`docs/palavras-chave.txt` é uma fotografia** de 29/11/2026; os termos aprendidos nas aulas mudam com o uso.
+
+## Fase 18 (30/11/2026)
+- **Lista de palavras prováveis só no modo no computador**: o Chrome só aceita `SpeechRecognition.phrases` com `processLocally` (código do Chromium e explainer da especificação); no modo normal dá `phrases-not-supported`. Existe pacote pt-BR. Fica desligado até a equipe comparar a qualidade. Nesse modo a fala não vai para o servidor de reconhecimento.
+- **Planilha separa os modos** ("microfone" e "microfone (no computador)"), para não misturar medições no artigo.
+- **Correção pelo som só para termos estrangeiros** (`fuzzy` diferente de false): chave sonora igual a partir de 5 letras, 1 letra de diferença a partir de 7.
+- **Palavras partidas não se juntam por cima de palavras de ligação**: "só que te" virava "soquete". "comete" e "cometi" não viram mais commit.
+- **Serviço de transcrição pago (ex.: Deepgram) não adotado**: aceita lista de termos em pt-BR, mas cobra por minuto, manda o áudio a mais um fornecedor e exige rever o consentimento.
+- **Transcrição da aula de 30/11 não foi lida** para achar erros: depende de autorização da equipe.

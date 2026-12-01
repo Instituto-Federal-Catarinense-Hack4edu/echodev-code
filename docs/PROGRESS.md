@@ -114,6 +114,14 @@
 - Corrigido: salvar ou aprovar um cartão recarregava a tela e apagava edições ainda não salvas nos outros.
 - `docs/palavras-chave.txt`: lista de tudo o que o sistema reconhece (dicionários, termos aprendidos nas aulas e correções de professores).
 
+## Fase 18: menos erros na transcrição (30/11/2026)
+- Primeiro teste em aula: o reconhecimento errou muitas palavras, principalmente Kubernetes (que não estava no dicionário).
+- **Dicionário "Nuvem e Infraestrutura"**: 37 termos em pt e es (Kubernetes, Docker, contêiner, microsserviço, Kafka...). Todos `reviewed: false`. Aulas novas já usam.
+- **Correção pelo som**: termos estrangeiros escritos como soam, ou partidos em 2 ou 3 palavras, viram o termo ("cuber netes" → Kubernetes). Em 38 mil palavras dos textos do projeto, só trocou palavras em inglês.
+- **5 hipóteses por frase** em vez de 1: vale a que tiver mais termos do dicionário; no empate, a preferida do Chrome.
+- **Modo "Reconhecimento no computador (teste)"**, desligado por padrão: o Chrome recebe o dicionário como lista de palavras prováveis. Se falhar, volta sozinho ao modo normal.
+- Não verificado: microfone real, quantas hipóteses o Chrome devolve em pt-BR e a qualidade do modo no computador.
+
 ## Pendências para a equipe
 - **Aprovar o uso do Gemini gratuito** com a instituição: no plano gratuito o Google pode usar a transcrição enviada para melhorar os produtos dele (no plano pago, não).
 - **Revisão humana do conteúdo** dos 40 termos de programação e dos 46 de sistemas distribuídos (explicações e traduções) antes da demo. Nada na interface diz "verificado".

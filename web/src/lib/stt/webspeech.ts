@@ -1,3 +1,4 @@
+import { applyLocal, type Phrase } from "./local";
 import { createFinalDeduper, type SttErrorKind, type SttHandlers, type SttProvider } from "./types";
 
 type RecognitionCtor = new () => SpeechRecognition;
@@ -10,6 +11,12 @@ function getCtor(): RecognitionCtor | null {
   };
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
+
+/** How many guesses to ask for; the one with most dictionary terms wins. */
+export const MAX_ALTERNATIVES = 5;
+
+/** Errors that mean "not on this computer", not "no microphone". */
+const LOCAL_ERRORS = new Set(["language-not-supported", "phrases-not-supported", "service-not-allowed", "network"]);
 
 const FATAL = new Set(["not-allowed", "service-not-allowed"]);
 /** If the browser does not start listening in this time, stop waiting and explain why. */
@@ -26,7 +33,11 @@ const QUICK_END_MS = 1000;
  * Uses the system default microphone (the API cannot pick a device).
  */
 export class WebSpeechProvider implements SttProvider {
-  readonly name = "webspeech";
+  /** On-device recognition in use (the measurements tell the two modes apart). */
+  private local: boolean;
+  get name(): string {
+    return this.local ? "webspeech-local" : "webspeech";
+  }
   private rec: SpeechRecognition | null = null;
   private handlers: SttHandlers | null = null;
   private active = false;
@@ -42,7 +53,21 @@ export class WebSpeechProvider implements SttProvider {
     if (document.visibilityState === "visible") this.kick();
   };
 
-  constructor(private readonly lang = "pt-BR") {}
+  constructor(
+    private readonly lang = "pt-BR",
+    private readonly localOptions: { phrases: Phrase[]; onFallback?: () => void } | null = null,
+  ) {
+    this.local = localOptions !== null;
+  }
+
+  /** On-device recognition failed: go on with the usual online one instead of stopping the class. */
+  private fallBack(rec: SpeechRecognition, Ctor: RecognitionCtor) {
+    this.local = false;
+    this.clearWatchdog();
+    this.detach(rec);
+    this.localOptions?.onFallback?.();
+    this.open(Ctor);
+  }
 
   isSupported(): boolean {
     return getCtor() !== null;
@@ -107,7 +132,11 @@ export class WebSpeechProvider implements SttProvider {
     rec.lang = this.lang;
     rec.continuous = true;
     rec.interimResults = true;
-    rec.maxAlternatives = 1;
+    rec.maxAlternatives = MAX_ALTERNATIVES;
+    if (this.local && !applyLocal(rec, this.localOptions?.phrases ?? [])) {
+      this.local = false;
+      this.localOptions?.onFallback?.();
+    }
 
     rec.onstart = () => {
       this.startedAt = Date.now();
@@ -122,7 +151,9 @@ export class WebSpeechProvider implements SttProvider {
         const r = ev.results[i];
         const text = r[0]?.transcript ?? "";
         if (r.isFinal) {
-          const clean = this.dedupe(text);
+          const guesses = Array.from({ length: r.length }, (_, k) => r[k]?.transcript ?? "").filter((g) => g.trim());
+          const best = guesses.length > 1 ? (this.handlers?.chooseFinal?.(guesses) ?? text) : text;
+          const clean = this.dedupe(best);
           if (clean) this.handlers?.onFinal(clean);
         } else {
           interim += text;
@@ -131,6 +162,10 @@ export class WebSpeechProvider implements SttProvider {
       this.handlers?.onPartial?.(interim.trim());
     };
     rec.onerror = (ev: SpeechRecognitionErrorEvent) => {
+      if (this.local && LOCAL_ERRORS.has(ev.error)) {
+        this.fallBack(rec, Ctor);
+        return;
+      }
       if (FATAL.has(ev.error)) {
         this.fail("permission", ev.error);
         return;
@@ -188,6 +223,10 @@ export class WebSpeechProvider implements SttProvider {
     this.watchdog = setTimeout(() => {
       this.watchdog = null;
       if (this.rec !== rec || !this.active) return;
+      if (this.local) {
+        this.fallBack(rec, Ctor);
+        return;
+      }
       this.detach(rec);
       this.fail("no-response", "timeout");
     }, START_TIMEOUT_MS);

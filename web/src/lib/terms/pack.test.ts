@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { normalize } from "./matcher";
-import { ALL_PACK_IDS, DISTRIBUTED_PACK_ID, explain, getPack, getTerm, matcherFor, termsFor } from "./pack";
+import { normalize, pickAlternative } from "./matcher";
+import { ALL_PACK_IDS, DISTRIBUTED_PACK_ID, explain, getPack, getTerm, INFRA_PACK_ID, matcherFor, termsFor } from "./pack";
 
 const normalizeKey = (s: string) => normalize(s).replace(/[^\p{L}\p{N}]+/gu, "");
 
@@ -104,8 +104,52 @@ describe("programacao-geral pack", () => {
   });
 });
 
-describe("sistemas-distribuidos pack", () => {
-  const pack = getPack(DISTRIBUTED_PACK_ID);
+describe("words written by sound", () => {
+  const m = matcherFor();
+
+  it("Kubernetes in the ways a Portuguese recognizer may write it", () => {
+    const heard = [
+      "kubernets", "cubernetes", "cubernetis", "cuber netes", "kuber nets", "cúber nétes", "cuberneti",
+      "kubernetz", "cubernetos", "koubernetes", "cubo netes", "cabernet", "uber nets", "K8s",
+    ];
+    for (const h of heard) expect(m.match(`o ${h} reinicia o container`).text, h).toBe("o Kubernetes reinicia o container");
+  });
+
+  it("other split or misspelled foreign terms not in the variant lists", () => {
+    const cases: [string, string][] = [
+      ["tchec point", "checkpoint"], ["blok tchein", "blockchain"], ["mult caste", "multicast"],
+      ["zoo kiper", "ZooKeeper"], ["feilouver", "failover"], ["taim istamp", "timestamp"],
+      ["peer tu pier", "peer-to-peer"], ["déd lóque", "deadlock"],
+    ];
+    for (const [heard, term] of cases) expect(m.match(heard).text, heard).toBe(term);
+  });
+
+  it("never rejoins or rewrites everyday speech", () => {
+    const phrases = [
+      "só que te digo uma coisa", "com isso a gente começa", "ele comete um erro", "o comício foi ontem",
+      "a gente fala e ouve", "vamos ver a arte bem feita", "o que eles têm", "isso serve para eles",
+      "uma tarde dessas", "o bloco de notas", "cobertas e cobertores", "o governo e os governantes",
+      "o cabelo dela", "a caneta azul", "uma caixa virtual", "o mapa reduzido", "o tempo estimado",
+      "a rede de computadores", "o ponto de ônibus", "a porta de entrada", "o disco rígido", "a placa de vídeo",
+      "o coelho e a raposa", "o rádio toca", "uma vez por semana", "o aluno entregou o trabalho",
+      "vocês lembram da última aula", "isso cai na prova", "o próximo exercício", "a próxima semana",
+      "o pacote se perdeu", "a máquina caiu", "o relógio atrasou", "quem manda a mensagem", "quem recebe confirma",
+    ];
+    for (const p of phrases) expect(m.match(p).text, p).toBe(p);
+  });
+
+  it("takes the recognizer's guess with more dictionary terms, else its favorite", () => {
+    expect(pickAlternative(m, ["o cabaré usa pode", "o kubernetes usa pods"])).toBe("o kubernetes usa pods");
+    expect(pickAlternative(m, ["bom dia turma", "bom dia turba"])).toBe("bom dia turma");
+    expect(pickAlternative(m, ["o middleware esconde a rede toda", "middleware cluster"])).toBe(
+      "o middleware esconde a rede toda",
+    );
+    expect(pickAlternative(m, [])).toBe("");
+  });
+});
+
+describe.each([DISTRIBUTED_PACK_ID, INFRA_PACK_ID])("%s pack", (id) => {
+  const pack = getPack(id);
   const all = termsFor(ALL_PACK_IDS);
   const m = matcherFor();
 
