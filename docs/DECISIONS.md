@@ -223,3 +223,5 @@ Riscos conhecidos que ficaram (sem mudança no banco, para não exigir SQL novo)
 - **Palavras partidas não se juntam por cima de palavras de ligação**: "só que te" virava "soquete". "comete" e "cometi" não viram mais commit.
 - **Serviço de transcrição pago (ex.: Deepgram) não adotado**: aceita lista de termos em pt-BR, mas cobra por minuto, manda o áudio a mais um fornecedor e exige rever o consentimento.
 - **Transcrição da aula de 30/11 não foi lida** para achar erros: depende de autorização da equipe.
+- **Filtro de palavrões depois do corretor** (02/12/2026): o corretor recebe a frase original e o filtro mascara só o que ficou fora dos termos. O palavrão continua sem sair do navegador do professor.
+- **Leitura das aulas de teste no banco** (02/12/2026, autorizada pela usuária): só frases lidas por ela, sem alunos; usadas para contar acertos e achar variações.

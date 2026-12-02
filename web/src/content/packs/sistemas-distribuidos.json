@@ -290,7 +290,12 @@
         "peer to peer",
         "pir tu pir",
         "pier to pier",
-        "pi to pi"
+        "pi to pi",
+        "pearl to beer",
+        "piercing pier",
+        "pier to beer",
+        "peer to beer",
+        "noir to be"
       ],
       "forms": [
         "P2P",
@@ -438,7 +443,12 @@
         "publish subscribe",
         "publishe subscribe",
         "pablish subscribe",
-        "publish subscraibe"
+        "publish subscraibe",
+        "publit subscribe",
+        "pubg subscript",
+        "pubg subscribe",
+        "pub subscribe",
+        "publish subscript"
       ],
       "forms": [
         "publicação e assinatura"
@@ -650,7 +660,9 @@
       "canonical": "thread",
       "variants": [
         "tred",
-        "treds"
+        "treds",
+        "dreads",
+        "dread"
       ],
       "forms": [
         "threads"
@@ -828,7 +840,9 @@
     {
       "id": "rpc",
       "canonical": "RPC",
-      "variants": [],
+      "variants": [
+        "rcp"
+      ],
       "forms": [
         "chamada de procedimento remoto",
         "chamadas de procedimento remoto",
@@ -1099,6 +1113,43 @@
             "Cada proceso tiene un contador.",
             "Suma 1 en cada evento y envía el número en los mensajes.",
             "Al recibir, toma el mayor entre el tuyo y el recibido, y suma 1."
+          ]
+        }
+      },
+      "reviewed": false
+    },
+    {
+      "id": "lamport",
+      "canonical": "Lamport",
+      "variants": [
+        "laporte",
+        "lã porte",
+        "lan porte",
+        "lamporte",
+        "lam porte",
+        "lan port"
+      ],
+      "category": "conceitos",
+      "explanations": {
+        "pt": {
+          "short": "Leslie Lamport, cientista que criou o relógio lógico: um contador que ordena os eventos de um sistema distribuído sem depender da hora de cada máquina.",
+          "example": "Se a mensagem sai com o número 5, quem recebe passa o próprio contador para pelo menos 6.",
+          "steps": [
+            "Cada processo tem um contador.",
+            "Soma 1 a cada evento e envia o número nas mensagens.",
+            "Ao receber, usa o maior valor entre o seu e o recebido, e soma 1."
+          ]
+        },
+        "es": {
+          "names": [
+            "Lamport"
+          ],
+          "short": "Leslie Lamport, científico que creó el reloj lógico: un contador que ordena los eventos de un sistema distribuido sin depender de la hora de cada máquina.",
+          "example": "Si el mensaje sale con el número 5, quien lo recibe pasa su contador a 6 como mínimo.",
+          "steps": [
+            "Cada proceso tiene un contador.",
+            "Suma 1 en cada evento y envía el número en los mensajes.",
+            "Al recibir, toma el mayor entre el suyo y el recibido, y suma 1."
           ]
         }
       },
@@ -1528,7 +1579,9 @@
         "check point",
         "chequepoint",
         "cheque point",
-        "tchek point"
+        "tchek point",
+        "jackpoint",
+        "jack point"
       ],
       "forms": [
         "checkpoints",

@@ -120,7 +120,9 @@
 - **Correção pelo som**: termos estrangeiros escritos como soam, ou partidos em 2 ou 3 palavras, viram o termo ("cuber netes" → Kubernetes). Em 38 mil palavras dos textos do projeto, só trocou palavras em inglês.
 - **5 hipóteses por frase** em vez de 1: vale a que tiver mais termos do dicionário; no empate, a preferida do Chrome.
 - **Modo "Reconhecimento no computador (teste)"**, desligado por padrão: o Chrome recebe o dicionário como lista de palavras prováveis. Se falhar, volta sozinho ao modo normal.
-- Não verificado: microfone real, quantas hipóteses o Chrome devolve em pt-BR e a qualidade do modo no computador.
+- **Testes com voz (02/12/2026)**, 30 frases lidas, 36 termos: termos certos 23 (site antigo), 29 (versão nova) e 28 (no computador), contando "container" e "thread" como certos; nenhuma palavra comum virou termo nas versões novas. Erro de palavras: 10,8%, 7,5% e 9,7%. Do fim da fala até o aluno (mediana): 1,11 s, 1,11 s e 0,91 s.
+- **Achado**: o filtro de palavrões rodava antes do corretor e apagava o "cu" de "cu bernet" (Kubernetes). Agora o corretor vem primeiro e o filtro mascara o resto.
+- Variações novas a partir do que o Chrome escreveu nesses testes, e termo **Lamport**. Passando o texto dos testes pelo corretor novo, os termos certos ficam entre 32 e 33 de 36, mas o número é otimista: as correções foram feitas com esses mesmos textos. Precisa de um teste novo para confirmar.
 
 ## Pendências para a equipe
 - **Aprovar o uso do Gemini gratuito** com a instituição: no plano gratuito o Google pode usar a transcrição enviada para melhorar os produtos dele (no plano pago, não).

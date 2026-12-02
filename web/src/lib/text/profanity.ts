@@ -31,6 +31,28 @@ export interface CensorResult {
   masked: number;
 }
 
+/**
+ * Masks swear words outside the dictionary terms already found. The corrector runs first, so
+ * a term the recognizer split into a "bad" word ("cu bernet" = Kubernetes) is not destroyed.
+ */
+export function censorOutside<S extends { start: number; end: number }>(
+  text: string,
+  spans: S[],
+): { text: string; terms: S[] } {
+  let out = "";
+  let cursor = 0;
+  const terms: S[] = [];
+  for (const s of spans) {
+    out += censor(text.slice(cursor, s.start)).text;
+    const start = out.length;
+    out += text.slice(s.start, s.end);
+    terms.push({ ...s, start, end: out.length });
+    cursor = s.end;
+  }
+  out += censor(text.slice(cursor)).text;
+  return { text: out, terms };
+}
+
 export function censor(text: string): CensorResult {
   let masked = 0;
   let out = text.replace(WORD_RE, (word) => {

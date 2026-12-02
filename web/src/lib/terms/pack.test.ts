@@ -138,6 +138,33 @@ describe("words written by sound", () => {
     for (const p of phrases) expect(m.match(p).text, p).toBe(p);
   });
 
+  it("fixes what Chrome really wrote in the tests of 02/12/2026", () => {
+    const real: [string, string][] = [
+      ["o n jeans faz o balanceamento de carga", "o NGINX faz o balanceamento de carga"],
+      ["o ng1 faz o balanceamento", "o NGINX faz o balanceamento"],
+      ["o n jinx faz o balanceamento", "o NGINX faz o balanceamento"],
+      ["cada nó manda um hard bit a cada dois segundos", "cada nó manda um heartbeat a cada dois segundos"],
+      ["cada nó manda um Heart Beach a cada", "cada nó manda um heartbeat a cada"],
+      ["o zucker ajuda na eleição de líder", "o ZooKeeper ajuda na eleição de líder"],
+      ["o zooker ajuda", "o ZooKeeper ajuda"],
+      ["o relógio de Lan porte ordena", "o relógio de Lamport ordena"],
+      ["o relógio de Laporte ordena", "o relógio de Lamport ordena"],
+      ["sem usar times tem", "sem usar timestamp"],
+      ["sem usar time sempre", "sem usar timestamp"],
+      ["no Pearl to Beer cada computador", "no peer-to-peer cada computador"],
+      ["no piercing Pier cada computador", "no peer-to-peer cada computador"],
+      ["o modelo pubg subscript", "o modelo publish-subscribe"],
+      ["o modelo publit subscribe", "o modelo publish-subscribe"],
+      ["o sistema salvam jackpoint", "o sistema salvam checkpoint"],
+      ["no RCP o cliente", "no RPC o cliente"],
+      ["duas dreads esperando", "duas thread esperando"],
+      ["o feio over usa a réplica", "o failover usa a réplica"],
+      ["o cu bernet reinicia", "o Kubernetes reinicia"],
+      ["o cu bernese reinicia", "o Kubernetes reinicia"],
+    ];
+    for (const [heard, fixed] of real) expect(m.match(heard).text, heard).toBe(fixed);
+  });
+
   it("takes the recognizer's guess with more dictionary terms, else its favorite", () => {
     expect(pickAlternative(m, ["o cabaré usa pode", "o kubernetes usa pods"])).toBe("o kubernetes usa pods");
     expect(pickAlternative(m, ["bom dia turma", "bom dia turba"])).toBe("bom dia turma");
