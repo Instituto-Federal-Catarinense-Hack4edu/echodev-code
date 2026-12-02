@@ -17,6 +17,7 @@ import { ApiError, apiFetch, wakeApi } from "@/lib/api/client";
 import { doc, serverTimestamp, updateDoc } from "firebase/firestore";
 import { LiveLatencyPanel } from "@/components/latency-panel";
 import { LatencyLog } from "@/lib/metrics/latency";
+import type { SttToken } from "@/lib/stt/gemini-live";
 import { FirestoreTransport, maxSeq, persistUtterance, watchDelivery } from "@/lib/realtime/firestore";
 import type { UtteranceMessage } from "@/lib/realtime/schemas";
 import { getDb } from "@/lib/firebase/client";
@@ -123,6 +124,16 @@ export function TeacherLive() {
 
   const persist = useCallback(
     (msg: UtteranceMessage) => persistUtterance(getDb(), id, msg),
+    [id],
+  );
+  // The microphone goes from this browser straight to Gemini; the API only lends a token.
+  const sttToken = useCallback(
+    (vocabulary: string[]) =>
+      apiFetch<SttToken>("/stt/token", {
+        method: "POST",
+        body: JSON.stringify({ lesson_id: id, vocabulary }),
+        timeoutMs: 15_000,
+      }),
     [id],
   );
   const currentMaxSeq = useCallback(() => maxSeq(getDb(), id), [id]);
@@ -239,6 +250,7 @@ export function TeacherLive() {
             packIds={lesson.pack_ids}
             extraVariants={corrections}
             latency={latency}
+            sttToken={sttToken}
             onFirstStart={goLive}
           />
           <TermCorrection packIds={lesson.pack_ids} onSaved={addCorrection} />

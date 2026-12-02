@@ -124,8 +124,15 @@
 - **Achado**: o filtro de palavrões rodava antes do corretor e apagava o "cu" de "cu bernet" (Kubernetes). Agora o corretor vem primeiro e o filtro mascara o resto.
 - Variações novas a partir do que o Chrome escreveu nesses testes, e termo **Lamport**. Passando o texto dos testes pelo corretor novo, os termos certos ficam entre 32 e 33 de 36, mas o número é otimista: as correções foram feitas com esses mesmos textos. Precisa de um teste novo para confirmar.
 
+## Fase 19: transcrição pelo Gemini (02/12/2026)
+- **Reconhecimento de fala pelo Gemini Live** (`gemini-3.5-transcribe-live`), com a lista de termos do dicionário (até 1.000; usamos os ~125). O navegador do professor manda o microfone direto ao Google com um **token temporário** da API (`POST /stt/token`: só o professor da aula, aula não encerrada, token de 1 uso preso ao modelo e aos termos). O áudio não passa pela nossa API e não é gravado.
+- **Escolha na tela da aula ao vivo**: Gemini (padrão), Chrome, ou Chrome neste computador. Se o Gemini falhar 3 vezes seguidas (ou a API não der token), a aula segue com o Chrome sozinha. As sessões duram até 10 minutos: uma conexão nova assume entre duas frases antes disso.
+- **Teste automático, sem falar**: as 30 frases do roteiro em voz sintética (voz pt-BR do Windows) passadas pelo Gemini em tempo real. Com a lista de termos: **36/36 termos certos, 0,7% de erro de palavras**, frase pronta ~0,56 s depois do fim do áudio (duas rodadas iguais). Sem a lista: 32/36 e 4,1%. Com voz humana, o Chrome deu 23 a 29 de 36 e 7,5% a 10,8%.
+- Verificado no navegador (emuladores + Gemini real, áudio gerado no lugar do microfone): 5 de 5 frases certas, com termos destacados e tempos.
+- Não verificado: voz humana e microfone real com o Gemini, a troca de sessão aos 9 minutos com o Gemini real (só em teste automatizado) e o site publicado.
+
 ## Pendências para a equipe
-- **Aprovar o uso do Gemini gratuito** com a instituição: no plano gratuito o Google pode usar a transcrição enviada para melhorar os produtos dele (no plano pago, não).
+- **Aprovar o uso do Gemini gratuito** com a instituição: no plano gratuito o Google pode usar o que recebe para melhorar os produtos dele (no plano pago, não). Desde a fase 19 isso inclui o **áudio da aula**. Recomendado: chave paga (transcrição ao vivo ~US$ 0,009/min, cerca de US$ 0,45 por aula de 50 min) e textos de consentimento atualizados.
 - **Revisão humana do conteúdo** dos 40 termos de programação e dos 46 de sistemas distribuídos (explicações e traduções) antes da demo. Nada na interface diz "verificado".
 - Variações fonéticas são hipóteses: validar no Teste A (`docs/TESTE_MANUAL.md`).
 - **Textos de consentimento** são marcadores ("texto a ser aprovado pela instituição"). O piloto considera só alunos maiores de idade.

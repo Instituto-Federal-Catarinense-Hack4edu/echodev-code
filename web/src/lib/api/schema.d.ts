@@ -173,6 +173,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/stt/token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stt Token
+         * @description Only the lesson's teacher, and only while the lesson is not over.
+         */
+        post: operations["stt_token_stt_token_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -349,6 +369,26 @@ export interface components {
             topicos: string[];
             /** Termos Chave */
             termos_chave?: string[];
+        };
+        /**
+         * SttTokenRequest
+         * @description The lesson and the terms to bias recognition toward (the dictionary's canonical names).
+         */
+        SttTokenRequest: {
+            /**
+             * Lesson Id
+             * Format: uuid
+             */
+            lesson_id: string;
+            /** Vocabulary */
+            vocabulary?: string[];
+        };
+        /** SttTokenResponse */
+        SttTokenResponse: {
+            /** Token */
+            token: string;
+            /** Model */
+            model: string;
         };
         /** TermReportRow */
         TermReportRow: {
@@ -680,6 +720,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DeleteMeResponse"];
+                };
+            };
+        };
+    };
+    stt_token_stt_token_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SttTokenRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SttTokenResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

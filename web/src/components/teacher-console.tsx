@@ -5,7 +5,7 @@ import { Captions, Gauge, Languages, Mic, Pause, Play, Radio, RotateCcw, ScrollT
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CaptionText } from "@/components/caption-text";
-import { LocalRecognition } from "@/components/local-recognition";
+import { RecognizerChoice, savedRecognizer, type Recognizer } from "@/components/recognizer-choice";
 import { MicTest } from "@/components/mic-test";
 import { SectionTitle } from "@/components/page-header";
 import { Notice, Spinner } from "@/components/states";
@@ -15,6 +15,7 @@ import type { Depth, Lang } from "@/lib/terms/schemas";
 import { controlPhase, type Source } from "@/lib/stt/control-phase";
 import { FakeSttProvider } from "@/lib/stt/fake";
 import { biasPhrases } from "@/lib/stt/local";
+import { GeminiLiveProvider, vocabularyFor, type SttToken } from "@/lib/stt/gemini-live";
 import { termsFor } from "@/lib/terms/pack";
 import { WebSpeechProvider } from "@/lib/stt/webspeech";
 import type { SttProvider } from "@/lib/stt/types";
@@ -38,6 +39,8 @@ interface Props {
   currentMaxSeq?: () => Promise<number>;
   initialSeq?: number;
   packIds?: string[];
+  /** Short-lived Gemini transcription token for this lesson; without it, only Chrome. */
+  sttToken?: (vocabulary: string[]) => Promise<SttToken>;
   extraVariants?: Record<string, string[]>;
   latency?: LatencyLog | null;
   /** Called once the stream helpers exist (local history server, stop before ending). */
@@ -73,9 +76,14 @@ export function TeacherConsole(props: Props) {
   const [starting, setStarting] = useState(false);
   const [pausedByUser, setPausedByUser] = useState(false);
   const [slowRestart, setSlowRestart] = useState(false);
-  const speech = useRef<{ provider: WebSpeechProvider; local: boolean } | null>(null);
-  const [local, setLocal] = useState(false);
-  const [fellBack, setFellBack] = useState(false);
+  const geminiAvailable = !!props.sttToken;
+  const speech = useRef<{ provider: SttProvider; engine: Recognizer } | null>(null);
+  const [engine, setEngine] = useState<Recognizer>("chrome");
+  const [fellBack, setFellBack] = useState<Recognizer | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- saved choice lives in the browser
+    setEngine(savedRecognizer(geminiAvailable));
+  }, [geminiAvailable]);
   const demo = useRef<FakeSttProvider | null>(null);
   const list = useRef<HTMLDivElement>(null);
   const [openTerm, setOpenTerm] = useState<string | null>(null);
@@ -86,8 +94,8 @@ export function TeacherConsole(props: Props) {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser capability check after mount
-    setSupported(new WebSpeechProvider().isSupported());
-  }, []);
+    setSupported(new WebSpeechProvider().isSupported() || geminiAvailable);
+  }, [geminiAvailable]);
 
   useEffect(() => {
     const tr = props.transport;
@@ -137,17 +145,25 @@ export function TeacherConsole(props: Props) {
   function begin(kind: Source, opts: { restartDemo?: boolean } = {}) {
     let provider: SttProvider;
     if (kind === "mic") {
-      if (speech.current?.local !== local) {
-        const options = local
-          ? {
-              phrases: biasPhrases(termsFor(props.packIds)),
-              onFallback: () => {
-                setFellBack(true);
-                setLocal(false);
-              },
-            }
-          : null;
-        speech.current = { provider: new WebSpeechProvider("pt-BR", options), local };
+      if (speech.current?.engine !== engine) {
+        const terms = termsFor(props.packIds);
+        const toChrome = () => {
+          setFellBack(engine);
+          setEngine("chrome");
+        };
+        const created =
+          engine === "gemini" && props.sttToken
+            ? new GeminiLiveProvider({
+                getToken: () => props.sttToken!(vocabularyFor(terms)),
+                vocabulary: vocabularyFor(terms),
+                fallback: () => new WebSpeechProvider(),
+                onFallback: toChrome,
+              })
+            : new WebSpeechProvider(
+                "pt-BR",
+                engine === "chrome-local" ? { phrases: biasPhrases(terms), onFallback: toChrome } : null,
+              );
+        speech.current = { provider: created, engine };
       }
       provider = speech.current.provider;
     } else {
@@ -348,12 +364,13 @@ export function TeacherConsole(props: Props) {
           {persistError && <Notice tone="error">{t.teacher.persistError(persistError)}</Notice>}
         </section>
 
-        <LocalRecognition
-          enabled={local}
-          onChange={(on) => {
-            setFellBack(false);
-            setLocal(on);
+        <RecognizerChoice
+          value={engine}
+          onChange={(r) => {
+            setFellBack(null);
+            setEngine(r);
           }}
+          geminiAvailable={geminiAvailable}
           disabled={phase === "live" || phase === "starting"}
           fellBack={fellBack}
         />

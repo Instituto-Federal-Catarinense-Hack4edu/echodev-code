@@ -225,3 +225,11 @@ Riscos conhecidos que ficaram (sem mudança no banco, para não exigir SQL novo)
 - **Transcrição da aula de 30/11 não foi lida** para achar erros: depende de autorização da equipe.
 - **Filtro de palavrões depois do corretor** (02/12/2026): o corretor recebe a frase original e o filtro mascara só o que ficou fora dos termos. O palavrão continua sem sair do navegador do professor.
 - **Leitura das aulas de teste no banco** (02/12/2026, autorizada pela usuária): só frases lidas por ela, sem alunos; usadas para contar acertos e achar variações.
+
+## Fase 19 (02/12/2026)
+- **Gemini Live para transcrever, com o Chrome de reserva** (pedido do usuário: "qualquer coisa que melhore", inclusive APIs externas). Comparados: Gemini 3.5 Transcribe Live (lista de até 1.000 termos, pt-BR, camada gratuita, chave que o projeto já tem), Deepgram Nova-3 (lista de até 100 termos, pt-BR, pago por minuto, exigiria conta nova) e o modo local do Chrome (lista de termos, qualidade incerta). Escolhido o Gemini: maior lista, sem conta nova e com resultado medido de 36/36.
+- **Muda a regra "ao vivo não passa por IA"**: o reconhecimento passa a ser um modelo de IA do Google (o do Chrome também era um serviço do Google). Continua sem passar por Python: a API só cria o token. A correção, a tradução e a entrega seguem iguais.
+- **Token temporário** (`auth_tokens`, 1 uso, 15 min, conexão em até 1 min) preso a `gemini-3.5-transcribe-live`, `pt-BR` e aos termos enviados. A chave real fica só na API.
+- **Áudio no plano gratuito**: o Google pode usar para melhorar produtos. Pendência para a equipe (chave paga e consentimento), registrada no PROGRESS.
+- **Teste automático com voz sintética** em vez de leituras manuais repetidas: compara versões sem depender de quem lê. É mais limpo que uma sala de aula, então serve para comparar, não para prometer o número exato com voz real.
+- **"Fechar a frase"** no lugar de "Chrome fechar a frase" na faixa de tempos, porque agora há dois reconhecedores. Com o Gemini, o fim da fala estimado pelo último texto parcial tende a ficar maior que o real (o parcial chega em saltos).

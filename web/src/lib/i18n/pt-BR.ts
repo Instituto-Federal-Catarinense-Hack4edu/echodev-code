@@ -171,13 +171,20 @@ export const t = {
     transcription: "Transcrição",
     listening: "Ouvindo",
     tapTermHint: "Clique em um termo destacado para ver a explicação que o estudante recebe.",
-    local: {
-      title: "Reconhecimento no computador (teste)",
-      hint: "O Chrome reconhece a fala neste computador e recebe a lista de termos do dicionário, para acertar mais palavras técnicas. Compare com o modo normal antes de usar numa aula.",
-      use: "Usar neste computador",
+    recognizer: {
+      title: "Reconhecimento de fala",
+      gemini: {
+        label: "Gemini (recomendado)",
+        hint: "Acerta mais os termos técnicos, porque recebe a lista do dicionário. A voz vai deste navegador direto para o Google; o EchoDev não grava.",
+      },
+      chrome: { label: "Chrome", hint: "O reconhecimento do próprio navegador." },
+      local: {
+        label: "Chrome neste computador (teste)",
+        hint: "O Chrome reconhece aqui mesmo, com a lista do dicionário. Na primeira vez, baixa o pacote de português.",
+      },
       installing: "Baixando o pacote de português do Chrome…",
-      failed: "Não foi possível baixar o pacote. A transcrição continua no modo normal.",
-      fellBack: "Este computador não conseguiu usar esse modo; a transcrição voltou para o modo normal.",
+      installFailed: "Não foi possível baixar o pacote. Escolha outra opção.",
+      fellBack: "A opção escolhida não funcionou neste computador; a transcrição seguiu com o Chrome.",
     },
     translation: {
       title: "Tradução para espanhol",
@@ -575,7 +582,7 @@ export const t = {
     },
     what: {
       speaking: "da primeira palavra reconhecida até a frase pronta (inclui o tempo falando)",
-      recognizer: "da última palavra reconhecida até o Chrome fechar a frase",
+      recognizer: "da última palavra reconhecida até o reconhecimento fechar a frase",
       queue: "espera pela frase anterior",
       corrector: "achar e corrigir os termos",
       translation: "feita no Chrome do professor",
@@ -588,7 +595,7 @@ export const t = {
     strip: {
       last: "Última: da fala ao aluno",
       sentence: "Da fala ao aluno",
-      recognizer: "Chrome fechar a frase",
+      recognizer: "Fechar a frase",
       network: "Frase pronta até o aluno",
       median: "Mediana: da fala ao aluno",
     },
@@ -606,7 +613,7 @@ export const t = {
       source: "Origem",
       words: "Palavras",
       terms: "Termos",
-      sourceName: (s: string) => (s === "fake" ? "demonstração" : s === "webspeech" ? "microfone" : s === "webspeech-local" ? "microfone (no computador)" : s),
+      sourceName: (s: string) => (s === "fake" ? "demonstração" : s === "webspeech" ? "microfone" : s === "webspeech-local" ? "microfone (no computador)" : s === "gemini" ? "microfone (Gemini)" : s),
       stats: { n: "Frases", median: "Mediana", mean: "Média", p95: "Percentil 95", min: "Mínimo", max: "Máximo" },
       metrics: {
         speaking: "Frase inteira (inclui a fala)",

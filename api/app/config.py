@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     # when LLM_MODEL runs out (HTTP 429) or is overloaded, the call moves to this model.
     gemini_api_key: str = ""
     gemini_fallback_model: str = ""
+    # Live transcription (the teacher's browser connects to it with a short-lived token).
+    # Empty: no Gemini transcription, the browser uses Chrome's recognizer.
+    stt_model: str = "gemini-3.5-transcribe-live"
     environment: Literal["development", "production", "test"] = "development"
 
     @property
