@@ -130,6 +130,7 @@
 - **Teste automático, sem falar**: as 30 frases do roteiro em voz sintética (voz pt-BR do Windows) passadas pelo Gemini em tempo real. Com a lista de termos: **36/36 termos certos, 0,7% de erro de palavras**, frase pronta ~0,56 s depois do fim do áudio (duas rodadas iguais). Sem a lista: 32/36 e 4,1%. Com voz humana, o Chrome deu 23 a 29 de 36 e 7,5% a 10,8%.
 - Verificado no navegador (emuladores + Gemini real, áudio gerado no lugar do microfone): 5 de 5 frases certas, com termos destacados e tempos.
 - **Teste com voz humana (02/12/2026, aula "Teste 5 - Gemini")**: mesmas 30 frases, mesmo microfone: **36/36 termos certos, 1,1% de erro de palavras**, nenhuma palavra comum virou termo (Chrome nos testes 1 a 4: 23 a 29 de 36, 7,5% a 10,8%). Erros restantes: "usa réplica" (sem o "a"), "No hipervisor ... criei" e uma frase partida em duas.
+- Tempos desse teste (mediana / 95%): do fim da fala até o aluno **0,83 s / 1,31 s** (Chrome: 1,11 s / 1,30 a 1,37 s); fechar a frase 0,73 s (Chrome ~1,0 s); frase pronta até o aluno 0,12 s, igual. O fim da fala é estimado pelo último texto parcial.
 - Não verificado: a troca de sessão aos 9 minutos com o Gemini real (só em teste automatizado) e o site publicado.
 
 ## Pendências para a equipe
