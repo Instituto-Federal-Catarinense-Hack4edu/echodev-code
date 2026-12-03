@@ -13,6 +13,8 @@ import { TermSheet } from "@/components/term-sheet";
 import type { Depth, Lang } from "@/lib/terms/schemas";
 import { controlPhase, type Source } from "@/lib/stt/control-phase";
 import { FakeSttProvider } from "@/lib/stt/fake";
+import { GeminiLiveProvider, vocabularyFor, type SttToken } from "@/lib/stt/gemini-live";
+import { termsFor } from "@/lib/terms/pack";
 import { WebSpeechProvider } from "@/lib/stt/webspeech";
 import type { SttProvider } from "@/lib/stt/types";
 import type { UtteranceMessage } from "@/lib/realtime/schemas";
@@ -35,6 +37,8 @@ interface Props {
   currentMaxSeq?: () => Promise<number>;
   initialSeq?: number;
   packIds?: string[];
+  /** Short-lived Gemini transcription token for this lesson; without it, only Chrome. */
+  sttToken?: (vocabulary: string[]) => Promise<SttToken>;
   extraVariants?: Record<string, string[]>;
   latency?: LatencyLog | null;
   /** Called once the stream helpers exist (local history server, stop before ending). */
@@ -70,7 +74,10 @@ export function TeacherConsole(props: Props) {
   const [starting, setStarting] = useState(false);
   const [pausedByUser, setPausedByUser] = useState(false);
   const [slowRestart, setSlowRestart] = useState(false);
-  const speech = useRef<WebSpeechProvider | null>(null);
+  const geminiAvailable = !!props.sttToken;
+  // Gemini is the only recognizer offered; Chrome takes over by itself only if Gemini fails.
+  const speech = useRef<SttProvider | null>(null);
+  const [fellBack, setFellBack] = useState(false);
   const demo = useRef<FakeSttProvider | null>(null);
   const list = useRef<HTMLDivElement>(null);
   const [openTerm, setOpenTerm] = useState<string | null>(null);
@@ -81,8 +88,8 @@ export function TeacherConsole(props: Props) {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser capability check after mount
-    setSupported(new WebSpeechProvider().isSupported());
-  }, []);
+    setSupported(new WebSpeechProvider().isSupported() || geminiAvailable);
+  }, [geminiAvailable]);
 
   useEffect(() => {
     const tr = props.transport;
@@ -132,7 +139,19 @@ export function TeacherConsole(props: Props) {
   function begin(kind: Source, opts: { restartDemo?: boolean } = {}) {
     let provider: SttProvider;
     if (kind === "mic") {
-      speech.current ??= new WebSpeechProvider();
+      if (!speech.current) {
+        const sttToken = props.sttToken;
+        const vocabulary = vocabularyFor(termsFor(props.packIds));
+        // Without a lesson (demo page) there is no token: Chrome is the only way there.
+        speech.current = sttToken
+          ? new GeminiLiveProvider({
+              getToken: () => sttToken(vocabulary),
+              vocabulary,
+              fallback: () => new WebSpeechProvider(),
+              onFallback: () => setFellBack(true),
+            })
+          : new WebSpeechProvider();
+      }
       provider = speech.current;
     } else {
       demo.current ??= new FakeSttProvider();
@@ -330,6 +349,7 @@ export function TeacherConsole(props: Props) {
             </p>
           )}
           {persistError && <Notice tone="error">{t.teacher.persistError(persistError)}</Notice>}
+          {fellBack && <Notice tone="warning">{t.teacher.recognizer.fellBack}</Notice>}
         </section>
 
         <TranslationPanel translation={translation} />

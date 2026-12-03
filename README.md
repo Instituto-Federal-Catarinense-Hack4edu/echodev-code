@@ -164,7 +164,7 @@ web/        Next.js 16 (App Router, TypeScript, Tailwind, shadcn/ui)
   src/lib/stt       SttProvider, Web Speech, aula falsa
   src/lib/realtime  RealtimeTransport (local e Firestore), recuperação por seq
   src/lib/firebase  cliente do Firebase, perfil do usuário
-  src/content       dicionários (programação, 40 termos; sistemas distribuídos, 46) e roteiro da aula de demonstração
+  src/content       dicionários (programação, 40 termos; sistemas distribuídos, 46; nuvem e infraestrutura, 37) e roteiro da aula de demonstração
 api/        FastAPI (Python): encerrar aula, resumo/quiz por IA, limpeza, exclusão de conta
 firestore.rules, firestore.indexes.json, firebase.json   regras, índices e emuladores
 scripts/    seed, teacher:add, load_test, emuladores (dev_emulators.mjs)

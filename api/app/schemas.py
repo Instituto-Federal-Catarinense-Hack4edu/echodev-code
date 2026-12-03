@@ -1,6 +1,7 @@
 """Pydantic models shared by the API and the generated TypeScript types (gen:api-types)."""
 
 from typing import Annotated, Any, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
 
@@ -118,6 +119,20 @@ class MaterialOut(BaseModel):
     kind: MaterialKind
     status: MaterialStatus
     content: Resumo | list[QuizItem] | Glossario
+
+
+class SttTokenRequest(BaseModel):
+    """The lesson and the terms to bias recognition toward (the dictionary's canonical names)."""
+
+    lesson_id: UUID
+    vocabulary: list[Annotated[str, Field(max_length=80)]] = Field(
+        default_factory=list, max_length=1000
+    )
+
+
+class SttTokenResponse(BaseModel):
+    token: str
+    model: str
 
 
 class GenerateRequest(BaseModel):

@@ -5,29 +5,29 @@ import { aiTermId, toTerm } from "./ai-terms";
 import { dictionaryVersion, getTerm, knownTermNames, matcherFor, registerTerms, termsFor } from "./pack";
 
 const entry = (over: Partial<TermoGlossario> = {}): TermoGlossario => ({
-  termo: "Docker",
-  nome_es: "Docker",
+  termo: "Ansible",
+  nome_es: "Ansible",
   categoria: "ferramentas",
-  pt: { curta: "Roda programas em contêineres.", exemplo: "docker run app", passos: ["Instale.", "Rode."] },
-  es: { curta: "Ejecuta programas en contenedores.", exemplo: "docker run app", passos: ["Instala.", "Ejecuta."] },
+  pt: { curta: "Roda programas em contêineres.", exemplo: "ansible run app", passos: ["Instale.", "Rode."] },
+  es: { curta: "Ejecuta programas en contenedores.", exemplo: "ansible run app", passos: ["Instala.", "Ejecuta."] },
   en_curta: "Runs programs in containers.",
-  variacoes: ["dóquer", "aula", "ok", "docker"],
+  variacoes: ["ansíbol", "aula", "ok", "ansible"],
   ...over,
 });
 
 describe("toTerm", () => {
   it("turns an approved glossary entry into a dictionary term", () => {
     const term = toTerm(entry())!;
-    expect(term.id).toBe("ia-docker");
-    expect(term.canonical).toBe("Docker");
+    expect(term.id).toBe("ia-ansible");
+    expect(term.canonical).toBe("Ansible");
     expect(term.fuzzy).toBe(false);
     expect(term.reviewed).toBe(true);
-    expect(term.explanations.es?.names).toEqual(["Docker"]);
+    expect(term.explanations.es?.names).toEqual(["Ansible"]);
     expect(term.explanations.en?.short).toMatch(/containers/);
   });
 
   it("drops misspellings that are common words, too short or the term itself", () => {
-    expect(toTerm(entry())!.variants).toEqual(["dóquer"]);
+    expect(toTerm(entry())!.variants).toEqual(["ansíbol"]);
   });
 
   it("refuses names that are ordinary Portuguese words or another term", () => {
@@ -52,12 +52,12 @@ describe("registered AI terms", () => {
     const before = dictionaryVersion();
     registerTerms([toTerm(entry())!]);
     expect(dictionaryVersion()).toBe(before + 1);
-    expect(getTerm("ia-docker")?.canonical).toBe("Docker");
-    expect(termsFor().some((t) => t.id === "ia-docker")).toBe(true);
-    expect(knownTermNames()).toContain("Docker");
-    const m = matcherFor().match("vamos usar o dóquer hoje");
-    expect(m.text).toBe("vamos usar o Docker hoje");
-    expect(m.terms).toEqual([{ termId: "ia-docker", start: 13, end: 19 }]);
+    expect(getTerm("ia-ansible")?.canonical).toBe("Ansible");
+    expect(termsFor().some((t) => t.id === "ia-ansible")).toBe(true);
+    expect(knownTermNames()).toContain("Ansible");
+    const m = matcherFor().match("vamos usar o ansíbol hoje");
+    expect(m.text).toBe("vamos usar o Ansible hoje");
+    expect(m.terms).toEqual([{ termId: "ia-ansible", start: 13, end: 20 }]);
   });
 
   it("never replace a pack term with the same id", () => {
@@ -67,14 +67,14 @@ describe("registered AI terms", () => {
   });
 
   it("keep jargon in the Spanish caption and translate words that have a Spanish name", async () => {
-    const docker = toTerm(entry())!;
+    const ansible = toTerm(entry())!;
     const laco = toTerm(entry({ termo: "laço de repetição", nome_es: "bucle", variacoes: [] }))!;
-    registerTerms([docker, laco]);
-    expect(keepsInSpanish(docker)).toBe(true);
+    registerTerms([ansible, laco]);
+    expect(keepsInSpanish(ansible)).toBe(true);
     expect(keepsInSpanish(laco)).toBe(false);
-    const translate = async (s: string) => s.replace("rode o", "ejecuta el").replace("Docker", "estibador");
-    const text = "rode o Docker";
+    const translate = async (s: string) => s.replace("rode o", "ejecuta el").replace("Ansible", "estibador");
+    const text = "rode o Ansible";
     const out = await translateKeepingTerms(translate, text, matcherFor().match(text).terms);
-    expect(out).toBe("ejecuta el Docker");
+    expect(out).toBe("ejecuta el Ansible");
   });
 });

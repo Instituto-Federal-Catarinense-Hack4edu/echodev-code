@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { biasPhrases } from "./local";
 import type { SttErrorKind } from "./types";
 import { START_TIMEOUT_MS, WebSpeechProvider } from "./webspeech";
 
@@ -10,6 +11,8 @@ class FakeRecognition {
   continuous = false;
   interimResults = false;
   maxAlternatives = 1;
+  processLocally = false;
+  phrases: unknown[] = [];
   starts = 0;
   aborted = false;
   onstart: (() => void) | null = null;
@@ -25,6 +28,10 @@ class FakeRecognition {
   }
   abort() {
     this.aborted = true;
+  }
+  guesses(...texts: string[]) {
+    const result = Object.assign(texts.map((transcript) => ({ transcript })), { isFinal: true });
+    this.onresult?.({ resultIndex: 0, results: [result] });
   }
   final(text: string) {
     this.onresult?.({ resultIndex: 0, results: [Object.assign([{ transcript: text }], { isFinal: true })] });
@@ -62,6 +69,82 @@ describe("WebSpeechProvider", () => {
     const statuses: string[] = [];
     await startAndFlush(new WebSpeechProvider(), { onFinal: () => {}, onStatus: (s) => statuses.push(s) });
     expect(statuses).toContain("listening");
+  });
+
+  describe("on-device mode", () => {
+    class FakePhrase {
+      constructor(
+        readonly phrase: string,
+        readonly boost: number,
+      ) {}
+    }
+    const phrases = biasPhrases([{ canonical: "Kubernetes" }, { canonical: "processo", fuzzy: false }]);
+
+    it("passes the dictionary as likely words, jargon with more weight", async () => {
+      vi.stubGlobal("SpeechRecognitionPhrase", FakePhrase);
+      const p = new WebSpeechProvider("pt-BR", { phrases });
+      await startAndFlush(p, { onFinal: () => {} });
+      const rec = FakeRecognition.instances[0];
+      expect(rec.processLocally).toBe(true);
+      expect(rec.phrases).toEqual([
+        { phrase: "Kubernetes", boost: 4 },
+        { phrase: "processo", boost: 1 },
+      ]);
+      expect(p.name).toBe("webspeech-local");
+    });
+
+    it("goes on online when the computer cannot do it, without stopping the class", async () => {
+      vi.stubGlobal("SpeechRecognitionPhrase", FakePhrase);
+      const onFallback = vi.fn();
+      const errors: string[] = [];
+      const finals: string[] = [];
+      const p = new WebSpeechProvider("pt-BR", { phrases, onFallback });
+      await startAndFlush(p, { onFinal: (t) => finals.push(t), onError: (e) => errors.push(e.code) });
+      FakeRecognition.instances[0].onerror?.({ error: "language-not-supported" });
+      const online = FakeRecognition.instances[1];
+      expect(online.processLocally).toBe(false);
+      online.final("continua");
+      expect(finals).toEqual(["continua"]);
+      expect(onFallback).toHaveBeenCalledOnce();
+      expect(errors).toEqual([]);
+      expect(p.name).toBe("webspeech");
+    });
+
+    it("also falls back when it never starts listening", async () => {
+      vi.stubGlobal("SpeechRecognitionPhrase", FakePhrase);
+      FakeRecognition.silent = true;
+      const p = new WebSpeechProvider("pt-BR", { phrases });
+      await startAndFlush(p, { onFinal: () => {} });
+      FakeRecognition.silent = false;
+      await vi.advanceTimersByTimeAsync(START_TIMEOUT_MS + 1);
+      expect(FakeRecognition.instances[1].starts).toBe(1);
+      expect(p.name).toBe("webspeech");
+    });
+
+    it("is off in browsers without likely words", async () => {
+      const p = new WebSpeechProvider("pt-BR", { phrases });
+      await startAndFlush(p, { onFinal: () => {} });
+      expect(FakeRecognition.instances[0].processLocally).toBe(false);
+      expect(p.name).toBe("webspeech");
+    });
+  });
+
+  it("asks for several guesses and lets the dictionary choose", async () => {
+    const finals: string[] = [];
+    const seen: string[][] = [];
+    await startAndFlush(new WebSpeechProvider(), {
+      onFinal: (t) => finals.push(t),
+      chooseFinal: (a) => {
+        seen.push(a);
+        return a[1];
+      },
+    });
+    const rec = FakeRecognition.instances[0];
+    expect(rec.maxAlternatives).toBeGreaterThan(1);
+    rec.guesses("o cabaret roda", "o kubernetes roda");
+    rec.final("só uma hipótese");
+    expect(finals).toEqual(["o kubernetes roda", "só uma hipótese"]);
+    expect(seen).toEqual([["o cabaret roda", "o kubernetes roda"]]);
   });
 
   it("restarts after silence with backoff", async () => {

@@ -215,3 +215,22 @@ Riscos conhecidos que ficaram (sem mudança no banco, para não exigir SQL novo)
 ## Fase 17 (29/11/2026)
 - **Aprovar tudo não inclui o glossário nem o espanhol**: o glossário aprovado muda o dicionário de todas as aulas, e o espanhol vem de tradução automática; os dois pedem revisão própria. Material descartado não volta por esse botão, e com algo inválido nada é aprovado (gravação única).
 - **`docs/palavras-chave.txt` é uma fotografia** de 29/11/2026; os termos aprendidos nas aulas mudam com o uso.
+
+## Fase 18 (30/11/2026)
+- **Lista de palavras prováveis só no modo no computador**: o Chrome só aceita `SpeechRecognition.phrases` com `processLocally` (código do Chromium e explainer da especificação); no modo normal dá `phrases-not-supported`. Existe pacote pt-BR. Fica desligado até a equipe comparar a qualidade. Nesse modo a fala não vai para o servidor de reconhecimento.
+- **Planilha separa os modos** ("microfone" e "microfone (no computador)"), para não misturar medições no artigo.
+- **Correção pelo som só para termos estrangeiros** (`fuzzy` diferente de false): chave sonora igual a partir de 5 letras, 1 letra de diferença a partir de 7.
+- **Palavras partidas não se juntam por cima de palavras de ligação**: "só que te" virava "soquete". "comete" e "cometi" não viram mais commit.
+- **Serviço de transcrição pago (ex.: Deepgram) não adotado**: aceita lista de termos em pt-BR, mas cobra por minuto, manda o áudio a mais um fornecedor e exige rever o consentimento.
+- **Transcrição da aula de 30/11 não foi lida** para achar erros: depende de autorização da equipe.
+- **Filtro de palavrões depois do corretor** (02/12/2026): o corretor recebe a frase original e o filtro mascara só o que ficou fora dos termos. O palavrão continua sem sair do navegador do professor.
+- **Leitura das aulas de teste no banco** (02/12/2026, autorizada pela usuária): só frases lidas por ela, sem alunos; usadas para contar acertos e achar variações.
+
+## Fase 19 (02/12/2026)
+- **Gemini Live para transcrever, com o Chrome de reserva** (pedido do usuário: "qualquer coisa que melhore", inclusive APIs externas). Comparados: Gemini 3.5 Transcribe Live (lista de até 1.000 termos, pt-BR, camada gratuita, chave que o projeto já tem), Deepgram Nova-3 (lista de até 100 termos, pt-BR, pago por minuto, exigiria conta nova) e o modo local do Chrome (lista de termos, qualidade incerta). Escolhido o Gemini: maior lista, sem conta nova e com resultado medido de 36/36.
+- **Muda a regra "ao vivo não passa por IA"**: o reconhecimento passa a ser um modelo de IA do Google (o do Chrome também era um serviço do Google). Continua sem passar por Python: a API só cria o token. A correção, a tradução e a entrega seguem iguais.
+- **Token temporário** (`auth_tokens`, 1 uso, 15 min, conexão em até 1 min) preso a `gemini-3.5-transcribe-live`, `pt-BR` e aos termos enviados. A chave real fica só na API.
+- **Áudio no plano gratuito**: o Google pode usar para melhorar produtos. Pendência para a equipe (chave paga e consentimento), registrada no PROGRESS.
+- **Teste automático com voz sintética** em vez de leituras manuais repetidas: compara versões sem depender de quem lê. É mais limpo que uma sala de aula, então serve para comparar, não para prometer o número exato com voz real.
+- **"Fechar a frase"** no lugar de "Chrome fechar a frase" na faixa de tempos, porque agora há dois reconhecedores. Com o Gemini, o fim da fala estimado pelo último texto parcial tende a ficar maior que o real (o parcial chega em saltos).
+- **Só o Gemini como opção** (02/12/2026, pedido do usuário depois do teste com voz humana): saiu o quadro "Reconhecimento de fala" com Chrome e Chrome no computador. O Chrome continua só como reserva automática, para a aula não parar se o Gemini cair. O código do modo local do Chrome (`lib/stt/local.ts`) fica, sem uso na tela.

@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createMatcher, type MatchableTerm } from "@/lib/terms/matcher";
+import { createMatcher, pickAlternative, type MatchableTerm } from "@/lib/terms/matcher";
 import { termsFor } from "@/lib/terms/pack";
 import { createSpeechClock, type LatencyLog } from "@/lib/metrics/latency";
 import type { SttError, SttProvider, SttStatus } from "@/lib/stt/types";
 import { createWpmMeter } from "@/lib/stt/wpm";
-import { censor } from "@/lib/text/profanity";
+import { censor, censorOutside } from "@/lib/text/profanity";
 import { translateKeepingTerms } from "@/lib/translate/keep-terms";
 import { persistWithRenumber, type PersistFn } from "./persist";
 import type { TermSpan, UtteranceMessage } from "./schemas";
@@ -104,8 +104,9 @@ export function useTeacherStream(opts: TeacherStreamOptions) {
 
   const processFinal = useCallback(async (raw: string, heard: Heard) => {
     const startedAt = performance.now();
-    // Swear words are masked before anything else, so they never leave this browser.
-    const { text, terms } = matcherRef.current.match(censor(raw).text);
+    // Terms first, then swear words are masked everywhere else: they never leave this browser.
+    const found = matcherRef.current.match(raw);
+    const { text, terms } = censorOutside(found.text, found.terms);
     const matchedAt = performance.now();
     const now = Date.now();
     const es = await translateText(translateRef.current, text, terms);
@@ -180,6 +181,7 @@ export function useTeacherStream(opts: TeacherStreamOptions) {
       speechRef.current.reset();
       provider.start({
         onFinal: handleFinal,
+        chooseFinal: (alternatives) => pickAlternative(matcherRef.current, alternatives),
         onPartial: (p) => {
           speechRef.current.partial(p, performance.now());
           setPartial(censor(p).text);

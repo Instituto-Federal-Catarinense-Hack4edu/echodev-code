@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MASK, censor } from "./profanity";
+import { MASK, censor, censorOutside } from "./profanity";
 
 describe("censor", () => {
   it("masks swear words, ignoring case and accents", () => {
@@ -22,5 +22,24 @@ describe("censor", () => {
   it("leaves programming terms alone", () => {
     const text = "faça o merge e o commit, depois o push";
     expect(censor(text).text).toBe(text);
+  });
+});
+
+describe("censorOutside", () => {
+  it("keeps a term the recognizer wrote with a bad word, and masks the rest", () => {
+    const text = "o Kubernetes caiu, porra";
+    const r = censorOutside(text, [{ termId: "kubernetes", start: 2, end: 12 }]);
+    expect(r.text).toBe("o Kubernetes caiu, ***");
+    expect(r.terms).toEqual([{ termId: "kubernetes", start: 2, end: 12 }]);
+  });
+
+  it("moves the term positions when something before it is masked", () => {
+    const r = censorOutside("caralho o cluster", [{ termId: "cluster", start: 10, end: 17 }]);
+    expect(r.text).toBe("*** o cluster");
+    expect(r.text.slice(r.terms[0].start, r.terms[0].end)).toBe("cluster");
+  });
+
+  it("masks everything when no term was found", () => {
+    expect(censorOutside("vai tomar no cu", []).text).toBe("vai tomar no ***");
   });
 });

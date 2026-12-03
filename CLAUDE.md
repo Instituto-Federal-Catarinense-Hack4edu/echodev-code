@@ -12,7 +12,7 @@ MVP do Hack4Edu 2026. Legenda ao vivo de aula de programação com termos destac
 ## Stack
 - Servidor = Python (`api/`): FastAPI, Pydantic v2, pydantic-settings, `firebase-admin` (valida o **ID token do usuário** e acessa o Firestore pela camada `app/store.py`), SDKs `google-genai` (Gemini, plano gratuito) e `anthropic` + provedor `mock`. Provedor em `LLM_PROVIDER`, modelo em `LLM_MODEL`.
 - Navegador = TypeScript (`web/`): Next.js App Router, Tailwind, shadcn/ui, Firebase JS SDK (Auth + Firestore, sem Analytics), Zod, Vitest. Web Speech API atrás de `SttProvider`. Corretor de termos roda no navegador do professor (nunca no servidor).
-- Ao vivo não passa por Python nem IA: professor grava `lessons/{id}/utterances` → estudantes recebem por listener do Firestore (`FirestoreTransport`).
+- Ao vivo não passa por Python: o microfone vai do navegador do professor direto para o reconhecimento (Gemini Live `gemini-3.5-transcribe-live`, com token temporário criado pela API em `POST /stt/token`, ou o do Chrome, que é a reserva); professor grava `lessons/{id}/utterances` → estudantes recebem por listener do Firestore (`FirestoreTransport`). A chave do Gemini nunca vai para o navegador.
 - Banco, regras e índices: `firestore.rules`, `firestore.indexes.json`, `firebase.json` (emuladores). Teste local com `npm run dev:emulators`.
 - PWA só com manifest e ícones (sem service worker).
 - Ambiente Windows: venv em `api/.venv/Scripts/python.exe`; use `node scripts/py.mjs` (acha o Python nos dois sistemas).

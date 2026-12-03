@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from google.api_core.exceptions import GoogleAPIError
 
 from app.config import Settings, get_settings
-from app.routes import cron, lessons, me
+from app.routes import cron, lessons, me, stt
 
 log = logging.getLogger("echodev")
 
@@ -40,6 +40,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(lessons.router)
     app.include_router(cron.router)
     app.include_router(me.router)
+    app.include_router(stt.router)
     return app
 
 

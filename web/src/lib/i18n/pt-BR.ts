@@ -171,6 +171,10 @@ export const t = {
     transcription: "Transcrição",
     listening: "Ouvindo",
     tapTermHint: "Clique em um termo destacado para ver a explicação que o estudante recebe.",
+    recognizer: {
+      fellBack:
+        "Não foi possível conectar ao Gemini; a transcrição seguiu com o reconhecimento do Chrome. Para tentar o Gemini de novo, recarregue a página.",
+    },
     translation: {
       title: "Tradução para espanhol",
       hint: "Cada aluno escolhe no próprio aparelho se quer ler em português ou em espanhol. Este Chrome traduz as frases, sem mandar a fala para outro servidor.",
@@ -567,7 +571,7 @@ export const t = {
     },
     what: {
       speaking: "da primeira palavra reconhecida até a frase pronta (inclui o tempo falando)",
-      recognizer: "da última palavra reconhecida até o Chrome fechar a frase",
+      recognizer: "da última palavra reconhecida até o reconhecimento fechar a frase",
       queue: "espera pela frase anterior",
       corrector: "achar e corrigir os termos",
       translation: "feita no Chrome do professor",
@@ -580,7 +584,7 @@ export const t = {
     strip: {
       last: "Última: da fala ao aluno",
       sentence: "Da fala ao aluno",
-      recognizer: "Chrome fechar a frase",
+      recognizer: "Fechar a frase",
       network: "Frase pronta até o aluno",
       median: "Mediana: da fala ao aluno",
     },
@@ -598,7 +602,7 @@ export const t = {
       source: "Origem",
       words: "Palavras",
       terms: "Termos",
-      sourceName: (s: string) => (s === "fake" ? "demonstração" : s === "webspeech" ? "microfone" : s),
+      sourceName: (s: string) => (s === "fake" ? "demonstração" : s === "webspeech" ? "microfone" : s === "webspeech-local" ? "microfone (no computador)" : s === "gemini" ? "microfone (Gemini)" : s),
       stats: { n: "Frases", median: "Mediana", mean: "Média", p95: "Percentil 95", min: "Mínimo", max: "Máximo" },
       metrics: {
         speaking: "Frase inteira (inclui a fala)",
