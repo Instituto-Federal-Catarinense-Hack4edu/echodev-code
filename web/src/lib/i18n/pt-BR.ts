@@ -172,19 +172,8 @@ export const t = {
     listening: "Ouvindo",
     tapTermHint: "Clique em um termo destacado para ver a explicação que o estudante recebe.",
     recognizer: {
-      title: "Reconhecimento de fala",
-      gemini: {
-        label: "Gemini (recomendado)",
-        hint: "Acerta mais os termos técnicos, porque recebe a lista do dicionário. A voz vai deste navegador direto para o Google; o EchoDev não grava.",
-      },
-      chrome: { label: "Chrome", hint: "O reconhecimento do próprio navegador." },
-      local: {
-        label: "Chrome neste computador (teste)",
-        hint: "O Chrome reconhece aqui mesmo, com a lista do dicionário. Na primeira vez, baixa o pacote de português.",
-      },
-      installing: "Baixando o pacote de português do Chrome…",
-      installFailed: "Não foi possível baixar o pacote. Escolha outra opção.",
-      fellBack: "A opção escolhida não funcionou neste computador; a transcrição seguiu com o Chrome.",
+      fellBack:
+        "Não foi possível conectar ao Gemini; a transcrição seguiu com o reconhecimento do Chrome. Para tentar o Gemini de novo, recarregue a página.",
     },
     translation: {
       title: "Tradução para espanhol",

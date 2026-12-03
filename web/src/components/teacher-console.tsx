@@ -5,7 +5,6 @@ import { Captions, Gauge, Languages, Mic, Pause, Play, Radio, RotateCcw, ScrollT
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CaptionText } from "@/components/caption-text";
-import { RecognizerChoice, savedRecognizer, type Recognizer } from "@/components/recognizer-choice";
 import { MicTest } from "@/components/mic-test";
 import { SectionTitle } from "@/components/page-header";
 import { Notice, Spinner } from "@/components/states";
@@ -14,7 +13,6 @@ import { TermSheet } from "@/components/term-sheet";
 import type { Depth, Lang } from "@/lib/terms/schemas";
 import { controlPhase, type Source } from "@/lib/stt/control-phase";
 import { FakeSttProvider } from "@/lib/stt/fake";
-import { biasPhrases } from "@/lib/stt/local";
 import { GeminiLiveProvider, vocabularyFor, type SttToken } from "@/lib/stt/gemini-live";
 import { termsFor } from "@/lib/terms/pack";
 import { WebSpeechProvider } from "@/lib/stt/webspeech";
@@ -77,13 +75,9 @@ export function TeacherConsole(props: Props) {
   const [pausedByUser, setPausedByUser] = useState(false);
   const [slowRestart, setSlowRestart] = useState(false);
   const geminiAvailable = !!props.sttToken;
-  const speech = useRef<{ provider: SttProvider; engine: Recognizer } | null>(null);
-  const [engine, setEngine] = useState<Recognizer>("chrome");
-  const [fellBack, setFellBack] = useState<Recognizer | null>(null);
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- saved choice lives in the browser
-    setEngine(savedRecognizer(geminiAvailable));
-  }, [geminiAvailable]);
+  // Gemini is the only recognizer offered; Chrome takes over by itself only if Gemini fails.
+  const speech = useRef<SttProvider | null>(null);
+  const [fellBack, setFellBack] = useState(false);
   const demo = useRef<FakeSttProvider | null>(null);
   const list = useRef<HTMLDivElement>(null);
   const [openTerm, setOpenTerm] = useState<string | null>(null);
@@ -145,27 +139,20 @@ export function TeacherConsole(props: Props) {
   function begin(kind: Source, opts: { restartDemo?: boolean } = {}) {
     let provider: SttProvider;
     if (kind === "mic") {
-      if (speech.current?.engine !== engine) {
-        const terms = termsFor(props.packIds);
-        const toChrome = () => {
-          setFellBack(engine);
-          setEngine("chrome");
-        };
-        const created =
-          engine === "gemini" && props.sttToken
-            ? new GeminiLiveProvider({
-                getToken: () => props.sttToken!(vocabularyFor(terms)),
-                vocabulary: vocabularyFor(terms),
-                fallback: () => new WebSpeechProvider(),
-                onFallback: toChrome,
-              })
-            : new WebSpeechProvider(
-                "pt-BR",
-                engine === "chrome-local" ? { phrases: biasPhrases(terms), onFallback: toChrome } : null,
-              );
-        speech.current = { provider: created, engine };
+      if (!speech.current) {
+        const sttToken = props.sttToken;
+        const vocabulary = vocabularyFor(termsFor(props.packIds));
+        // Without a lesson (demo page) there is no token: Chrome is the only way there.
+        speech.current = sttToken
+          ? new GeminiLiveProvider({
+              getToken: () => sttToken(vocabulary),
+              vocabulary,
+              fallback: () => new WebSpeechProvider(),
+              onFallback: () => setFellBack(true),
+            })
+          : new WebSpeechProvider();
       }
-      provider = speech.current.provider;
+      provider = speech.current;
     } else {
       demo.current ??= new FakeSttProvider();
       if (opts.restartDemo) demo.current.reset();
@@ -362,18 +349,9 @@ export function TeacherConsole(props: Props) {
             </p>
           )}
           {persistError && <Notice tone="error">{t.teacher.persistError(persistError)}</Notice>}
+          {fellBack && <Notice tone="warning">{t.teacher.recognizer.fellBack}</Notice>}
         </section>
 
-        <RecognizerChoice
-          value={engine}
-          onChange={(r) => {
-            setFellBack(null);
-            setEngine(r);
-          }}
-          geminiAvailable={geminiAvailable}
-          disabled={phase === "live" || phase === "starting"}
-          fellBack={fellBack}
-        />
         <TranslationPanel translation={translation} />
       </div>
 
