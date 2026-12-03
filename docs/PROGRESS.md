@@ -129,7 +129,8 @@
 - **Escolha na tela da aula ao vivo**: Gemini (padrão), Chrome, ou Chrome neste computador. Se o Gemini falhar 3 vezes seguidas (ou a API não der token), a aula segue com o Chrome sozinha. As sessões duram até 10 minutos: uma conexão nova assume entre duas frases antes disso.
 - **Teste automático, sem falar**: as 30 frases do roteiro em voz sintética (voz pt-BR do Windows) passadas pelo Gemini em tempo real. Com a lista de termos: **36/36 termos certos, 0,7% de erro de palavras**, frase pronta ~0,56 s depois do fim do áudio (duas rodadas iguais). Sem a lista: 32/36 e 4,1%. Com voz humana, o Chrome deu 23 a 29 de 36 e 7,5% a 10,8%.
 - Verificado no navegador (emuladores + Gemini real, áudio gerado no lugar do microfone): 5 de 5 frases certas, com termos destacados e tempos.
-- Não verificado: voz humana e microfone real com o Gemini, a troca de sessão aos 9 minutos com o Gemini real (só em teste automatizado) e o site publicado.
+- **Teste com voz humana (02/12/2026, aula "Teste 5 - Gemini")**: mesmas 30 frases, mesmo microfone: **36/36 termos certos, 1,1% de erro de palavras**, nenhuma palavra comum virou termo (Chrome nos testes 1 a 4: 23 a 29 de 36, 7,5% a 10,8%). Erros restantes: "usa réplica" (sem o "a"), "No hipervisor ... criei" e uma frase partida em duas.
+- Não verificado: a troca de sessão aos 9 minutos com o Gemini real (só em teste automatizado) e o site publicado.
 
 ## Pendências para a equipe
 - **Aprovar o uso do Gemini gratuito** com a instituição: no plano gratuito o Google pode usar o que recebe para melhorar os produtos dele (no plano pago, não). Desde a fase 19 isso inclui o **áudio da aula**. Recomendado: chave paga (transcrição ao vivo ~US$ 0,009/min, cerca de US$ 0,45 por aula de 50 min) e textos de consentimento atualizados.
